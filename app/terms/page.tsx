@@ -1,6 +1,5 @@
-// Starting-point template, drafted by an LLM — Joon to have a lawyer review before app store submission.
-
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { ReadingShell } from "@/components/landing/ReadingShell";
 import { RevealHeading } from "@/components/landing/RevealHeading";
@@ -9,7 +8,8 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 export const metadata: Metadata = {
   title: "Terms of Service — Borkd",
   description:
-    "The rules for using the Borkd website and, in the future, the Borkd app.",
+    "Terms of Service for the Borkd website and mobile app, including the app’s End-User Licence Agreement.",
+  alternates: { canonical: "https://borkd.app/terms" },
 };
 
 export default function TermsPage() {
@@ -26,15 +26,21 @@ export default function TermsPage() {
                 >
                   Terms of Service
                 </RevealHeading>
-              <p className="text-sm text-content-secondary">
-                <strong className="font-medium">Effective date:</strong> 10 May 2026
-              </p>
-            </header>
+                <p className="text-sm text-content-secondary">
+                  <strong className="font-medium">Effective date:</strong> 7 December 2026
+                </p>
+                <p className="text-sm text-content-secondary">
+                  <strong className="font-medium">Version:</strong> 2026-12-07
+                </p>
+              </header>
 
             <p className="text-base leading-relaxed text-content-primary sm:text-lg">
               These Terms of Service (&ldquo;Terms&rdquo;) govern your use of
-              the Borkd website at borkd.app and, in the future, the Borkd
-              mobile application. By using Borkd, you agree to these Terms.
+              the Borkd website at borkd.app and the Borkd mobile app, including
+              TestFlight and other closed testing. These Terms also serve as
+              the app&rsquo;s End-User Licence Agreement (EULA). In this build,
+              the app&rsquo;s /legal/eula link opens this page. By using Borkd,
+              you agree to these Terms.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
               If you do not agree, please do not use Borkd.
@@ -43,8 +49,8 @@ export default function TermsPage() {
             <section className="space-y-3">
               <SectionHeading>Who we are</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                Borkd is an early-stage startup based in Sydney, Australia.
-                You can reach us at{" "}
+                Park Bench Labs Pty Ltd (ABN 39 696 477 755) operates Borkd
+                from Sydney, Australia. You can reach us at{" "}
                 <a
                   href="mailto:info@borkd.app"
                   className="text-content-accent underline underline-offset-4"
@@ -58,11 +64,10 @@ export default function TermsPage() {
             <section className="space-y-3">
               <SectionHeading>What Borkd is</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                Borkd is a community-driven map for dog owners. Today, the
-                website allows you to learn about Borkd and join a waitlist.
-                When the app launches, it will allow you to find dog-friendly
-                venues, read and submit reviews, and contribute information
-                to the community.
+                Borkd is a community-driven map for dog owners. The website
+                lets you learn about Borkd and join the waitlist. In the app,
+                you can find dog-friendly venues, create profiles for yourself
+                and your dogs, and contribute information to the community.
               </p>
             </section>
 
@@ -76,10 +81,11 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <SectionHeading>Your account (when applicable)</SectionHeading>
+              <SectionHeading>Your account</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                To use the Borkd app, you will need to create an account. You
-                agree to:
+                To use the Borkd app, create an account using your mobile
+                number and a sign-in code sent by text message. During sign-up,
+                the app checks that you are 16 or older. You agree to:
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>Provide accurate information.</li>
@@ -103,9 +109,9 @@ export default function TermsPage() {
             <section className="space-y-3">
               <SectionHeading>User content</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                When the Borkd app launches, you may submit content — pins,
-                reviews, photos, votes, dog profiles, and similar
-                contributions (&ldquo;User Content&rdquo;).
+                In the app, you can submit profiles, dog profiles, posts,
+                pawprints, photos, comments, lists, place suggestions, hazard
+                reports, and similar contributions (&ldquo;User Content&rdquo;).
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>You retain ownership of your User Content.</li>
@@ -178,6 +184,15 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
+              <SectionHeading>End-user licence (EULA)</SectionHeading>
+              <p className="text-base leading-relaxed sm:text-lg">
+                We grant you a limited, non-exclusive, non-transferable,
+                revocable licence to use the Borkd app on devices you own or
+                control for personal, non-commercial purposes.
+              </p>
+            </section>
+
+            <section className="space-y-3">
               <SectionHeading>Third-party services</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 Borkd uses third-party services to operate (for example,
@@ -214,7 +229,18 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <SectionHeading>Termination</SectionHeading>
+              <SectionHeading>Account deletion &amp; termination</SectionHeading>
+              <p className="text-base leading-relaxed sm:text-lg">
+                To delete your account in the app, go to Settings → Account
+                details → Close account. See our{" "}
+                <Link
+                  href="/privacy#account-deletion"
+                  className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                for the deletion steps and what happens to your information.
+              </p>
               <p className="text-base leading-relaxed sm:text-lg">
                 You can stop using Borkd at any time. We may suspend or
                 terminate access if you breach these Terms or if we need to
