@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/legal/privacy", destination: "/privacy", permanent: false },
+      { source: "/legal/terms", destination: "/terms", permanent: false },
+      { source: "/legal/eula", destination: "/terms", permanent: false },
+    ];
+  },
   images: {
     // Allow `quality={90}` on next/image — Next 16 only ships the
     // default 75 unless explicitly opted-in.
