@@ -27,20 +27,19 @@ export default function TermsPage() {
                   Terms of Service
                 </RevealHeading>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 7 December 2026
+                  <strong className="font-medium">Effective date:</strong> 13 December 2026
                 </p>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-07
+                  <strong className="font-medium">Version:</strong> 2026-12-13
                 </p>
               </header>
 
             <p className="text-base leading-relaxed text-content-primary sm:text-lg">
               These Terms of Service (&ldquo;Terms&rdquo;) govern your use of
-              the Borkd website at borkd.app and the Borkd mobile app, including
-              TestFlight and other closed testing. These Terms also serve as
-              the app&rsquo;s End-User Licence Agreement (EULA). In this build,
-              the app&rsquo;s /legal/eula link opens this page. By using Borkd,
-              you agree to these Terms.
+              the Borkd website at borkd.app and the Borkd mobile app on iOS
+              and Android. These Terms also serve as Borkd&rsquo;s End-User Licence
+              Agreement (EULA). The app&rsquo;s /legal/eula link opens this page.
+              By using Borkd, you agree to these Terms.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
               If you do not agree, please do not use Borkd.
@@ -232,14 +231,21 @@ export default function TermsPage() {
               <SectionHeading>Account deletion &amp; termination</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 To delete your account in the app, go to Settings → Account
-                details → Close account. See our{" "}
+                details → Close account → Delete. See{" "}
                 <Link
-                  href="/privacy#account-deletion"
+                  href="/delete-account"
+                  className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
+                >
+                  Delete your account
+                </Link>{" "}
+                for step-by-step instructions and our{" "}
+                <Link
+                  href={{ pathname: "/privacy", hash: "account-deletion" }}
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
                 >
                   Privacy Policy
                 </Link>{" "}
-                for the deletion steps and what happens to your information.
+                for what happens to your information.
               </p>
               <p className="text-base leading-relaxed sm:text-lg">
                 You can stop using Borkd at any time. We may suspend or
