@@ -47,6 +47,11 @@ export function SiteFooter() {
                 Terms
               </Link>
             </li>
+            <li>
+              <Link href="/delete-account" className="hover:text-content-primary">
+                Delete account
+              </Link>
+            </li>
           </ul>
 
           <ul className="flex items-center justify-center gap-5 sm:gap-6">

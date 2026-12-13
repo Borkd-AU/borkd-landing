@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
       { source: "/legal/privacy", destination: "/privacy", permanent: false },
       { source: "/legal/terms", destination: "/terms", permanent: false },
       { source: "/legal/eula", destination: "/terms", permanent: false },
+      { source: "/legal/delete-account", destination: "/delete-account", permanent: false },
+      { source: "/support", destination: "/contact", permanent: false },
     ];
   },
   images: {
