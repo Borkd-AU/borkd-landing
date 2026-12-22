@@ -160,6 +160,13 @@ export default function TermsPage() {
                 We may remove content or suspend accounts that violate these
                 rules.
               </p>
+              <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
+                <li>
+                  You can block another user in the app. Blocking hides that
+                  user&apos;s content from you except for hazard warnings on
+                  the map. These warnings don&apos;t show who added them.
+                </li>
+              </ul>
             </section>
 
             <section className="space-y-3">
