@@ -67,7 +67,31 @@ export default function PrivacyPage() {
                   <Link href="/legal/eula" className={linkClass}>/legal/eula</Link>
                   {" "}link opens our <Link href="/terms" className={linkClass}>Terms of Service</Link>.
                   We also record your optional preference to receive Borkd product updates. Phone
-                  sign-up does not require an email address.
+                  sign-up does not require an email address; you only enter an email address if you
+                  choose to receive optional Borkd product updates by email during sign-up or in
+                  Settings. These emails are for Borkd product updates only.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  If you request Borkd email updates, we store your email address (one per account),
+                  the privacy policy version, the request and confirmation times, whether it is
+                  pending confirmation or confirmed, the confirmation link expiry time (24 hours),
+                  and scrambled (hashed) confirmation and unsubscribe link tokens. We also keep a
+                  short-term request-limit record with your account ID, a scrambled (hashed) copy of
+                  the email address and the request time to limit confirmation emails over a
+                  one-hour window. Resend sends the confirmation email. Email updates stay off until
+                  you confirm your address. A confirmation link expires after 24 hours, but an
+                  unconfirmed address is not automatically deleted when the link expires; it remains
+                  until you confirm it, turn off email updates in Settings, use the unsubscribe
+                  link, delete your account, or we remove expired unconfirmed addresses during
+                  periodic manual clean-up. You can turn off email updates and remove your saved
+                  email address and subscription record at any time in the app under Settings (which
+                  removes it for your account) or by using the unsubscribe link in the confirmation
+                  email or any update email (which removes matching subscriptions for that address).
+                  Turning off or unsubscribing does not immediately remove the one-hour
+                  request-limit record; expired limit entries are removed on later requests or
+                  during periodic manual clean-up. Deleting your account removes your email-updates
+                  address, subscription record, links and request-limit records. This is separate
+                  from the website waitlist.
                 </p>
               </section>
 
@@ -232,8 +256,9 @@ export default function PrivacyPage() {
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website.</li>
-                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends website
-                    waitlist emails and internal place-submission alert emails sent to our team.</li>
+                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends app
+                    email-update confirmation emails, website waitlist emails and internal
+                    place-submission alert emails sent to our team.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When Borkd has no photo you can see for a place, the app can use the Google Places ID to
@@ -270,7 +295,8 @@ export default function PrivacyPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When deletion completes, we remove your sign-in record and profile, including the mobile
-                  number stored there, and your dog profiles, Dog Care records, details, supplies, reminders
+                  number stored there, your optional email-updates address and subscription record, and
+                  your dog profiles, Dog Care records, details, supplies, reminders
                   and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
                   reports you submitted and consent records. We remove photos, videos and files (including
                   Dog Care files) separately. Some can stay in storage after your account is gone, until

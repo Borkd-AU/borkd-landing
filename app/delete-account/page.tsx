@@ -68,7 +68,8 @@ export default async function DeleteAccountPage() {
                 <SectionHeading>Data deleted when account deletion completes</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
-                    Your sign-in record and profile, including the mobile number stored there.
+                    Your sign-in record and profile, including the mobile number stored there, and
+                    your optional email-updates address and subscription record.
                   </li>
                   <li>
                     Your dog profiles, Dog Care records, details, supplies, reminders and settings,
@@ -118,6 +119,11 @@ export default async function DeleteAccountPage() {
                   To delete a file without closing your account, open Profile, select Dog care and
                   open Documents. Open the file, choose Delete file and confirm. Deleting the last
                   file in a document also deletes that document. Storage clean-up may take longer.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  To remove your optional app email-updates address without closing your account,
+                  turn off email updates in the app under Settings or use the unsubscribe link in
+                  any update email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}
