@@ -301,11 +301,19 @@ test("lost reply followed by 401 stays uncertain", async t => {
   assert.equal(view().step, "uncertain");
 });
 
-test("only the deletion page forbids framing", async () => {
+test("only the deletion and email-updates pages forbid framing", async () => {
   const config = (await import("../../next.config.ts")).default;
-  const rules = await config.headers?.();
-  assert.deepEqual(rules, [{
+  const rules = (await config.headers?.()) ?? [];
+  const framingRules = rules.filter((rule) =>
+    rule.headers.some((h) => h.key === "Content-Security-Policy" && h.value.includes("frame-ancestors")),
+  );
+  assert.deepEqual(
+    framingRules.map((r) => r.source),
+    ["/delete-account", "/email-updates/:path*"],
+  );
+  const deleteRule = rules.find((r) => r.source === "/delete-account");
+  assert.deepEqual(deleteRule, {
     source: "/delete-account",
     headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }],
-  }]);
+  });
 });

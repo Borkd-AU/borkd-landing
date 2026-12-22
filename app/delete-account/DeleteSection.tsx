@@ -92,9 +92,17 @@ export function DeleteSection({ url, publicKey }: { url: string; publicKey: stri
         <p>This page needs JavaScript. You can also delete your account in the app: Settings, Account details, Close account, Delete.</p>
       ) : step === "number" ? (
         <>
-          <p>Enter your registered mobile number here, enter the code we text you and confirm permanent deletion. Never send a code to support.</p>
+          <p>
+            Enter the Australian mobile number registered to your Borkd account, starting with 04 or +614.
+            Enter the code we text you and confirm permanent deletion. Never send a code to support.
+          </p>
+          <p>
+            This web form accepts Australian mobile numbers only. If your account uses another mobile
+            number, delete your account in the app or email {email} for help. We cannot delete your
+            account by email.
+          </p>
           {warning}
-          <label className="block font-medium" htmlFor="phone">Mobile number registered to your Borkd account</label>
+          <label className="block font-medium" htmlFor="phone">Australian mobile number registered to your Borkd account</label>
           {notice === "ended" && <p id="ended">This session ended. Request another text to continue.</p>}
           <input id="phone" type="tel" autoComplete="off" required className={field}
             disabled={sending} value={phone} onChange={event => flow.edit(event.target.value)}
@@ -105,7 +113,7 @@ export function DeleteSection({ url, publicKey }: { url: string; publicKey: stri
             aria-describedby="warning" onClick={() => flow.send()}>Text me a code</button>
           <button type="button" className={secondary} aria-expanded={expanded} aria-controls="help"
             onClick={() => setExpanded(!expanded)}>No access to that number?</button>
-          <p id="help" hidden={!expanded}>Without that number you can&apos;t use this page. Contact us to discuss your options. {email}</p>
+          <p id="help" hidden={!expanded}>Without an Australian mobile number you can access, you can&apos;t use this web form. Delete your account in the app or email {email} for help. We cannot delete your account by email.</p>
         </>
       ) : step === "code" || step === "verified" ? (
         <>

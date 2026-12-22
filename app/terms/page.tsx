@@ -114,6 +114,7 @@ export default function TermsPage() {
                 In the app, you can submit profiles, dog profiles, posts,
                 pawprints, photos, videos, comments, lists, place suggestions,
                 hazard reports, and similar contributions (&ldquo;User Content&rdquo;).
+                Videos may include sound.
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>You retain ownership of your User Content.</li>
@@ -122,13 +123,13 @@ export default function TermsPage() {
                   non-exclusive, royalty-free licence to host, display,
                   reproduce, modify (for formatting and moderation), and
                   distribute that content in connection with operating and
-                  promoting Borkd. Private Dog Care records and uploaded Dog Care
-                  files stay private to your account and are not used to promote
-                  Borkd.
+                  promoting Borkd. Private Dog care records and files are
+                  excluded from promotional use.
                 </li>
                 <li>
-                  You confirm you have the right to submit the content and
-                  that it does not infringe anyone else&rsquo;s rights.
+                  Only submit material you have the right to share, including
+                  any audio and contact details. You confirm that your content
+                  does not infringe anyone else&rsquo;s rights.
                 </li>
                 <li>
                   You are responsible for the User Content you submit.
@@ -164,10 +165,9 @@ export default function TermsPage() {
               <p className="text-base leading-relaxed sm:text-lg">
                 We may use automated filtering to block certain words or phrases
                 in public text fields (such as captions, comments, profile and
-                dog details, lists, and hazard reports). We may remove posts or
-                comments, expire hazard warnings early, or suspend or close
-                accounts that violate these rules or raise safety or legal
-                concerns.
+                dog details, and lists). We may remove posts or comments, expire
+                hazard warnings early, or suspend or close accounts that violate
+                these rules or raise safety or legal concerns.
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>
@@ -180,6 +180,12 @@ export default function TermsPage() {
                   the map. These warnings don&apos;t show who added them.
                 </li>
               </ul>
+              <p className="text-base leading-relaxed sm:text-lg">
+                We record the account that submits each report. We do not name
+                the reporter to other members. Active hazard locations and
+                categories remain visible on the map even between blocked
+                accounts.
+              </p>
             </section>
 
             <section className="space-y-3">
@@ -261,10 +267,21 @@ export default function TermsPage() {
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
                 >
                   Delete your account
-                </Link>{" "}
-                using your Australian mobile number and a one-time SMS code. You
-                cannot self-delete while suspended or while a retained map place
-                is assigned to your account. See our{" "}
+                </Link>
+                . The web form accepts Australian mobile numbers only (starting
+                with 04 or +614) and a one-time SMS code. If your account uses
+                another mobile number, delete your account in the app or email{" "}
+                <a
+                  href="mailto:info@borkd.app"
+                  className="text-content-accent underline underline-offset-4"
+                >
+                  info@borkd.app
+                </a>{" "}
+                for help (we cannot delete your account by email). You cannot
+                self-delete while suspended or while a retained map place is
+                assigned to your account. We expect account deletion to take
+                about 10 minutes from your request. It can take longer. If the
+                connection drops, check the result before trying again. See our{" "}
                 <Link
                   href={{ pathname: "/privacy", hash: "account-deletion" }}
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"

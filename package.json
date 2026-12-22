@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types components/landing/CursorDog/stateMachine.test.ts components/landing/CursorDog/wanderPhases.test.ts components/landing/readingState.test.ts app/delete-account/flow.test.ts app/api/delete-account/send-code/send.test.ts"
+    "test": "node --test --experimental-strip-types components/landing/CursorDog/stateMachine.test.ts components/landing/CursorDog/wanderPhases.test.ts components/landing/readingState.test.ts app/delete-account/flow.test.ts app/api/delete-account/send-code/send.test.ts app/email-updates/flow.test.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

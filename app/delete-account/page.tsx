@@ -47,15 +47,15 @@ export default async function DeleteAccountPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
-                  We expect account deletion to take about 10 minutes from your request, though it can
-                  take longer.
+                  We expect account deletion to take about 10 minutes from your request. It can take
+                  longer. If the connection drops, check the result before trying again.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   If the app says deletion is not finished or not confirmed, you can try again in the app
                   while Close account is available. On the under-16 screen, tap <strong>Try again</strong>{" "}
                   if available. Need help? Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
-                  . We can’t currently delete your account by email.
+                  . We cannot delete your account by email.
                 </p>
               </section>
 
@@ -67,7 +67,10 @@ export default async function DeleteAccountPage() {
               <section className="space-y-3">
                 <SectionHeading>Data deleted when account deletion completes</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
-                  <li>Your sign-in record and profile, including the mobile number stored there.</li>
+                  <li>
+                    Your sign-in record and profile, including the mobile number stored there, and
+                    your optional email-updates address and subscription record.
+                  </li>
                   <li>
                     Your dog profiles, Dog Care records, details, supplies, reminders and settings,
                     posts, comments, lists, follows, blocks, place suggestions, hazard reports,
@@ -89,13 +92,13 @@ export default async function DeleteAccountPage() {
                     It contains no mobile number or date of birth.
                   </li>
                   <li>
-                    For in-app deletions, a scrambled (hashed) receipt record so the app can check
-                    whether deletion finished for up to 30 days on your device. Once deletion completes,
-                    it is disconnected from your account ID and deleted after about 31 days.
+                    Your device can check the result of an in-app deletion for up to 30 days after
+                    the request. We unlink the server’s receipt hash from your account when deletion
+                    completes. It expires 31 calendar days after it was created, using UTC dates.
                   </li>
                   <li>
-                    For web deletion SMS requests, a scrambled (hashed) record of your network address
-                    and mobile number kept for up to 1 hour to limit SMS requests, then removed.
+                    For web SMS requests, we use hashed network addresses and phone numbers to limit
+                    requests over a one-hour window. Scheduled clean-up removes expired entries.
                   </li>
                   <li>
                     Records tied to your account ID: a record that restricts some photo uploads and new video
@@ -112,6 +115,16 @@ export default async function DeleteAccountPage() {
 
               <section className="space-y-3">
                 <SectionHeading>Other data requests</SectionHeading>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  To delete a file without closing your account, open Profile, select Dog care and
+                  open Documents. Open the file, choose Delete file and confirm. Deleting the last
+                  file in a document also deletes that document. Storage clean-up may take longer.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  To remove your optional app email-updates address without closing your account,
+                  turn off email updates in the app under Settings or use the unsubscribe link in
+                  any update email.
+                </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
