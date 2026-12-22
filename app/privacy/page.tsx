@@ -155,8 +155,8 @@ export default function PrivacyPage() {
                     set of application error codes so we can fix bugs and keep the app reliable. We turn
                     off Sentry’s default collection of personal information, device-level crash reports,
                     performance tracing, profiling and session replays. We strip error messages, URLs,
-                    activity trails, attachments and user IDs before sending, and do not use Sentry to
-                    infer your IP address. Sent diagnostics include app version and build numbers,
+                    activity trails, attachments and user IDs before sending, and we set
+                    Sentry not to record your IP address. Sent diagnostics include app version and build numbers,
                     operating system and version, error locations in the app code, error type and those
                     application error codes.
                   </li>
