@@ -47,6 +47,8 @@ export default async function DeleteAccountPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
+                  We expect account deletion to take about 10 minutes from your request, though it can
+                  take longer.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   If the app says deletion is not finished or not confirmed, you can try again in the app
@@ -67,14 +69,14 @@ export default async function DeleteAccountPage() {
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>Your sign-in record and profile, including the mobile number stored there.</li>
                   <li>
-                    Your dog profiles, posts, comments, lists,
-                    follows, blocks, place suggestions, hazard reports, reports you submitted
-                    and consent records.
+                    Your dog profiles, Dog Care records, details, supplies, reminders and settings,
+                    posts, comments, lists, follows, blocks, place suggestions, hazard reports,
+                    reports you submitted and consent records.
                   </li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We remove photos, videos and files separately. Some can stay in storage after your account
-                  is gone, until clean-up removes them.
+                  We remove photos, videos and files (including Dog Care files) separately. Some can stay
+                  in storage after your account is gone, until clean-up removes them.
                   We cannot confirm removal of an older file that our records do not link to an account.
                 </p>
               </section>
@@ -87,13 +89,23 @@ export default async function DeleteAccountPage() {
                     It contains no mobile number or date of birth.
                   </li>
                   <li>
+                    For in-app deletions, a scrambled (hashed) receipt record so the app can check
+                    whether deletion finished for up to 30 days on your device. Once deletion completes,
+                    it is disconnected from your account ID and deleted after about 31 days.
+                  </li>
+                  <li>
+                    For web deletion SMS requests, a scrambled (hashed) record of your network address
+                    and mobile number kept for up to 1 hour to limit SMS requests, then removed.
+                  </li>
+                  <li>
                     Records tied to your account ID: a record that restricts some photo uploads and new video
                     uploads, and file clean-up records with file paths and links to deleted content. Some of
                     these records stay after deletion finishes.
                   </li>
                   <li>
                     The history of accepted public place edits, operator moderation and review
-                    histories, and reports filed by other members.
+                    histories, reports filed by other members, and combined Dog Care usage counts
+                    with no account ID.
                   </li>
                 </ul>
               </section>

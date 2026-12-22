@@ -50,7 +50,7 @@ export default function PrivacyPage() {
               </p>
 
               <section className="space-y-3">
-                <SectionHeading>Sign-in and agreements</SectionHeading>
+                <SectionHeading id="sign-in-and-agreements">1. Sign-in and agreements</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You sign in with your mobile number and a one-time SMS code sent and checked through
                   Twilio Verify. We store your mobile number with your sign-in record and Borkd profile.
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>What you share</SectionHeading>
+                <SectionHeading id="what-you-share">2. What you share</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store the profile information you provide, including your display name, username and
                   dog details. We also store your posts, pawprints, photos, videos, comments, lists, place
@@ -98,10 +98,9 @@ export default function PrivacyPage() {
                   We store your account ID with the reports you send. Other members, including the person you
                   reported, are not shown who sent it.
                 </p>
-              </section>
-
-              <section className="space-y-3">
-                <SectionHeading>Dog Care</SectionHeading>
+                <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
+                  Dog Care
+                </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Dog Care is private to your Borkd account and does not appear on your public profile.
                   If you use Dog Care, we store the records you enter for your dogs (vaccines, treatments,
@@ -109,20 +108,21 @@ export default function PrivacyPage() {
                   registration and desexing dates, vet and after-hours vet names and phone numbers,
                   insurer, policy number and claims phone, and emergency contact name and phone),
                   supplies, reminders, and photos or PDF files you upload (up to 10 MB per file).
-                  Uploaded Dog Care files are stored in a private bucket, and unlinked files are removed
-                  during clean-up after 24 hours.
+                  Uploaded Dog Care files are stored privately, and unlinked files are removed during
+                  clean-up after 24 hours.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We also store your device timezone and separate notification preferences so reminders
                   and weekly recaps run on your local date. Weekly recaps summarise your recent app
                   activity and upcoming care dates inside the app. Care and recap notifications are sent
                   only if you turn them on, and the notification text does not include reminder details.
-                  We also keep aggregate, non-identifying Dog Care pilot counts that contain no account ID.
+                  We also keep combined Dog Care usage counts that do not identify you or include your
+                  account ID.
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Location and hazards</SectionHeading>
+                <SectionHeading id="location-and-hazards">3. Location and hazards</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use the suburb and postcode you provide at sign-up as coarse location. If you grant
                   location permission, the app can use your precise location while you use the app to
@@ -142,7 +142,7 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Diagnostics, analytics, and notifications</SectionHeading>
+                <SectionHeading id="diagnostics-analytics-and-notifications">4. Diagnostics, analytics, and notifications</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
                     <strong>Advertising and tracking.</strong> Borkd contains no third-party ads.
@@ -151,23 +151,24 @@ export default function PrivacyPage() {
                     Android Advertising ID.
                   </li>
                   <li>
-                    <strong>Error monitoring.</strong> Sentry captures unhandled JavaScript errors and
-                    enumerated application error codes so we can fix bugs and keep the app reliable. We
-                    turn off Sentry’s default collection of personal information (sendDefaultPii: false),
-                    native crash handling, performance tracing, profiling and session replays. We strip
-                    error messages, URLs, breadcrumbs, attachments and user IDs before sending, and set
-                    IP inference to never. Sent diagnostics include app release and build numbers, OS
-                    name and version, code line and column positions, exception type and fixed error codes.
+                    <strong>Error monitoring.</strong> Sentry captures unhandled app errors and a small
+                    set of application error codes so we can fix bugs and keep the app reliable. We turn
+                    off Sentry’s default collection of personal information, device-level crash reports,
+                    performance tracing, profiling and session replays. We strip error messages, URLs,
+                    activity trails, attachments and user IDs before sending, and do not use Sentry to
+                    infer your IP address. Sent diagnostics include app version and build numbers,
+                    operating system and version, error locations in the app code, error type and those
+                    application error codes.
                   </li>
                   <li>
                     <strong>Product analytics and feature flags.</strong> Statsig receives your account
-                    user ID when you are signed in and our environment tier, along with standard device
-                    and app metadata and feature evaluations or in-app interactions.
+                    user ID when you are signed in and our app environment, along with standard device
+                    and app details and feature usage or in-app interactions.
                     We use this information to measure how features work and roll out updates safely.
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
-                    native push token to send community, app, and optional Dog Care or weekly recap
+                    push token to send community, app, and optional Dog Care or weekly recap
                     notifications directly through Apple Push Notification service (APNs) on iOS and
                     Firebase Cloud Messaging (FCM) on Android.
                   </li>
@@ -181,7 +182,7 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Companies that receive information</SectionHeading>
+                <SectionHeading id="companies-that-receive-information">5. Companies that receive information</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use these service providers to operate Borkd. They process information for the
                   services listed below. We do not share personal information with third parties for
@@ -212,7 +213,7 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Account deletion</SectionHeading>
+                <SectionHeading id="account-deletion">6. Account deletion</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   For step-by-step instructions, visit{" "}
                   <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
@@ -251,22 +252,21 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit, including for
                   under-16 sign-up removals. It contains no mobile number or date of birth. For in-app
-                  deletions, your device stores a random deletion receipt in secure storage and sends a
-                  SHA-256 hash to our server so the app can check completion for up to 30 days on that
-                  device. Once deletion completes, the hash is unlinked from your account ID. Server
-                  receipt hashes expire on UTC day 31 and are purged daily (scheduled at 00:05 UTC).
-                  For web deletion SMS requests, we store keyed HMAC-SHA256 digests of your IPv4 address
-                  (or IPv6 /64 prefix) and mobile number for up to 1 hour to limit SMS requests, then
-                  delete expired entries. We may also keep records tied to your account ID: a record that
+                  deletions, your device keeps a private deletion receipt and sends a scrambled (hashed)
+                  copy to us so the app can check whether deletion finished for up to 30 days on that
+                  device. Once deletion completes, that copy is disconnected from your account ID and
+                  deleted after about 31 days. For web deletion SMS requests, we keep a scrambled (hashed)
+                  record of your network address and mobile number for up to 1 hour to limit SMS requests,
+                  then remove it. We may also keep records tied to your account ID: a record that
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, reports filed by
-                  other members, and aggregate Dog Care pilot counts with no account ID may remain.
+                  other members, and combined Dog Care usage counts with no account ID may remain.
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Website and waitlist</SectionHeading>
+                <SectionHeading id="website-and-waitlist">7. Website and waitlist</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When you join the waitlist at borkd.app, we collect your email address to send you waitlist
                   updates. We keep it until you ask us to delete it. When you visit the website, we also
@@ -303,7 +303,7 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Contact us</SectionHeading>
+                <SectionHeading id="contact-us">8. Contact us</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   For support or privacy requests, email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>.
