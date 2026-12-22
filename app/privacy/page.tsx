@@ -66,32 +66,7 @@ export default function PrivacyPage() {
                   We record the agreement version label and the time you accepted. The app’s{" "}
                   <Link href="/legal/eula" className={linkClass}>/legal/eula</Link>
                   {" "}link opens our <Link href="/terms" className={linkClass}>Terms of Service</Link>.
-                  We also record your optional preference to receive Borkd product updates. Phone
-                  sign-up does not require an email address; you only enter an email address if you
-                  choose to receive optional Borkd product updates by email during sign-up or in
-                  Settings. These emails are for Borkd product updates only.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  If you request Borkd email updates, we store your email address (one per account),
-                  the privacy policy version, the request and confirmation times, whether it is
-                  pending confirmation or confirmed, the confirmation link expiry time (24 hours),
-                  and scrambled (hashed) confirmation and unsubscribe link tokens. We also keep a
-                  short-term request-limit record with your account ID, a scrambled (hashed) copy of
-                  the email address and the request time to limit confirmation emails over a
-                  one-hour window. Resend sends the confirmation email. Email updates stay off until
-                  you confirm your address. A confirmation link expires after 24 hours, but an
-                  unconfirmed address is not automatically deleted when the link expires; it remains
-                  until you confirm it, turn off email updates in Settings, use the unsubscribe
-                  link, delete your account, or we remove expired unconfirmed addresses during
-                  periodic manual clean-up. You can turn off email updates and remove your saved
-                  email address and subscription record at any time in the app under Settings (which
-                  removes it for your account) or by using the unsubscribe link in the confirmation
-                  email or any update email (which removes matching subscriptions for that address).
-                  Turning off or unsubscribing does not immediately remove the one-hour
-                  request-limit record; expired limit entries are removed on later requests or
-                  during periodic manual clean-up. Deleting your account removes your email-updates
-                  address, subscription record, links and request-limit records. This is separate
-                  from the website waitlist.
+                  Phone sign-up does not require an email address.
                 </p>
               </section>
 
@@ -254,9 +229,8 @@ export default function PrivacyPage() {
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website.</li>
-                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends app
-                    email-update confirmation emails, website waitlist emails and internal
-                    place-submission alert emails sent to our team.</li>
+                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends website
+                    waitlist emails and internal place-submission alert emails sent to our team.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When Borkd has no photo you can see for a place, the app can use the Google Places ID to
@@ -274,27 +248,19 @@ export default function PrivacyPage() {
                   Uninstalling Borkd does not delete your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  You can also delete your account without reinstalling the app at{" "}
-                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
-                  The web deletion form accepts Australian mobile numbers only (starting with 04 or
-                  +614) and confirms your request with a one-time SMS verification code. If your
-                  account uses another mobile number, delete your account in the app or email{" "}
+                  You need the app to delete your account. If you no longer have the app, install Borkd
+                  again and sign in with the mobile number registered to your account.
+                  If your account uses a non-Australian mobile number, delete your account in the app or email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a> for help.
                   You cannot self-delete while your account is suspended or while a retained map
                   place is assigned to your account. If you are signed out and cannot access your
-                  registered mobile number, you cannot sign in or use the web SMS check to delete
-                  your account. Need help? Email{" "}
+                  registered mobile number, you cannot sign in to delete your account. Need help? Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>. We cannot
                   delete your account by email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We expect account deletion to take about 10 minutes from your request. It can take
-                  longer. If the connection drops, check the result before trying again.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
                   When deletion completes, we remove your sign-in record and profile, including the mobile
-                  number stored there, your optional email-updates address and subscription record, and
-                  your dog profiles, Dog Care records, details, supplies, reminders
+                  number stored there, and your dog profiles, Dog Care records, details, supplies, reminders
                   and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
                   reports you submitted and consent records. We remove photos, videos and files (including
                   Dog Care files) separately. Some can stay in storage after your account is gone, until
@@ -306,12 +272,8 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit, including for
-                  under-16 sign-up removals. It contains no mobile number or date of birth. Your device
-                  can check the result of an in-app deletion for up to 30 days after the request. We
-                  unlink the server’s receipt hash from your account when deletion completes. It expires
-                  31 calendar days after it was created, using UTC dates. For web SMS requests, we use
-                  hashed network addresses and phone numbers to limit requests over a one-hour window.
-                  Scheduled clean-up removes expired entries. We may also keep records tied to your account ID: a record that
+                  under-16 sign-up removals. It contains no mobile number or date of birth.
+                  We may also keep records tied to your account ID: a record that
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, reports filed by
@@ -342,8 +304,7 @@ export default function PrivacyPage() {
                   </a>
                   {" "}
                   to ask for access to, correction of, or deletion of your personal information, including
-                  removal of your waitlist email address. To delete your Borkd account, use the app or{" "}
-                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
+                  removal of your waitlist email address. To delete your Borkd account, use the app.
                   You can also lodge a
                   complaint with the{" "}
                   <a

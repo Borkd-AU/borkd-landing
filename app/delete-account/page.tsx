@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { ReadingShell } from "@/components/landing/ReadingShell";
 import { connection } from "next/server";
-import { DeleteSection } from "./DeleteSection";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ const linkClass = "text-content-accent underline underline-offset-4 focus-visibl
 
 export default async function DeleteAccountPage() {
   await connection();
-  const key = process.env.DELETE_PUBLIC_KEY ?? "";
   return (
     <>
       <ReadingShell>
@@ -47,8 +45,6 @@ export default async function DeleteAccountPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
-                  We expect account deletion to take about 10 minutes from your request. It can take
-                  longer. If the connection drops, check the result before trying again.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   If the app says deletion is not finished or not confirmed, you can try again in the app
@@ -59,17 +55,24 @@ export default async function DeleteAccountPage() {
                 </p>
               </section>
 
-              <DeleteSection
-                url={process.env.DELETE_SUPABASE_URL ?? ""}
-                publicKey={key.startsWith("sb_publishable_") ? key : ""}
-              />
+              <section className="space-y-3">
+                <p className="text-base leading-relaxed sm:text-lg">
+                  You need the app to delete your account. If you no longer have the app, install Borkd
+                  again and sign in with the mobile number registered to your account.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  If your account uses a non-Australian mobile number or you cannot access your
+                  registered mobile number, you can email{" "}
+                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
+                  {" "}for help. We cannot delete your account by email.
+                </p>
+              </section>
 
               <section className="space-y-3">
                 <SectionHeading>Data deleted when account deletion completes</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
-                    Your sign-in record and profile, including the mobile number stored there, and
-                    your optional email-updates address and subscription record.
+                    Your sign-in record and profile, including the mobile number stored there.
                   </li>
                   <li>
                     Your dog profiles, Dog Care records, details, supplies, reminders and settings,
@@ -92,15 +95,6 @@ export default async function DeleteAccountPage() {
                     It contains no mobile number or date of birth.
                   </li>
                   <li>
-                    Your device can check the result of an in-app deletion for up to 30 days after
-                    the request. We unlink the server’s receipt hash from your account when deletion
-                    completes. It expires 31 calendar days after it was created, using UTC dates.
-                  </li>
-                  <li>
-                    For web SMS requests, we use hashed network addresses and phone numbers to limit
-                    requests over a one-hour window. Scheduled clean-up removes expired entries.
-                  </li>
-                  <li>
                     Records tied to your account ID: a record that restricts some photo uploads and new video
                     uploads, and file clean-up records with file paths and links to deleted content. Some of
                     these records stay after deletion finishes.
@@ -119,11 +113,6 @@ export default async function DeleteAccountPage() {
                   To delete a file without closing your account, open Profile, select Dog care and
                   open Documents. Open the file, choose Delete file and confirm. Deleting the last
                   file in a document also deletes that document. Storage clean-up may take longer.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  To remove your optional app email-updates address without closing your account,
-                  turn off email updates in the app under Settings or use the unsubscribe link in
-                  any update email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}
