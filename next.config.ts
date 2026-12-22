@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{
+      source: "/delete-account",
+      headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }],
+    }];
+  },
   async redirects() {
     return [
       { source: "/legal/privacy", destination: "/privacy", permanent: false },

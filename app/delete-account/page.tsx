@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { ReadingShell } from "@/components/landing/ReadingShell";
-import { RevealHeading } from "@/components/landing/RevealHeading";
+import { connection } from "next/server";
+import { DeleteSection } from "./DeleteSection";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Delete your account — Borkd",
-  description: "How to delete your Borkd account in the app and what data may remain.",
-  alternates: { canonical: "https://borkd.app/delete-account" },
+  description: "How to delete your Borkd account and associated data.",
+  alternates: { canonical: new URL("/delete-account", process.env.DELETE_SITE_ORIGIN || "https://borkd.app") },
 };
 
 const linkClass = "text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2";
 
-export default function DeleteAccountPage() {
+export default async function DeleteAccountPage() {
+  await connection();
+  const key = process.env.DELETE_PUBLIC_KEY ?? "";
   return (
     <>
       <ReadingShell>
@@ -21,12 +24,11 @@ export default function DeleteAccountPage() {
           <div className="mx-auto w-full max-w-[820px] px-6 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
             <article className="space-y-10">
               <header className="space-y-3">
-                <RevealHeading
-                  as="h1"
+                <h1
                   className="leading-tight tracking-tight text-content-brand text-[clamp(32px,5vw,48px)]"
                 >
                   Delete your Borkd account
-                </RevealHeading>
+                </h1>
                 <p className="text-sm text-content-secondary">
                   Borkd is developed and operated by Park Bench Labs Pty Ltd (ABN 39 696 477 755)
                   in Sydney, Australia.
@@ -55,22 +57,10 @@ export default function DeleteAccountPage() {
                 </p>
               </section>
 
-              <section className="space-y-3">
-                <SectionHeading>If you cannot sign in or no longer have the app</SectionHeading>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  You need the app to delete your account. If you no longer have the app, install Borkd
-                  again and sign in with the mobile number registered to your account. If you’re signed
-                  out and can’t access that number, you can’t sign back in to delete your account. Need
-                  help? Email{" "}
-                  <a
-                    href="mailto:info@borkd.app"
-                    className={linkClass}
-                  >
-                    info@borkd.app
-                  </a>
-                  . We can’t currently delete your account by email.
-                </p>
-              </section>
+              <DeleteSection
+                url={process.env.DELETE_SUPABASE_URL ?? ""}
+                publicKey={key.startsWith("sb_publishable_") ? key : ""}
+              />
 
               <section className="space-y-3">
                 <SectionHeading>Data deleted when account deletion completes</SectionHeading>
