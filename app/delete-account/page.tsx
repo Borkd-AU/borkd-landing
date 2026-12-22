@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Delete your account — Borkd",
-  description: "How to delete your Borkd account and associated data in the app or by request.",
+  description: "How to delete your Borkd account in the app and what data may remain.",
   alternates: { canonical: "https://borkd.app/delete-account" },
 };
 
@@ -41,48 +41,50 @@ export default function DeleteAccountPage() {
                   <li>Tap <strong>Delete</strong> to confirm.</li>
                 </ol>
                 <p className="text-base leading-relaxed sm:text-lg">
+                  You can’t do this while suspended or while a map place is assigned to you.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  If the app says deletion is unfinished, email{" "}
+                  If the app says deletion is not finished or not confirmed, you can try again in the app
+                  while Close account is available. On the under-16 screen, tap <strong>Try again</strong>{" "}
+                  if available. Need help? Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
-                  . We’ll check the cause, carry out photo clean-up and tell you when you can
-                  retry. On the under-16 screen, tap <strong>Try again</strong> to retry.
+                  . We can’t currently delete your account by email.
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Request deletion by email if you cannot sign in</SectionHeading>
+                <SectionHeading>If you cannot sign in or no longer have the app</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  If you cannot sign in or no longer have the app, send an account deletion request to{" "}
+                  You need the app to delete your account. If you no longer have the app, install Borkd
+                  again and sign in with the mobile number registered to your account. If you’re signed
+                  out and can’t access that number, you can’t sign back in to delete your account. Need
+                  help? Email{" "}
                   <a
-                    href="mailto:info@borkd.app?subject=Borkd%20%E2%80%94%20Account%20deletion%20request"
+                    href="mailto:info@borkd.app"
                     className={linkClass}
                   >
                     info@borkd.app
                   </a>
-                  . Include the mobile number registered on your Borkd account and your username
-                  if you know it.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  We verify that you own the account before acting on your request. Sending a
-                  message alone does not start deletion. Once we verify ownership, we’ll help
-                  you complete deletion and confirm the outcome by email.
+                  . We can’t currently delete your account by email.
                 </p>
               </section>
 
               <section className="space-y-3">
                 <SectionHeading>Data deleted when account deletion completes</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
-                  <li>Your sign-in record and mobile number.</li>
+                  <li>Your sign-in record and profile, including the mobile number stored there.</li>
                   <li>
-                    Your Borkd profile, dog profiles, posts, pawprints, photos, comments, lists,
+                    Your dog profiles, posts, comments, lists,
                     follows, blocks, place suggestions, hazard reports, reports you submitted
                     and consent records.
                   </li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  A photo file marked for deletion stays in storage until clean-up removes it.
+                  We remove photos, videos and files separately. Some can stay in storage after your account
+                  is gone, until clean-up removes them.
                   We cannot confirm removal of an older file that our records do not link to an account.
                 </p>
               </section>
@@ -91,12 +93,13 @@ export default function DeleteAccountPage() {
                 <SectionHeading>Operational records we may retain</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
-                    A minimal deletion record while clean-up completes and for operational audit.
+                    A technical record of the deletion. We keep it after clean-up completes.
                     It contains no mobile number or date of birth.
                   </li>
                   <li>
-                    A record tied to your account ID that blocks new uploads and photo clean-up
-                    queue records while deletion finishes.
+                    Records tied to your account ID: a record that restricts some photo uploads and new video
+                    uploads, and file clean-up records with file paths and links to deleted content. Some of
+                    these records stay after deletion finishes.
                   </li>
                   <li>
                     The history of accepted public place edits, operator moderation and review

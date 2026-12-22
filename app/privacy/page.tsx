@@ -191,17 +191,19 @@ export default function PrivacyPage() {
                   Uninstalling Borkd does not delete your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  If you cannot sign in or clean-up is unfinished, email{" "}
-                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>. For a deletion
-                  request by email, include your registered mobile number and username if you know it.
-                  We verify ownership before acting on a deletion request. If clean-up is unfinished,
-                  we check the cause, carry out photo clean-up and tell you when you can retry.
+                  You need the app to delete your account. If you no longer have the app, install Borkd
+                  again and sign in with the mobile number registered to your account. If you’re signed
+                  out and can’t access that number, you can’t sign back in to delete your account. Need
+                  help? Email{" "}
+                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>. We can’t currently
+                  delete your account by email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  When deletion completes, we remove your sign-in record and mobile number, Borkd and dog
-                  profiles, posts, pawprints, photos, comments, lists, follows, blocks, place suggestions,
-                  hazard reports, reports you submitted and consent records. Photo files marked for
-                  deletion remain in storage until clean-up removes them. We cannot confirm removal of
+                  When deletion completes, we remove your sign-in record and profile, including the mobile
+                  number stored there, and your dog profiles, posts, comments, lists, follows, blocks,
+                  place suggestions, hazard reports, reports you submitted and consent records. We remove
+                  photos, videos and files separately. Some can stay in storage after your account is
+                  gone, until clean-up removes them. We cannot confirm removal of
                   older files that our records do not link to an account.
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
@@ -209,8 +211,9 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit. It contains
-                  no mobile number or date of birth. We may also keep an account ID record that blocks new
-                  uploads and photo clean-up queue records until deletion finishes. The history of
+                  no mobile number or date of birth. We may also keep records tied to your account ID: a record that
+                  restricts some photo uploads and new video uploads, and file clean-up records with file
+                  paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, and reports
                   filed by other members may remain.
                 </p>
@@ -238,7 +241,8 @@ export default function PrivacyPage() {
                     info@borkd.app
                   </a>
                   {" "}
-                  to ask for access to, correction of, or deletion of your information. You can also lodge a
+                  to ask for access to, correction of, or deletion of your personal information, including
+                  removal of your waitlist email address. To delete your Borkd account, you need to use the app. You can also lodge a
                   complaint with the{" "}
                   <a
                     href="https://www.oaic.gov.au/privacy/your-privacy-rights"
