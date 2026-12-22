@@ -158,9 +158,10 @@ export default function PrivacyPage() {
                   the background. A place you select for a post or pawprint can appear with it.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We store the exact spot you mark and the hazard category with your account ID.
-                  Hazard reports do not accept photos or notes. Other signed-in members can see the
-                  spot and category on the map, even if your account is private or you have blocked
+                  We store the exact spot you mark, the hazard category and any hazard type you
+                  type in, with your account ID. Other members do not see a hazard type you type
+                  in. Hazard reports do not accept photos or notes. Other signed-in members can see
+                  the spot and category on the map, even if your account is private or you have blocked
                   them. Other members are not shown who submitted the report, and the map does not
                   show your account name. Members can report a problem with an active hazard warning.
                   Warnings can appear for up to 14 days, or less if an operator expires the warning
