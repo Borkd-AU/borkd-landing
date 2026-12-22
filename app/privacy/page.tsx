@@ -75,7 +75,7 @@ export default function PrivacyPage() {
                 <SectionHeading>What you share</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store the profile information you provide, including your display name, username and
-                  dog details. We also store your posts, pawprints, photos, comments, lists, place
+                  dog details. We also store your posts, pawprints, photos, videos, comments, lists, place
                   suggestions, hazard reports, other reports, follows, blocks and in-app search queries.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -101,6 +101,27 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
+                <SectionHeading>Dog Care</SectionHeading>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Dog Care is private to your Borkd account and does not appear on your public profile.
+                  If you use Dog Care, we store the records you enter for your dogs (vaccines, treatments,
+                  vet visits, weight and documents), details (microchip and registration numbers,
+                  registration and desexing dates, vet and after-hours vet names and phone numbers,
+                  insurer, policy number and claims phone, and emergency contact name and phone),
+                  supplies, reminders, and photos or PDF files you upload (up to 10 MB per file).
+                  Uploaded Dog Care files are stored in a private bucket, and unlinked files are removed
+                  during clean-up after 24 hours.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We also store your device timezone and separate notification preferences so reminders
+                  and weekly recaps run on your local date. Weekly recaps summarise your recent app
+                  activity and upcoming care dates inside the app. Care and recap notifications are sent
+                  only if you turn them on, and the notification text does not include reminder details.
+                  We also keep aggregate, non-identifying Dog Care pilot counts that contain no account ID.
+                </p>
+              </section>
+
+              <section className="space-y-3">
                 <SectionHeading>Location and hazards</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use the suburb and postcode you provide at sign-up as coarse location. If you grant
@@ -110,10 +131,13 @@ export default function PrivacyPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   A hazard report includes the exact spot you mark. Signed-in members looking at that area can
-                  see the active hazard on the map, even if your account is private or you have blocked them.
-                  The map shows it without your account name. A hazard drops out of map results 14 days after
-                  submission. Expiry does not erase the report record or its photos. The record stays until
-                  the reporter’s account is deleted.
+                  see the active hazard category and location on the map, even if your account is private or
+                  you have blocked them. The map shows it without your account name. Any custom text, note
+                  or photos on a hazard report are not shown on the map. Members can report a problem with an
+                  active hazard warning. A hazard drops out of map results 14 days after submission, or
+                  earlier if an operator expires it or suspends the reporter’s account. Expiry does not
+                  erase the report record or any attached photos. The record stays until the reporter’s
+                  account is deleted.
                 </p>
               </section>
 
@@ -127,20 +151,25 @@ export default function PrivacyPage() {
                     Android Advertising ID.
                   </li>
                   <li>
-                    <strong>Crash and error monitoring.</strong> Sentry captures crashes, unhandled
-                    errors and a sample of performance diagnostics so we can fix bugs and keep the app
-                    reliable. We turn off Sentry’s default collection of personal information
-                    (sendDefaultPii: false).
+                    <strong>Error monitoring.</strong> Sentry captures unhandled JavaScript errors and
+                    enumerated application error codes so we can fix bugs and keep the app reliable. We
+                    turn off Sentry’s default collection of personal information (sendDefaultPii: false),
+                    native crash handling, performance tracing, profiling and session replays. We strip
+                    error messages, URLs, breadcrumbs, attachments and user IDs before sending, and set
+                    IP inference to never. Sent diagnostics include app release and build numbers, OS
+                    name and version, code line and column positions, exception type and fixed error codes.
                   </li>
                   <li>
                     <strong>Product analytics and feature flags.</strong> Statsig receives your account
-                    user ID when you are signed in, device and app information, and in-app interactions.
+                    user ID when you are signed in and our environment tier, along with standard device
+                    and app metadata and feature evaluations or in-app interactions.
                     We use this information to measure how features work and roll out updates safely.
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
-                    push token to send community and app notifications via Expo Push, which delivers
-                    through Apple Push Notification service (APNs) and Firebase Cloud Messaging (FCM).
+                    native push token to send community, app, and optional Dog Care or weekly recap
+                    notifications directly through Apple Push Notification service (APNs) on iOS and
+                    Firebase Cloud Messaging (FCM) on Android.
                   </li>
                   <li>
                     <strong>App stores and pre-release testing.</strong> Apple, through the App Store
@@ -169,11 +198,11 @@ export default function PrivacyPage() {
                     through Firebase Cloud Messaging.</li>
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
                     directions through Apple Maps and push delivery through APNs.</li>
-                  <li><strong>Expo</strong> relays push notifications to APNs and FCM.</li>
-                  <li><strong>Sentry (United States)</strong> handles crash and error diagnostics.</li>
+                  <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website.</li>
-                  <li><strong>Resend (Tokyo, Japan and United States)</strong> handles website waitlist emails.</li>
+                  <li><strong>Resend (Tokyo, Japan and United States)</strong> handles website waitlist emails
+                    and internal place-submission alert emails sent to our team.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When Borkd has no photo you can see for a place, the app can use the Google Places ID to
@@ -191,31 +220,48 @@ export default function PrivacyPage() {
                   Uninstalling Borkd does not delete your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  You need the app to delete your account. If you no longer have the app, install Borkd
-                  again and sign in with the mobile number registered to your account. If you’re signed
-                  out and can’t access that number, you can’t sign back in to delete your account. Need
-                  help? Email{" "}
+                  You can also delete your account without reinstalling the app at{" "}
+                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>{" "}
+                  by entering your Australian mobile number and confirming a one-time SMS verification code.
+                  You cannot self-delete while your account is suspended or while a retained map place is
+                  assigned to your account. If you are signed out and cannot access your registered mobile
+                  number, you cannot sign in or use the web SMS check to delete your account. Need help?
+                  Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>. We can’t currently
                   delete your account by email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
+                  We expect account deletion to take about 10 minutes from your request, though it can take
+                  longer. If your connection drops or you do not see a confirmation, your request may still
+                  have reached us and your account may already be deleted or in progress. Try again if
+                  available or check back in the app.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
                   When deletion completes, we remove your sign-in record and profile, including the mobile
-                  number stored there, and your dog profiles, posts, comments, lists, follows, blocks,
-                  place suggestions, hazard reports, reports you submitted and consent records. We remove
-                  photos, videos and files separately. Some can stay in storage after your account is
-                  gone, until clean-up removes them. We cannot confirm removal of
-                  older files that our records do not link to an account.
+                  number stored there, and your dog profiles, Dog Care records, details, supplies, reminders
+                  and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
+                  reports you submitted and consent records. We remove photos, videos and files (including
+                  Dog Care files) separately. Some can stay in storage after your account is gone, until
+                  clean-up removes them. We cannot confirm removal of older files that our records do not
+                  link to an account.
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We may retain a minimal deletion record for clean-up and operational audit. It contains
-                  no mobile number or date of birth. We may also keep records tied to your account ID: a record that
+                  We may retain a minimal deletion record for clean-up and operational audit, including for
+                  under-16 sign-up removals. It contains no mobile number or date of birth. For in-app
+                  deletions, your device stores a random deletion receipt in secure storage and sends a
+                  SHA-256 hash to our server so the app can check completion for up to 30 days on that
+                  device. Once deletion completes, the hash is unlinked from your account ID. Server
+                  receipt hashes expire on UTC day 31 and are purged daily (scheduled at 00:05 UTC).
+                  For web deletion SMS requests, we store keyed HMAC-SHA256 digests of your IPv4 address
+                  (or IPv6 /64 prefix) and mobile number for up to 1 hour to limit SMS requests, then
+                  delete expired entries. We may also keep records tied to your account ID: a record that
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
-                  accepted public place edits, operator moderation and review histories, and reports
-                  filed by other members may remain.
+                  accepted public place edits, operator moderation and review histories, reports filed by
+                  other members, and aggregate Dog Care pilot counts with no account ID may remain.
                 </p>
               </section>
 
@@ -242,7 +288,9 @@ export default function PrivacyPage() {
                   </a>
                   {" "}
                   to ask for access to, correction of, or deletion of your personal information, including
-                  removal of your waitlist email address. To delete your Borkd account, you need to use the app. You can also lodge a
+                  removal of your waitlist email address. To delete your Borkd account, use the app or{" "}
+                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
+                  You can also lodge a
                   complaint with the{" "}
                   <a
                     href="https://www.oaic.gov.au/privacy/your-privacy-rights"

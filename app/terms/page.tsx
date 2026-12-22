@@ -65,8 +65,11 @@ export default function TermsPage() {
               <p className="text-base leading-relaxed sm:text-lg">
                 Borkd is a community-driven map for dog owners. The website
                 lets you learn about Borkd and join the waitlist. In the app,
-                you can find dog-friendly venues, create profiles for yourself
-                and your dogs, and contribute information to the community.
+                you can find dog-friendly venues, create profiles
+                for yourself and your dogs, keep private Dog Care records and
+                reminders (with weekly recaps), and contribute information to
+                the community. Dog Care does not give veterinary advice; always
+                check every date with your vet or the product pack.
               </p>
             </section>
 
@@ -109,8 +112,8 @@ export default function TermsPage() {
               <SectionHeading>User content</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 In the app, you can submit profiles, dog profiles, posts,
-                pawprints, photos, comments, lists, place suggestions, hazard
-                reports, and similar contributions (&ldquo;User Content&rdquo;).
+                pawprints, photos, videos, comments, lists, place suggestions,
+                hazard reports, and similar contributions (&ldquo;User Content&rdquo;).
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>You retain ownership of your User Content.</li>
@@ -119,7 +122,9 @@ export default function TermsPage() {
                   non-exclusive, royalty-free licence to host, display,
                   reproduce, modify (for formatting and moderation), and
                   distribute that content in connection with operating and
-                  promoting Borkd.
+                  promoting Borkd. Private Dog Care records and uploaded Dog Care
+                  files stay private to your account and are not used to promote
+                  Borkd.
                 </li>
                 <li>
                   You confirm you have the right to submit the content and
@@ -157,10 +162,18 @@ export default function TermsPage() {
                 <li>Impersonate another person, business, or venue.</li>
               </ul>
               <p className="text-base leading-relaxed sm:text-lg">
-                We may remove content or suspend accounts that violate these
-                rules.
+                We may use automated filtering to block certain words or phrases
+                in public text fields (such as captions, comments, profile and
+                dog details, lists, and hazard reports). We may remove posts or
+                comments, expire hazard warnings early, or suspend or close
+                accounts that violate these rules or raise safety or legal
+                concerns.
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
+                <li>
+                  You can report posts, pawprints, comments, users, and active
+                  hazard warnings in the app.
+                </li>
                 <li>
                   You can block another user in the app. Blocking hides that
                   user&apos;s content from you except for hazard warnings on
@@ -175,8 +188,11 @@ export default function TermsPage() {
                 Borkd is built on community contributions. We work hard to
                 keep information accurate and current, but we cannot
                 guarantee that every pin, review, or detail is correct or up
-                to date. Always verify directly with venues for things that
-                matter to your dog&rsquo;s safety.
+                to date. Borkd also writes &ldquo;About this spot&rdquo; place
+                summaries with AI from public listings. A person does not read
+                every summary, and summaries can be wrong or out of date. Always
+                verify directly with venues or councils for things that matter to
+                your dog&rsquo;s safety, and follow posted signs.
               </p>
             </section>
 
@@ -238,14 +254,17 @@ export default function TermsPage() {
               <SectionHeading>Account deletion &amp; termination</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 To delete your account in the app, go to Settings → Account
-                details → Close account → Delete. See{" "}
+                details → Close account → Delete. You can also request deletion
+                without reinstalling the app at{" "}
                 <Link
                   href="/delete-account"
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
                 >
                   Delete your account
                 </Link>{" "}
-                for step-by-step instructions and our{" "}
+                using your Australian mobile number and a one-time SMS code. You
+                cannot self-delete while suspended or while a retained map place
+                is assigned to your account. See our{" "}
                 <Link
                   href={{ pathname: "/privacy", hash: "account-deletion" }}
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
@@ -265,9 +284,9 @@ export default function TermsPage() {
               <SectionHeading>Changes to these Terms</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 We may update these Terms from time to time. If we make
-                material changes, we will notify you via email or through
-                Borkd. Continued use after a change constitutes acceptance of
-                the updated Terms.
+                material changes, we will notify you through Borkd (or via email
+                if you joined the waitlist). Continued use after a change
+                constitutes acceptance of the updated Terms.
               </p>
             </section>
 
