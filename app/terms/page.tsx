@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 export const metadata: Metadata = {
   title: "Terms of Service — Borkd",
   description:
-    "Terms of Service for the Borkd website and mobile app, including the app’s End-User Licence Agreement.",
+    "Terms of Service for the Borkd website and mobile app.",
   alternates: { canonical: "https://borkd.app/terms" },
 };
 
@@ -27,18 +27,20 @@ export default function TermsPage() {
                   Terms of Service
                 </RevealHeading>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 13 December 2026
+                  <strong className="font-medium">Effective date:</strong> 23 December 2026
                 </p>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-13
+                  <strong className="font-medium">Version:</strong> 2026-12-23
                 </p>
               </header>
 
             <p className="text-base leading-relaxed text-content-primary sm:text-lg">
-              These Terms of Service (&ldquo;Terms&rdquo;) govern your use of
-              the Borkd website at borkd.app and the Borkd mobile app on iOS
-              and Android. These Terms also serve as Borkd&rsquo;s End-User Licence
-              Agreement (EULA). The app&rsquo;s /legal/eula link opens this page.
+              These Terms of Service (&ldquo;Terms&rdquo;) govern the Borkd
+              service, including the Borkd website at borkd.app and the Borkd
+              mobile app on iOS and Android. For the iOS app, Apple&rsquo;s
+              Standard Licensed Application End User License Agreement applies
+              to the app licence. Our service rules continue to apply when you
+              use Borkd. The in-app EULA link (/legal/eula) opens these Terms.
               By using Borkd, you agree to these Terms.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
@@ -214,9 +216,17 @@ export default function TermsPage() {
             <section className="space-y-3">
               <SectionHeading>End-user licence (EULA)</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                We grant you a limited, non-exclusive, non-transferable,
-                revocable licence to use the Borkd app on devices you own or
-                control for personal, non-commercial purposes.
+                These Terms govern the Borkd service. For the iOS app,
+                Apple&rsquo;s Standard Licensed Application End User License
+                Agreement applies to the app licence. Our service rules continue
+                to apply when you use Borkd. The in-app EULA link opens these
+                Terms.
+              </p>
+              <p className="text-base leading-relaxed sm:text-lg">
+                For the Android app, we grant you a limited, non-exclusive,
+                non-transferable, revocable licence to use the Borkd app on
+                devices you own or control for personal, non-commercial
+                purposes.
               </p>
             </section>
 

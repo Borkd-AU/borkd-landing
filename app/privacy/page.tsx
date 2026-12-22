@@ -28,10 +28,10 @@ export default function PrivacyPage() {
                   Privacy Policy
                 </RevealHeading>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 13 December 2026
+                  <strong className="font-medium">Effective date:</strong> 23 December 2026
                 </p>
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-13
+                  <strong className="font-medium">Version:</strong> 2026-12-23
                 </p>
                 <p className="text-sm text-content-secondary">
                   <strong className="font-medium">Policy URL:</strong>{" "}
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               <p className="text-base leading-relaxed sm:text-lg">
                 This policy applies to the Borkd website at borkd.app, including the waitlist, and
                 the Borkd mobile app on iOS and Android, including pre-release testing where applicable.
-                It replaces the notice dated 7 December 2026.
+                It replaces the notice dated 13 December 2026.
               </p>
 
               <p className="text-base leading-relaxed sm:text-lg">
@@ -66,19 +66,32 @@ export default function PrivacyPage() {
                   We record the agreement version label and the time you accepted. The app’s{" "}
                   <Link href="/legal/eula" className={linkClass}>/legal/eula</Link>
                   {" "}link opens our <Link href="/terms" className={linkClass}>Terms of Service</Link>.
-                  We also record your optional preference to receive Borkd updates. Phone sign-up
-                  does not require an email address; you only enter an email address if you choose
-                  to receive optional Borkd email updates during sign-up or in Settings.
+                  We also record your optional preference to receive Borkd product updates. Phone
+                  sign-up does not require an email address; you only enter an email address if you
+                  choose to receive optional Borkd product updates by email during sign-up or in
+                  Settings. These emails are for Borkd product updates only.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   If you request Borkd email updates, we store your email address (one per account),
-                  whether it is pending confirmation or confirmed, the confirmation link expiry time
-                  (24 hours), and scrambled (hashed) confirmation and unsubscribe link tokens.
-                  Resend sends the confirmation email. Email updates stay off until you confirm your
-                  address. You can turn off email updates and remove that email address at any time
-                  in the app under Settings or by using the unsubscribe link in any update email.
-                  Deleting your account also deletes your email-updates address and subscription
-                  record. This is separate from the website waitlist.
+                  the privacy policy version, the request and confirmation times, whether it is
+                  pending confirmation or confirmed, the confirmation link expiry time (24 hours),
+                  and scrambled (hashed) confirmation and unsubscribe link tokens. We also keep a
+                  short-term request-limit record with your account ID, a scrambled (hashed) copy of
+                  the email address and the request time to limit confirmation emails over a
+                  one-hour window. Resend sends the confirmation email. Email updates stay off until
+                  you confirm your address. A confirmation link expires after 24 hours, but an
+                  unconfirmed address is not automatically deleted when the link expires; it remains
+                  until you confirm it, turn off email updates in Settings, use the unsubscribe
+                  link, delete your account, or we remove expired unconfirmed addresses during
+                  periodic manual clean-up. You can turn off email updates and remove your saved
+                  email address and subscription record at any time in the app under Settings (which
+                  removes it for your account) or by using the unsubscribe link in the confirmation
+                  email or any update email (which removes matching subscriptions for that address).
+                  Turning off or unsubscribing does not immediately remove the one-hour
+                  request-limit record; expired limit entries are removed on later requests or
+                  during periodic manual clean-up. Deleting your account removes your email-updates
+                  address, subscription record, links and request-limit records. This is separate
+                  from the website waitlist.
                 </p>
               </section>
 
@@ -174,7 +187,8 @@ export default function PrivacyPage() {
                 <SectionHeading id="diagnostics-analytics-and-notifications">4. Diagnostics, analytics, and notifications</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
-                    <strong>Advertising and tracking.</strong> Borkd contains no third-party ads.
+                    <strong>Advertising and tracking.</strong> Borkd does not currently contain
+                    third-party ads or paid placements.
                     We do not sell personal information or track you across other companies’ apps or
                     websites. The iOS app declares tracking off, and the Android app does not use the
                     Android Advertising ID.
