@@ -149,7 +149,9 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store the exact spot you mark, the hazard category and any hazard type you
                   type in, with your account ID. Other members do not see a hazard type you type
-                  in. Hazard reports do not accept photos or notes. Other signed-in members can see
+                  in. Older app versions allow notes and photos on hazard reports. Newer versions do
+                  not. Borkd stores notes with the report and photos separately. The map shows neither to
+                  other members. Section 6 explains photo clean-up. Other signed-in members can see
                   the spot and category on the map, even if your account is private or you have blocked
                   them. Other members are not shown who submitted the report, and the map does not
                   show your account name. Members can report a problem with an active hazard warning.
