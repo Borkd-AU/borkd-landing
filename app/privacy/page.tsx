@@ -66,7 +66,8 @@ export default function PrivacyPage() {
                   We record the agreement version label and the time you accepted. The app’s{" "}
                   <Link href="/legal/eula" className={linkClass}>/legal/eula</Link>
                   {" "}link opens our <Link href="/terms" className={linkClass}>Terms of Service</Link>.
-                  Phone sign-up does not require an email address.
+                  We also record your optional preference to receive Borkd product updates. Phone
+                  sign-up does not require an email address.
                 </p>
               </section>
 
