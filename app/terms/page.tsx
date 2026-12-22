@@ -270,11 +270,17 @@ export default function TermsPage() {
               <SectionHeading>Account deletion &amp; termination</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 To delete your account in the app, go to Settings → Account
-                details → Close account → Delete. You need the app to delete
-                your account. If you no longer have the app, install Borkd again
-                and sign in with the mobile number registered to your account.
-                If your account uses a non-Australian mobile number or you
-                cannot access your registered mobile number, you can email{" "}
+                details → Close account → Delete. You can also request deletion
+                without reinstalling the app at{" "}
+                <Link
+                  href="/delete-account"
+                  className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
+                >
+                  Delete your account
+                </Link>
+                . The web form accepts Australian mobile numbers only (starting
+                with 04 or +614) and a one-time SMS code. If your account uses
+                another mobile number, delete your account in the app or email{" "}
                 <a
                   href="mailto:info@borkd.app"
                   className="text-content-accent underline underline-offset-4"
@@ -283,7 +289,9 @@ export default function TermsPage() {
                 </a>{" "}
                 for help (we cannot delete your account by email). You cannot
                 self-delete while suspended or while a retained map place is
-                assigned to your account. See our{" "}
+                assigned to your account. We expect account deletion to take
+                about 10 minutes from your request. It can take longer. If the
+                connection drops, check the result before trying again. See our{" "}
                 <Link
                   href={{ pathname: "/privacy", hash: "account-deletion" }}
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"

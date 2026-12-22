@@ -251,15 +251,22 @@ export default function PrivacyPage() {
                   Uninstalling Borkd does not delete your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  You need the app to delete your account. If you no longer have the app, install Borkd
-                  again and sign in with the mobile number registered to your account.
-                  If your account uses a non-Australian mobile number, delete your account in the app or email{" "}
+                  You can also delete your account without reinstalling the app at{" "}
+                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
+                  The web deletion form accepts Australian mobile numbers only (starting with 04 or
+                  +614) and confirms your request with a one-time SMS verification code. If your
+                  account uses another mobile number, delete your account in the app or email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a> for help.
                   You cannot self-delete while your account is suspended or while a retained map
                   place is assigned to your account. If you are signed out and cannot access your
-                  registered mobile number, you cannot sign in to delete your account. Need help? Email{" "}
+                  registered mobile number, you cannot sign in or use the web SMS check to delete
+                  your account. Need help? Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>. We cannot
                   delete your account by email.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We expect account deletion to take about 10 minutes from your request. It can take
+                  longer. If the connection drops, check the result before trying again.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When deletion completes, we remove your sign-in record and profile, including the mobile
@@ -275,8 +282,12 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit, including for
-                  under-16 sign-up removals. It contains no mobile number or date of birth.
-                  We may also keep records tied to your account ID: a record that
+                  under-16 sign-up removals. It contains no mobile number or date of birth. Your device
+                  can check the result of an in-app deletion for up to 30 days after the request. We
+                  unlink the server’s receipt hash from your account when deletion completes. It expires
+                  31 calendar days after it was created, using UTC dates. For web SMS requests, we use
+                  hashed network addresses and phone numbers to limit requests over a one-hour window.
+                  Scheduled clean-up removes expired entries. We may also keep records tied to your account ID: a record that
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, reports filed by
@@ -307,7 +318,8 @@ export default function PrivacyPage() {
                   </a>
                   {" "}
                   to ask for access to, correction of, or deletion of your personal information, including
-                  removal of your waitlist email address. To delete your Borkd account, use the app.
+                  removal of your waitlist email address. To delete your Borkd account, use the app or{" "}
+                  <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
                   You can also lodge a
                   complaint with the{" "}
                   <a
