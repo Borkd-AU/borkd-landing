@@ -18,9 +18,6 @@ header>*{pointer-events:auto}
 .mark img{height:32px;width:auto}
 #walked{padding:9px 0;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s}
 .walking #walked{opacity:1}
-.btn{font:600 16px/1 "DM Sans",sans-serif;background:var(--ink);color:#fff;border:0;padding:16px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s}
-.btn:hover{background:var(--blue)}.btn:active{transform:translateY(2px)}
-header .btn{background:#fff;color:var(--ink)}header .btn:hover{background:var(--yellow)}
 :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
 .skip{position:fixed;left:-999px;top:8px;z-index:20;background:#fff;padding:12px;color:var(--ink)}.skip:focus{left:8px}
 
@@ -39,16 +36,8 @@ a{color:inherit}
 h1{color:var(--yellow);font-size:min(15.3vw,30vh);line-height:.8;letter-spacing:-.035em;white-space:nowrap;margin:1vh 0 0 -.03em}
 .hero .sign{position:absolute;left:var(--m);bottom:var(--m)}
 .hero .lead{font-size:23px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
-form,.sign{grid-template-columns:minmax(0,1fr)}form{display:grid;gap:8px}label{font-weight:600}
-.row{display:flex}
-input{flex:1;min-width:0;font:500 17px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:0;border-radius:0;padding:0 14px;height:54px}
-input::placeholder{color:#5d5b8a}
-.row .btn{height:54px}
-.msg{font-weight:600;min-height:0}.msg:empty{display:none}
-form.done label,form.done .row{display:none}form.done .msg{font-size:21px;line-height:1.3;background:var(--ink);color:#fff;padding:18px}
-form.bad input[aria-invalid=true]{box-shadow:inset 0 0 0 3px #b3102b}
-
-.msg:focus-visible{outline:0;box-shadow:none}
+.sign{grid-template-columns:minmax(0,1fr)}
+.sign .availability{font-size:16px;line-height:1.4;font-weight:600;text-wrap:balance;color:var(--yellow)}
 .care{width:min(560px,100%)}
 .rec{background:#E7ECFF;padding:18px 20px}
 .who{display:flex;gap:14px;align-items:center;padding-bottom:12px;font-size:20px}.who img{width:64px;height:64px;border-radius:50%}
@@ -60,8 +49,7 @@ footer a{display:inline-block;padding:6px 0;margin-right:16px}footer p+p{max-wid
 @media(max-width:760px),(max-width:1000px) and (orientation:portrait){
  body{font-size:16px}
  #walked{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 54px);left:var(--m);font-size:14px;padding:7px 10px}
- header .btn{padding:14px 15px;font-size:15px}
- .row .btn{padding:0 15px}input{padding:0 11px;font-size:16px}.at2 #walked{opacity:0}
+ .at2 #walked{opacity:0}
  .pane{align-items:flex-end;padding:120px 12px 12px}
  .sign{padding:20px 18px 18px;gap:12px;width:100%}
  h2{font-size:36px}
@@ -73,8 +61,7 @@ footer a{display:inline-block;padding:6px 0;margin-right:16px}footer p+p{max-wid
  .rec{padding:14px 16px}.who img{width:48px;height:48px}
 }
 @media(max-width:760px) and (max-height:740px){.tall{display:none}.ask{gap:9px;padding:14px 16px}.care>p,.sign .small{font-size:13px}h2{font-size:31px}}
-@media(max-width:380px){.row{flex-direction:column}.row .btn{width:100%}input{flex:none;width:100%}header .btn{font-size:14px;padding:12px}}
-@media(prefers-reduced-motion:reduce){.sign,.prints,.btn{transition:none;transform:none}.stop{height:110vh;margin-bottom:20vh}}
+@media(prefers-reduced-motion:reduce){.sign,.prints{transition:none;transform:none}.stop{height:110vh;margin-bottom:20vh}}
 .ph{display:none}@media(max-width:760px),(max-width:1000px) and (orientation:portrait){.ph{display:inline}}
 
 header nav{display:flex;align-items:center;gap:22px;font-size:16px;font-weight:700}
@@ -143,7 +130,7 @@ figcaption span{position:absolute;top:-34px;left:12px}
  .docs{font-size:12px}
 }
 @media(max-width:380px){
- header{gap:4px;padding-inline:10px}header nav{gap:9px;font-size:13px}header .btn{padding:10px;font-size:13px;min-height:42px}.mark{font-size:20px}.mark img{height:23px}
+ header{gap:4px;padding-inline:10px}header nav{gap:9px;font-size:13px}.mark{font-size:20px}.mark img{height:23px}
  .actions span{font-size:11px;padding:6px}.ask{padding:10px;gap:6px}.ask h2{font-size:27px}
  .pin em{font-size:11px;padding:2px 3px}.place-info{padding:8px}#card{font-size:13px}
  .care{gap:7px;padding:12px}.rec{padding:10px}.who{padding-bottom:5px}.who img{width:34px;height:34px}dl{gap:5px;font-size:14px}
@@ -247,7 +234,6 @@ figcaption span{position:absolute;top:-34px;left:12px}
 @media(max-width:380px){
  .hero .sign,.end .sign{padding:14px;gap:8px}
  .hero .lead{font-size:16px}
- .row input,.row .btn{height:46px;min-height:46px}
 }
 @media(max-width:760px){
  .ask .tall{display:inline}.ask h2{font-size:min(6.8vw,30px);text-wrap:nowrap}
@@ -264,20 +250,15 @@ figcaption span{position:absolute;top:-34px;left:12px}
 #walked b,h2{color:var(--yellow)}
 #walked{font-weight:500}
 .stop .sign{padding:0}
-.btn,.row,input,.rec{border-radius:24px}
-.row{background:white;border-radius:36px;padding:5px}
-.row .btn{background:var(--yellow);color:var(--ink);border-radius:32px}
-.row .btn:hover{background:var(--ink);color:white}
-form.done .msg{background:transparent;padding:0;color:var(--yellow)}
-.rec{color:var(--ink)}
-.sign>p:not(.small,.disclaimer),.end form>p:first-child{text-wrap:pretty}
+.rec{border-radius:24px;color:var(--ink)}
+.sign>p:not(.small,.disclaimer,.availability){text-wrap:pretty}
 h2{font-size:min(7.4vw,12vh);line-height:.97}
 @media(min-width:761px) and (orientation:landscape),(min-width:1001px){
  .pane{padding-inline:5vw}
  .hero .sign{left:5vw;bottom:6vh;width:min(39vw,535px)}
  .hero .pane{padding-inline:var(--m)}
  .sign{width:43vw;gap:clamp(14px,2.4vh,30px)}
- .sign>p:not(.small,.disclaimer),.end form>p:first-child{font-size:clamp(18px,1.65vw,26px);line-height:1.35;max-width:34ch}
+ .sign>p:not(.small,.disclaimer,.availability){font-size:clamp(18px,1.65vw,26px);line-height:1.35;max-width:34ch}
  [data-stop="1"] .sign{width:48vw;margin-left:3vw}
  [data-stop="1"] h2{font-size:min(9vw,14vh)}
  #pins .pane{align-items:flex-start;padding-top:max(84px,10vh)}
@@ -292,7 +273,6 @@ h2{font-size:min(7.4vw,12vh);line-height:.97}
  .care h2{font-size:min(6vw,9vh)}
  .care>p:not(.small,.disclaimer){font-size:clamp(16px,1.4vw,22px);max-width:none}
  .end .sign{width:min(43vw,620px)}
- .end form>p:first-child{margin-bottom:10px}
 }
 @media(min-width:761px) and (max-height:800px){
  .care,.ask{gap:7px}
@@ -312,17 +292,12 @@ h2{font-size:min(7.4vw,12vh);line-height:.97}
  .ask h2{display:block;font-size:min(7vw,4svh);white-space:normal;text-wrap:balance}
  .ask .tall{display:inline}
  .care h2{font-size:min(11vw,5.5svh)}
- .row{flex-direction:row}
- .row input{width:0;flex:1}
- .row .btn{width:auto;padding-inline:12px;font-size:14px}
  .sign>p{line-height:1.35}
  .prints{margin-bottom:14px}
 }
 @media(max-width:380px),(max-width:760px) and (max-height:740px){
  .pane{padding-inline:12px;padding-bottom:14px}
  .hero .sign{inset:auto 12px 14px}
- .row .btn{font-size:13px;padding-inline:10px}
- .row input{padding-inline:8px}
  [data-stop="3"] h2,.care h2{font-size:4.8svh}
  .ask h2,.ask:not(.long-card) h2{font-size:6.7vw}
  .ask .disclaimer{line-height:1.18}
@@ -383,7 +358,6 @@ h1{font-size:min(19vw,33vh)}
 .care .docs img{height:min(11vh,122px)}
 .care .rec{padding-block:12px}
 .care .who{padding-bottom:6px}
-.end form>p:first-child{font-size:16px;margin:0}
 @media(min-width:761px) and (orientation:landscape),(min-width:1001px){
  .ask,.care{gap:9px}
  .care h2{font-size:min(5.4vw,8vh)}
@@ -420,7 +394,6 @@ h1{font-size:min(19vw,33vh)}
  .care .who img{width:31px;height:31px}
  .end h2{font-size:6.5svh}
  .end .sign{gap:6px}
- .end form>p:first-child{font-size:14px}
  .hero .sign{gap:7px}
  .hero .lead{font-size:15px}
 }
@@ -430,7 +403,6 @@ h1{font-size:min(19vw,33vh)}
 @media(max-width:760px),(max-width:1000px) and (orientation:portrait){
  h1{line-height:.99}
  .end h2{font-size:min(13vw,6.6svh)}
- .hero .sign:has(.bad) .cue{display:none}
 }
 @media(max-width:380px){
  footer{font-size:13px;line-height:1.25;padding-block:8px;gap:4px}
@@ -443,7 +415,6 @@ h1{font-size:min(19vw,33vh)}
  #pins .pin b{width:25px;height:25px}
  #pins .pin[aria-pressed=true] b{transform:rotate(-45deg);outline-width:2px}
  #pins .pin img{width:17px;height:17px}
- .hero .sign:has(.bad) .small{display:none}
 }
 
 .hero h1{font-size:min(11vw,14.4vh);line-height:1;margin-left:0;white-space:nowrap}

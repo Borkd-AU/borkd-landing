@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Borkd: Check before you go.</title>
-<meta name="description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Join the waitlist.">
+<meta name="description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome.">
 <meta name="theme-color" content="#3A39FF">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="canonical" href="https://www.borkd.app/">
 <meta property="og:title" content="Borkd: Check before you go.">
-<meta property="og:description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Join the waitlist.">
+<meta property="og:description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome.">
 <meta property="og:url" content="https://www.borkd.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Borkd">
@@ -18,10 +18,9 @@
 <meta property="og:image" content="https://www.borkd.app/opengraph-image">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/walk/style.css">
-<noscript><style>form.wait{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#join">Skip to the waitlist</a>
+<a class="skip" href="#top">Skip to main content</a>
 <canvas id="map" aria-hidden="true"></canvas>
 <svg id="finish" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <path fill="none" stroke="white" stroke-width="7.8533" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M62 110 C62 104 59.041018 97 59.041018 90.239993 A4.6 4.6 0 0 1 66.1528 86.3863C95.4718 105.496 120.941 91.6219 120.941 66.7531C120.941 41.8843 94.6866 38.2194 78.1947 40.0519C61.7027 41.8843 63.4963 63.7833 80.8896 58.1145C100.969 51.57 90.761 3.92664 56.8056 3.92665C20.6804 3.92666 3.92662 35.91 3.92665 64.3971C3.92667 86.6481 17.9092 103.27 37.3574 99.9987C56.8056 96.7277 52.5404 74.8682 41.8076 53.6642"/>
@@ -34,25 +33,16 @@
 <header>
   <a href="#top" class="mark" aria-label="Borkd, back to the start"><img src="/walk/assets/logo-mark-white.svg" alt=""><span>borkd</span></a>
   <p id="walked"><b>0.0 km</b> walked with Banjo</p>
-  <nav aria-label="Main"><a href="/features">Features</a><a class="btn" href="#join">Join the waitlist</a></nav>
+  <nav aria-label="Main"><a href="/features">Features</a></nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="stop hero" data-stop="0">
     <div class="pane">
       <h1>There’s allowed. <br>Then there’s <br class="ph">welcomed.</h1>
       <div class="sign yellow">
         <p class="lead">The dog’s coming too. Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Check it before you say the W-word.</p>
-        <form class="wait" method="post" novalidate>
-          <label for="e1">Email address</label>
-          <div class="row"><input id="e1" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-describedby="m1"><button class="btn" disabled>Join the waitlist</button></div>
-          <p class="msg" id="m1" role="status"></p>
-        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-            <label>Leave this field empty<input type="text" name="borkd_check" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-bwignore="true" data-lpignore="true" data-form-type="other"></label>
-          </div>
-        </form>
-        <noscript><p>Join the waitlist. Write to <a href="mailto:info@borkd.app">info@borkd.app</a>.</p></noscript>
-        <p class="small">Not in the stores yet. Sydney first. See our <a href="/privacy">privacy policy</a>.</p>
+        <p class="availability">Coming soon to the App Store and Google Play. Sydney first.</p>
         <p class="small cue">These are Sydney’s real footpaths. Scroll to take Banjo for a walk.</p>
       </div>
     </div>
@@ -144,21 +134,11 @@
   </section>
 
   <section class="stop end" data-stop="6" id="join">
-    <span id="waitlist" style="position:absolute;top:0"></span>
     <div class="pane">
       <div class="sign yellow">
         <h2>Good places, found. <span>Good dog, obviously.</span></h2>
         <p class="body">Next time, let’s get those paws sandy.</p>
-        <form class="wait" method="post" novalidate>
-          <p>We’ll email you when you can download Borkd.</p><label for="e2">Email address</label>
-          <div class="row"><input id="e2" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-describedby="m2"><button class="btn" disabled>Join the waitlist</button></div>
-          <p class="msg" id="m2" role="status"></p>
-        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-            <label>Leave this field empty<input type="text" name="borkd_check" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-bwignore="true" data-lpignore="true" data-form-type="other"></label>
-          </div>
-        </form>
-        <noscript><p>Join the waitlist. Write to <a href="mailto:info@borkd.app">info@borkd.app</a>.</p></noscript>
-        <p class="small">We use your email for Borkd waitlist updates. Want to leave the list? Write to <a href="mailto:info@borkd.app">info@borkd.app</a>. See our <a href="/privacy">privacy policy</a>.</p>
+        <p class="availability">Coming soon to the App Store and Google Play. Sydney first.</p>
       </div>
     </div>
   </section>
@@ -176,7 +156,6 @@
 .hero:not(.in) h1{opacity:1;white-space:normal;margin:48px 0 24px;font-size:min(10vw,96px)}
 .stop .sign h2{font-size:min(9vw,72px)}
 #join{position:relative;scroll-margin-top:64px}</style></noscript>
-<script src="/walk/waitlist.js"></script>
 <script src="/walk/assets/sydney.js"></script>
 <script src="/walk/app.js"></script>
 </body>

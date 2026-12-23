@@ -11,7 +11,7 @@ import { preload } from "react-dom";
  *   SiteHeader        — Figma node 134:5659 (sky + field, man + jojo)
  *   SiteHeaderAlt     — Figma node 157:271  (autumn forest, girl + retriever)
  *
- * The top bar (logo + nav + Download CTA) is rendered separately as
+ * The top bar (logo + nav) is rendered separately as
  * `FloatingTopBar` so it stays pinned to the top of the viewport on
  * scroll instead of disappearing with the hero.
  */
@@ -22,7 +22,6 @@ export function FloatingTopBar() {
       <div className="pointer-events-auto mx-auto flex max-w-[1440px] items-center justify-between gap-3 sm:gap-4">
         <Logo />
         <NavPill />
-        <DownloadCta />
       </div>
     </div>
   );
@@ -89,13 +88,9 @@ export function SiteHeader() {
           />
         </div>
 
-        {/* Pre-launch CTA — single "Join the waitlist" button. When
-            the app ships, swap this for the store-button pair (see git
-            history for the markup). */}
         <div className="absolute inset-x-0 bottom-[8%] z-10 flex flex-col items-center px-6 lg:bottom-[6%]">
-          <WaitlistCta />
           <p className="mt-4 text-center text-sm text-content-secondary sm:text-base">
-            Not in stores yet. We&rsquo;re starting in Sydney.
+            Coming soon to the App Store and Google Play. Sydney first.
           </p>
         </div>
       </div>
@@ -206,12 +201,8 @@ export function SiteHeaderAlt() {
             <span className="borkd-emoji-word" data-emoji="🐶">your pup</span>
           </h1>
           <div className="flex flex-col items-center gap-4 lg:items-start">
-            {/* Pre-launch CTA — single "Join the waitlist" button.
-                When the app ships, swap this for the store-button pair
-                (see git history for the markup). */}
-            <WaitlistCta />
             <p className="text-center text-sm text-white/85 sm:text-base lg:text-left">
-              Not in stores yet. We&rsquo;re starting in Sydney.
+              Coming soon to the App Store and Google Play. Sydney first.
             </p>
           </div>
         </div>
@@ -268,36 +259,6 @@ function NavPill({ className = "" }: { className?: string }) {
         )}
       </ul>
     </nav>
-  );
-}
-
-function DownloadCta() {
-  return (
-    <Link
-      href="/#waitlist"
-      className="inline-flex h-[40px] shrink-0 items-center rounded-full bg-background-accent px-4 text-content-contrast shadow-md transition-opacity hover:opacity-90 sm:h-[48px] sm:px-5"
-    >
-      <em className="font-display text-[16px] italic tracking-tight sm:text-[20px]">
-        <span className="sm:hidden">Join</span>
-        <span className="hidden sm:inline">Join waitlist</span>
-      </em>
-    </Link>
-  );
-}
-
-// Pre-launch hero CTA. Big version of DownloadCta, sized like the
-// store buttons it replaces so the hero composition holds its weight.
-// Swap back to the StoreButton pair when the app ships.
-function WaitlistCta() {
-  return (
-    <Link
-      href="#waitlist"
-      className="inline-flex h-[56px] shrink-0 items-center justify-center rounded-full bg-background-accent px-7 text-content-contrast shadow-md transition-opacity hover:opacity-90 sm:h-[59px] sm:px-8"
-    >
-      <em className="font-display text-[20px] italic tracking-tight sm:text-[22px]">
-        Join the waitlist
-      </em>
-    </Link>
   );
 }
 

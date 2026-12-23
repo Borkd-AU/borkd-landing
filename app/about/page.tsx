@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { RevealScope } from "@/components/landing/RevealScope";
 import { RevealHeading } from "@/components/landing/RevealHeading";
@@ -166,15 +165,7 @@ export default function AboutPage() {
                   them.
                 </p>
                 <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  If that sounds like you,{" "}
-                  <Link
-                    href="/#waitlist"
-                    className="text-content-accent underline underline-offset-4"
-                  >
-                    join the waitlist
-                  </Link>
-                  . We&rsquo;ll be in touch when there&rsquo;s something worth
-                  opening.
+                  Coming soon to the App Store and Google Play. Sydney first.
                 </p>
               </section>
 

@@ -101,7 +101,7 @@ export default function ContactPage() {
                   href="mailto:info@borkd.app"
                   description={
                     <>
-                      Questions, waitlist, what we&rsquo;re building, or just
+                      Questions, what we&rsquo;re building, or just
                       to say hello.
                     </>
                   }

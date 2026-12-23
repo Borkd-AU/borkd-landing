@@ -40,7 +40,7 @@ function fit(){const topOf=(i,q)=>{let y=0;for(let n=$(q,stops[i]);n&&!n.classLi
   else if(i===2){v.s=Math.max(.08,Math.min(W/1300,(B-132)/960));v.oy=y((B+110)/2);v.h=Math.min(W<360?36:40,315*v.s);v.bottom=B}
   else if(i===6){v.bottom=B;fitEnd(v,0)}
   else{v.oy=y(B-(i===3?16:i===4?62:i===5?22:44));v.h=Math.min(v.h,B-(i===3?90:i===5?102:150))}if(v.h<30)v.h=0})}
-// Fit the mark above the form as the footer comes into view.
+// Fit the mark above the closing text as the footer comes into view.
 function fitEnd(v,footer){
  const room=v.bottom-footer;
  v.s=Math.max(.02,Math.min(W/2100,(room-95)/1700));
@@ -117,10 +117,10 @@ function setup(){
  vec2 sc(vec3 a){return a.xy/a.z+uO.yz*uR*.5;}`;
  const poly=prog(common+`layout(location=0)in vec2 a;out float w;void main(){vec3 q=pr(a);w=q.z;gl_Position=vec4((q.xy+uO.yz*uR*.5*q.z)/(uR*.5),0.,q.z);}`,`in float w;uniform vec4 uK,uQ;uniform vec3 uF;out vec4 o;void main(){vec3 k=mix(uK.rgb,min(uK.rgb,vec3(.16,.33,.36)),uQ.x*smoothstep(.56,.66,gl_FragCoord.y/uQ.y));o=vec4(mix(k,uF,smoothstep(1.5,3.2,w)),1.);}`);
  const line=prog(common+`layout(location=0)in vec2 c;layout(location=1)in vec2 a;layout(location=2)in vec2 b;layout(location=3)in vec4 e;
- uniform float uS,uMin,uWid,uLead;uniform vec4 uG;uniform vec3 uRing;out vec2 q;out float len,hw,near,far;
+ uniform float uS,uMin,uWid,uLead;uniform vec4 uG;out vec2 q;out float len,hw,near,far;
  void main(){vec2 A=a*uS,B=b*uS;float wd=uWid;if(uLead>=0.){B=mix(A,B,clamp((uLead-e.x)/max(e.y-e.x,.01),0.,1.));wd=e.z;}
  vec3 pa=pr(A),pb=pr(B);if(pa.z<.12||pb.z<.12||(uLead>=0.&&e.x>=uLead)){gl_Position=vec4(2.,2.,2.,1.);return;}
- vec2 mid=(A+B)*.5;float d=distance(mid,uG.xy),r=distance(mid,uRing.xy);near=(1.-smoothstep(uG.z*.25,uG.z,d))+exp(-pow((r-uRing.z)/260.,2.))*step(1.,uRing.z);if(d>uG.w){gl_Position=vec4(2.,2.,2.,1.);return;}
+ vec2 mid=(A+B)*.5;float d=distance(mid,uG.xy);near=(1.-smoothstep(uG.z*.25,uG.z,d));if(d>uG.w){gl_Position=vec4(2.,2.,2.,1.);return;}
  vec2 s=sc(pa),t=sc(pb),dir=t-s;len=length(dir);dir=len>.001?dir/len:vec2(1,0);vec2 n=vec2(-dir.y,dir.x);
  float w=mix(pa.z,pb.z,c.x);far=smoothstep(1.4,3.,w);hw=max(uMin,wd*uC.z/w*(uLead>=0.?1.:(1.+near*.5)))*.5;float R=hw+1.;q=vec2(mix(-R,len+R,c.x),c.y*R);vec2 p=s+dir*q.x+n*q.y;gl_Position=vec4(p/(uR*.5),0.,1.);}`,
  `in vec2 q;in float len,hw,near,far;uniform vec4 uK,uQ;uniform vec3 uHi;out vec4 o;void main(){float d=length(vec2(q.x-clamp(q.x,0.,len),q.y));float a=clamp(hw+.5-d,0.,1.);float n=clamp(near,0.,1.);o=vec4(mix(uK.rgb,uHi,n),a*mix(uK.a,1.,n)*(1.-far)*(1.-.62*uQ.x*smoothstep(.56,.66,gl_FragCoord.y/uQ.y)));}`);
@@ -139,7 +139,7 @@ function decal(text,d,wide,bearing,off=[0,0],phoneOnly,from=0){if(!G)return;cons
  const p=at(route,cum,d),o=[];const w=wide/2,h=wide/8,cc=Math.cos(-bearing),s=Math.sin(-bearing);for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const X=i*w+off[0],Y=j*h+off[1];o.push(p[0]+X*cc-Y*s,p[1]+X*s+Y*cc,(i+1)/2,(1-j)/2)}
  const v=gl.createVertexArray();gl.bindVertexArray(v);G.buf(new Float32Array(o));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);G.decals.push({v,t,phoneOnly,from})}
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),BLUE=hex('#3A39FF');
-let ring=[0,0,0],reveal=still.matches?1e6:0,leadTo=0,dogM=[0,0],glow=400,inkA=1,title=1,leg=0;
+let reveal=still.matches?1e6:0,leadTo=0,dogM=[0,0],glow=400,inkA=1,title=1,leg=0;
 // When WebGL is unavailable, paint a still for the current camera from
 // the same geometry. Keep the last still during travel between stops.
 const flat=G?null:cv.getContext('2d');
@@ -179,9 +179,9 @@ function paintStill(){
 function draw(){if(!G)return paintStill();const h=+cv.dataset.h;gl.viewport(0,(h-H)*dpr,W*dpr,H*dpr);gl.disable(gl.SCISSOR_TEST);gl.clearColor(...BLUE,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const bindProgram=o=>{gl.useProgram(o.p);gl.uniform4f(o.u.uC,cam.x,cam.y,cam.s*dpr,cam.p);gl.uniform4f(o.u.uO,cam.b,cam.ox,cam.oy,0);gl.uniform2f(o.u.uR,W*dpr,H*dpr);gl.uniform1f(o.u.uD,D()*dpr);if(o.u.uQ)gl.uniform4f(o.u.uQ,o.lead?0:title,H*dpr,0,0);return o.u};
  let u=bindProgram(G.poly);gl.uniform3f(u.uF,...BLUE);for(const[o,c]of[[G.water,'#0D0A66'],[G.parks,'#BBCF63']]){gl.uniform4f(u.uK,...hex(c),1);gl.bindVertexArray(o.v);gl.drawArrays(gl.TRIANGLES,0,o.n)}
- u=bindProgram(G.line);gl.uniform1f(u.uS,.25);gl.uniform1f(u.uMin,(cam.s<.2?.8:1.1)*dpr);gl.uniform1f(u.uWid,3.2);gl.uniform1f(u.uLead,-1);gl.uniform4f(u.uG,...dogM,glow,reveal);gl.uniform3f(u.uRing,...ring);gl.uniform4f(u.uK,...hex('#B9B8FF'),cam.s<.2?.62:.75);gl.uniform3f(u.uHi,1,1,1);gl.bindVertexArray(G.lv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.ln);
+ u=bindProgram(G.line);gl.uniform1f(u.uS,.25);gl.uniform1f(u.uMin,(cam.s<.2?.8:1.1)*dpr);gl.uniform1f(u.uWid,3.2);gl.uniform1f(u.uLead,-1);gl.uniform4f(u.uG,...dogM,glow,reveal);gl.uniform4f(u.uK,...hex('#B9B8FF'),cam.s<.2?.62:.75);gl.uniform3f(u.uHi,1,1,1);gl.bindVertexArray(G.lv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.ln);
  u=bindProgram(G.tex);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.uA,inkA);if(cam.s>.3&&inkA>0.)for(const d of G.decals){if(d.from>leg)continue;if(d.phoneOnly!==undefined&&d.phoneOnly!==phone)continue;gl.bindTexture(gl.TEXTURE_2D,d.t);gl.bindVertexArray(d.v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);u=bindProgram(G.line);gl.uniform1f(u.uS,1);gl.uniform1f(u.uMin,5*dpr);gl.uniform1f(u.uLead,leadTo);gl.uniform4f(u.uG,0,0,1,1e9);gl.uniform3f(u.uRing,0,0,0);gl.uniform4f(u.uK,1,1,1,1);gl.bindVertexArray(G.dv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.dn)}
+ gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);u=bindProgram(G.line);gl.uniform1f(u.uS,1);gl.uniform1f(u.uMin,5*dpr);gl.uniform1f(u.uLead,leadTo);gl.uniform4f(u.uG,0,0,1,1e9);gl.uniform4f(u.uK,1,1,1,1);gl.bindVertexArray(G.dv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.dn)}
 
 /* ---------- pins ---------- */
 // A sixth place on the existing path between the southern pair.
@@ -242,7 +242,6 @@ function frame(now){
  const target=scrollY;const prev=sy;sy=still.matches||!G?target:Math.abs(target-sy)<.4?target:mix(sy,target,.16);if(sy!==prev)dirty=true;
  if(still.matches)reveal=1e6;
  if(reveal<14000){reveal=Math.min(14000,((now-intro)/1900)**1.6*9000+500);dirty=true}
- if(ring[2]>0){ring[2]+=still.matches?1e5:38;dirty=true;if(ring[2]>6500)ring[2]=0}
  if(trip)dirty=true;
  if(dirty||now-lastMove<420){dirty=false;step(now);draw()}
  requestAnimationFrame(frame)}
@@ -260,7 +259,11 @@ function step(now){
  const near=f<.045?i:f>.955?i+1:-1;if(near!==cur){cur=near;stops.forEach((s,k)=>s.classList.toggle('in',k===cur));if(cur!==2){here=0;trip=null;dogAt=S.pins[0].slice()}else {chips.forEach((c,j)=>c.setAttribute('aria-pressed',j===0));pinEls.forEach(el=>el.hidden=false);show(1)}}
  title=i===0?clamp(1-f*4):0;inkA=i===2||i===5?clamp((f-.1)*5):i===1||i===4?clamp((.95-f)*6):1;root.classList.toggle('at2',cur>=2&&cur<=5);root.classList.toggle('walking',i>0||f>.05);
  // Hold the camera until the foreground has cleared, then restore map detail.
- const footer=Math.max(0,scrollY-tops[6][1]-(phone?0:Math.max(0,H-$('.end .sign').offsetTop-$('.end .sign').offsetHeight-16)));
+ // Keep both the closing copy and Banjo's paws clear of the footer.
+ const end=V[6],sign=$('.end .sign');
+ const paws=H/2*(1-end.oy)+(logoC[1]-E[1])*end.s;
+ const clearance=phone?0:Math.max(0,H-Math.max(paws,sign.offsetTop+sign.offsetHeight)-16);
+ const footer=Math.max(0,scrollY-tops[6][1]-clearance);
  if(phone)fitEnd(V[6],footer);
  root.style.setProperty('--footer',-footer+'px');
  frameMap(f<.5?i:i+1,ease(clamp((Math.min(f,1-f)-.045)/.21)),footer);
@@ -327,12 +330,6 @@ function step(now){
 }
 let endT=0;
 function moved(now,dx){lastMove=now;if(Math.abs(dx)>.4)face=dx>0?1:-1}
-
-document.addEventListener('waitlist-change',event=>{
- size();
- if(event.target.classList.contains('done')&&!still.matches)ring=[...dogM,1];
- dirty=true
-});
 
 for(const s of stops)s.addEventListener('focusin',e=>{const k=stops.indexOf(s);if(k!==cur&&e.target.matches(':focus-visible')){sy=tops[k][0]+(k&&k<6?80:0);scrollTo({top:sy,behavior:'instant'});dirty=true}});
 addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(()=>size());addEventListener('scroll',()=>dirty=true,{passive:true});still.addEventListener('change',()=>{size()});
