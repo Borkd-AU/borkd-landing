@@ -202,8 +202,12 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Error monitoring.</strong> When error reporting is enabled, we send
-                    Sentry filtered JavaScript errors, including fatal errors, code locations and
-                    selected error codes. We remove account IDs, original messages, URLs and
+                    Sentry filtered reports of JavaScript errors, including fatal errors, and of
+                    place photos that fail to load. A report includes the time, a random ID for
+                    that error, the app and operating system versions and an error code. It can
+                    also include code locations and up to ten earlier error codes or, for a photo,
+                    the platform, failure code, reason and number of tries. Sentry sees your IP
+                    address when it receives a report. We remove account IDs, original messages, URLs and
                     attachments and instruct the SDK to disable IP inference. We disable native
                     crash reporting, performance tracing, profiling and replays in Sentry. Other
                     SDKs can collect their own diagnostics as described below.
@@ -239,8 +243,8 @@ export default function PrivacyPage() {
                 <SectionHeading id="companies-that-receive-information">5. Companies that receive information</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   The following companies receive information to provide the services described
-                  here. Some also use technical data to improve their own services. We do not sell
-                  personal information or share it for advertising or data brokerage.
+                  here. Some companies may also use information for their own purposes. We do not
+                  sell personal information or share it for advertising or data brokerage.
                 </p>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
@@ -248,7 +252,13 @@ export default function PrivacyPage() {
                     that can contain search text. Supabase says it stores platform logs in the
                     European Union.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
-                    Twilio Verify.</li>
+                    Twilio Verify. Twilio may also use your mobile number and SMS records to operate
+                    and bill for its services, protect its systems, train tools to detect abuse,
+                    help carriers and authorities fight fraud, meet legal obligations, analyse and
+                    forecast its business, and develop and improve its products. It may also turn
+                    these records into anonymous statistics. Twilio independently decides how to
+                    use this information for those additional purposes under its Data Protection
+                    Addendum.</li>
                   <li><strong>Mapbox (United States)</strong> receives requests for map tiles for
                     the area you view. Each request includes your IP address. We disable Mapbox
                     location telemetry in the app.</li>
