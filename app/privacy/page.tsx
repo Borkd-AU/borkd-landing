@@ -257,8 +257,8 @@ export default function PrivacyPage() {
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website.</li>
                   <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
-                    emails to people who request app email updates. It also sends our team alerts
-                    about place submissions. Resend also holds a copy of our earlier website
+                    emails to people who request app email updates. It may also send our team
+                    alerts about place submissions. Resend may also hold a copy of our earlier website
                     waitlist.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -325,8 +325,9 @@ export default function PrivacyPage() {
                 <SectionHeading id="website-and-waitlist">7. Website and earlier waitlist</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   The website waitlist at borkd.app is closed. If you joined, we collected your email
-                  address to send you waitlist updates. If we still have it, we keep it until you ask
-                  us to delete it. Email{" "}
+                  address to send you waitlist updates. We also stored the time you joined and basic
+                  browser details. If we still have this information, we keep it until you ask us to
+                  delete it. Email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
                   {" "}and we will delete it. When you visit the website, we also
                   collect basic technical information such as your IP address, browser and device type, pages
