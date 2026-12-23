@@ -100,8 +100,8 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store your first and last names, display name, username and dog profiles. You
                   need to enter a name for at least one dog. We also store your posts, pawprints,
-                  photos, videos and any sound in them, comments, lists, saved places, event
-                  responses, reactions, place suggestions, hazard reports, other reports, follows
+                  photos, videos and any sound in them, comments, lists, saved places,
+                  reactions, place suggestions, hazard reports, other reports, follows
                   and blocks.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
                   switch to a private account, existing followers can still see your posts, pawprints and
                   public lists in the app. New followers need your approval. With a private account, other
                   members can still see your name, username and profile photo, your dogs’ names and photos,
-                  your comments on other people’s posts, and your dogs among those going to events you join.
+                  and your comments on other people’s posts.
                   Your profile also shows how many members follow you, how many you follow, and your post and
                   pawprint counts.
                 </p>
@@ -156,7 +156,7 @@ export default function PrivacyPage() {
                   We also store your device timezone and separate notification preferences so reminders
                   and weekly recaps run on your local date. Care and recap notifications are sent
                   only if you turn them on, and the notification text does not include reminder details.
-                  Your weekly recap uses your posts, pawprints, saved places, event attendance and
+                  Your weekly recap uses your posts, pawprints, saved places and
                   care dates. Our combined Dog care counts omit account IDs. The feature events
                   described in section 4 can be linked to your account.
                 </p>
