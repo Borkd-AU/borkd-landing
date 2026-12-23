@@ -12,25 +12,22 @@ export default function ContactPage() {
   return (
     <>
       <main className="walk-page contact text-content-primary">
-        <div className="mx-auto w-full max-w-[1050px] px-6 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
-          <section className="grid items-end gap-6 sm:grid-cols-2 sm:gap-12">
-            <div className="space-y-6">
-              <p
-                className="font-display text-sm uppercase tracking-widest text-content-accent"
-              >
+        <header className="walk-hero">
+          <div className="spread">
+            <div>
+              <p className="font-bold">
                 <span className="borkd-emoji-word" data-emoji="👋">Say hi</span>
               </p>
               <h1>Drop us <br />a line.</h1>
             </div>
-            <p
-              className="max-w-md text-lg leading-relaxed text-content-primary/85 sm:text-xl"
-            >
+            <p className="max-w-md">
               We&rsquo;re a small Sydney team. We read everything that
               lands in our inbox and aim to come back within a couple of
               working days &mdash; usually faster.
             </p>
-          </section>
-
+          </div>
+        </header>
+        <div className="mx-auto w-full max-w-[1050px] px-6 pb-16 sm:px-8 lg:pb-24">
           {/* Big-link list — replaces the card grid pattern. Each row is a
               full-width inbox link; hovering the row reveals an arrow and
               shifts the headline right. */}

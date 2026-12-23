@@ -61,7 +61,7 @@ export default function AboutPage() {
             <h2>Want in?</h2>
             <div>
               <p>We’re early. The first wave of pup parents on Borkd will help shape what it becomes — every spot they add, every review they leave, makes the map sharper for everyone after them.</p>
-              <p>Coming soon to the App Store and Google Play. Sydney first.</p>
+              <p>Sydney first.</p>
               <div className="store-pair">
                 <p><Image src="/images/store/apple-icon.svg" width={24} height={28} alt="" /><span>Coming soon on the <strong>App Store</strong></span></p>
                 <p><Image src="/images/store/playstore-icon.svg" width={24} height={28} alt="" /><span>Coming soon on <strong>Google Play</strong></span></p>

@@ -36,16 +36,22 @@ export default function ForVenuesPage() {
           <div>
             <article>
               <figure>
-                <Image src="/walk/assets/feature-map.jpg" alt="Sample map with the Paper Kite Park card open" width={310} height={337} />
+                <div className="cafe-map" role="img" aria-label="Sample map with Trellis & Pour Coffee selected. Cafe. Reported as dog-friendly.">
+                  <span>Trellis &amp; Pour Coffee</span>
+                  <Image src="/walk/assets/biscuit.webp" alt="" width={800} height={450} sizes="310px" />
+                  <strong>Trellis &amp; Pour Coffee</strong>
+                  <small>Cafe</small>
+                </div>
               </figure>
               <h3><span>01</span> Real visibility, with intent</h3>
-              <p>Pup parents arrive actively searching for somewhere to take their dog. They’re choosing, not browsing.</p>
+              <p>Pup parents open Borkd to find somewhere to take their dog. They’re choosing, not browsing.</p>
             </article>
             <article>
               <figure>
                 <div className="summary-card">
                   <strong>Trellis &amp; Pour Coffee</strong>
                   <span>Reported as dog-friendly</span>
+                  <small>Open daily 7 am – 3 pm</small>
                   <p>Dogs on lead are welcome at the footpath tables and in the rear courtyard. Two water bowls are kept beside the front bench. You can order at the side window without going inside. Dogs are not allowed inside the café.</p>
                   <small>Sources checked 21 Dec 2026</small>
                   <small>Borkd wrote this with AI. It can be wrong or out of date. Check with the venue or council, and follow the signs.</small>
@@ -76,7 +82,7 @@ export default function ForVenuesPage() {
           <div className="spread story">
             <h2>Get in touch</h2>
             <div>
-              <p>Email <a href="mailto:info@borkd.app?subject=Borkd%20%E2%80%94%20venue%20interest">info@borkd.app</a> with a quick note about your venue. We’ll come back with how to get started.</p>
+              <p>Email <a href="mailto:info@borkd.app?subject=Borkd%20%E2%80%94%20venue%20interest">info@borkd.app</a> with a quick note about your venue. We’ll reply by email.</p>
               <VenueLink />
             </div>
           </div>
