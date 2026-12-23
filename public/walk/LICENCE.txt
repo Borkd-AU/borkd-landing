@@ -1,0 +1,17 @@
+Contains information from OpenStreetMap, which is made available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Extract date shown by the available OpenStreetMap source timestamps: 12 December
+2026 (UTC). Some cached source files have no timestamp.
+
+This extract covers part of metropolitan Sydney. The website kept mapped
+footways and paths (highway=footway or highway=path), parks and dog parks
+(leisure=park or leisure=dog_park), and water (natural=water). Path segments were
+limited to the website's central map window. The build simplified paths at
+1.2 metres and park and water outlines at 2 metres. It omitted small areas and
+unclosed relation rings, split the remaining fill into triangles and limited
+water coordinates to 32 km from the origin on each axis. The download preserves
+the map's rounded geometry and gaps, including gaps in the mapped path network.
+Collapsed triangles are represented as lines. Feature names and other source
+attributes were omitted.

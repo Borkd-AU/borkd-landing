@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/", destination: "/walk/index.html" },
+      { source: "/features", destination: "/walk/features.html" },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Borkd: Check before you go.</title>
+<meta name="description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Join the waitlist.">
+<meta name="theme-color" content="#3A39FF">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="canonical" href="https://www.borkd.app/">
+<meta property="og:title" content="Borkd: Check before you go.">
+<meta property="og:description" content="Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Join the waitlist.">
+<meta property="og:url" content="https://www.borkd.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.borkd.app/opengraph-image">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/walk/style.css">
+<noscript><style>form.wait{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#join">Skip to the waitlist</a>
+<canvas id="map" aria-hidden="true"></canvas>
+<svg id="finish" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path fill="none" stroke="white" stroke-width="7.8533" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M62 110 C62 104 59.041018 97 59.041018 90.239993 A4.6 4.6 0 0 1 66.1528 86.3863C95.4718 105.496 120.941 91.6219 120.941 66.7531C120.941 41.8843 94.6866 38.2194 78.1947 40.0519C61.7027 41.8843 63.4963 63.7833 80.8896 58.1145C100.969 51.57 90.761 3.92664 56.8056 3.92665C20.6804 3.92666 3.92662 35.91 3.92665 64.3971C3.92667 86.6481 17.9092 103.27 37.3574 99.9987C56.8056 96.7277 52.5404 74.8682 41.8076 53.6642"/>
+  <line x1="62" x2="62" y1="120" y2="110" stroke="white" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div id="actors" aria-hidden="true">
+  <div id="dog"><i></i><img class="sit" src="/walk/assets/banjo-sit.webp" alt=""><img class="run" src="/walk/assets/banjo-run.webp" alt=""><img class="bow" src="/walk/assets/banjo-bow.webp" alt=""></div>
+</div>
+
+<header>
+  <a href="#top" class="mark" aria-label="Borkd, back to the start"><img src="/walk/assets/logo-mark-white.svg" alt=""><span>borkd</span></a>
+  <p id="walked"><b>0.0 km</b> walked with Banjo</p>
+  <nav aria-label="Main"><a href="/features">Features</a><a class="btn" href="#join">Join the waitlist</a></nav>
+</header>
+
+<main id="top">
+  <section class="stop hero" data-stop="0">
+    <div class="pane">
+      <h1>There’s allowed. <br>Then there’s <br class="ph">welcomed.</h1>
+      <div class="sign yellow">
+        <p class="lead">The dog’s coming too. Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Check it before you say the W-word.</p>
+        <form class="wait" method="post" novalidate>
+          <label for="e1">Email address</label>
+          <div class="row"><input id="e1" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-describedby="m1"><button class="btn" disabled>Join the waitlist</button></div>
+          <p class="msg" id="m1" role="status"></p>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <label>Leave this field empty<input type="text" name="borkd_check" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-bwignore="true" data-lpignore="true" data-form-type="other"></label>
+          </div>
+        </form>
+        <noscript><p>Join the waitlist. Write to <a href="mailto:info@borkd.app">info@borkd.app</a>.</p></noscript>
+        <p class="small">Not in the stores yet. Sydney first.</p>
+        <p class="small cue">These are Sydney’s real footpaths. Scroll to take Banjo for a walk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" data-stop="1">
+    <div class="pane">
+      <div class="sign white">
+        <h2>“Dog-friendly” shouldn’t be a gamble.</h2>
+        <p>You drove forty minutes, and the sign on the gate says no dogs. He has already seen the beach.</p>
+        <p class="small">Stop scrolling and Banjo sits. He’s very good.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" data-stop="2" id="pins">
+    <div class="pane">
+      <div class="sign yellow ask">
+        <h2>Tap a pin. Banjo fetches the details.</h2>
+        <p class="body">Each pin opens a place card. Look for the dog access line: dog-friendly, mixed reports, no dogs, or not confirmed yet.</p>
+        <div class="chips" role="group" aria-label="Filter sample places"><button aria-pressed="true">All</button><button aria-pressed="false">Parks &amp; trails</button><button aria-pressed="false">Cafes</button></div>
+        <article id="card" aria-live="polite" aria-atomic="true">
+          <img id="place-photo" src="/walk/assets/park.jpg" alt="A path and a water tap in a grassy park with gum trees. Sample photo.">
+          <div class="place-info">
+            <strong id="c-name"></strong>
+            <p id="c-kind"></p><p id="c-status"></p>
+            <div class="actions" role="img" aria-label="Illustration of app buttons for directions, sharing and reporting a wrong detail. Preview only.">
+              <span>Directions</span><span>Share</span><span>Report a wrong detail</span>
+            </div>
+            <div class="summary"><p id="c-text"></p><p id="checked">Sources checked 21 Dec 2026</p><p id="notice">Borkd wrote this with AI. It can be wrong or out of date. Check with the venue or council, and follow the signs.</p></div>
+          </div>
+          <b class="sample">sample</b>
+        </article>
+        <p class="disclaimer">Sample places. Details can be wrong or out of date. Check with the venue or council, and follow the signs.</p>
+      </div>
+    </div>
+    <div id="pinlayer" role="group" aria-label="Sample pins on the map"></div>
+  </section>
+
+  <section class="stop" data-stop="3">
+    <div class="pane">
+      <div class="sign green">
+        <h2>Finally, reviews that mention the dog.</h2>
+        <p>They’re called pawprints: members’ notes and photos about a place. Some places have none yet, so the first could be yours.</p>
+      </div>
+      <div class="prints" role="region" aria-label="Pawprints">
+        <figure><img src="/walk/assets/pawprint-wombat.webp" alt="A brindle dog on a blue lead sits beside a tap in a park." loading="lazy"><figcaption><b>Wombat</b> at Paper Kite Park <span>sample</span><br>Found the tap by the main path and drank like he’d paid for it. On lead up the hill and back. He now has more friends here than I do.</figcaption></figure>
+        <figure><img src="/walk/assets/pawprint-biscuit.webp" alt="A curly apricot dog lies under a café table beside two water bowls." loading="lazy"><figcaption><b>Biscuit</b> at Trellis &amp; Pour Coffee <span>sample</span><br>Two water bowls by the front bench. Biscuit tried both. I ordered at the side window and he was asleep by the time my coffee came.</figcaption></figure>
+        <figure><img src="/walk/assets/pawprint-kip.webp" alt="A black and tan dog on a lead lies under a table in a shaded courtyard." loading="lazy"><figcaption><b>Kip</b> at Lantern &amp; Crumb <span>sample</span><br>Shady courtyard, and Kip stayed on lead under the table. He watched my croissant the whole time, in case I needed help finishing it.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" data-stop="4" id="hazard">
+    <div class="pane">
+      <div class="sign coral">
+        <h2>Someone saw the glass before your dog did.</h2>
+        <p>Check the map for hazards other members spotted. To report one, press and hold the spot and choose “Report a hazard”.</p>
+        <p class="small">Members report these, and Borkd doesn’t check them first. They expire and won’t cover every hazard.</p>
+        <div class="sheet" aria-live="polite" aria-atomic="true">
+          <strong>Hazard reported</strong> <span>sample</span>
+          <p>Reported by a member. Borkd did not check it.</p>
+          <b id="haz-name">Broken glass</b><p>Shows for 5 more days</p>
+        </div>
+      </div>
+    </div>
+    <div id="hazlayer"></div>
+  </section>
+
+  <section class="stop" data-stop="5">
+    <div class="pane">
+      <div class="sign white care">
+        <h2>The vaccination certificate? It’s in your pocket.</h2>
+        <p>Dog Care keeps vaccines, treatments, vet visits and weight together, with photos and PDFs. Ready when the kennel asks.</p>
+        <p class="small">Dog Care keeps records. It does not give vet advice.</p>
+        <div class="rec" data-ui>
+          <div class="who"><img src="/walk/assets/kip.webp" alt="Kip, a black and tan dog." loading="lazy"><p><b>Kip</b> <span>sample</span></p></div>
+          <dl><div><dt>C5 vaccination</dt><dd>Due tomorrow</dd></div><div><dt>Monthly chew</dt><dd>Given 12 Dec · next due 12 Jan 2027</dd></div><div><dt>Vet visit</dt><dd>Harbour Row Vet · 22 Nov</dd></div><div><dt>Weight</dt><dd>19.6 kg · 14 Dec</dd></div></dl>
+          <h3>Documents</h3>
+          <p>The certificate, the vet’s letter, the card you swore was in the drawer.</p>
+          <div class="docs" aria-label="Sample uploads">
+            <div><img src="/walk/assets/vet-vaccination.webp" alt="First page of a vaccination certificate, PDF."><i>PDF</i><b>C5 vaccination</b>Vaccine · 5 Jan</div>
+            <div><img src="/walk/assets/vet-card.webp" alt="Photo of a vaccination card."><i>Photo</i><b>C5 vaccination</b>Vaccine · 5 Jan <span class="count">2 of 2</span></div>
+            <div><img src="/walk/assets/vet-visit.webp" alt="First page of a vet visit summary, PDF."><i>PDF</i><b>Harbour Row Vet</b>Vet visit · 25 Jun</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop end" data-stop="6" id="join">
+    <span id="waitlist" style="position:absolute;top:0"></span>
+    <div class="pane">
+      <div class="sign yellow">
+        <h2>Good places, found. <span>Good dog, obviously.</span></h2>
+        <p class="body">Next time, let’s get those paws sandy.</p>
+        <form class="wait" method="post" novalidate>
+          <p>We’ll email you when you can download Borkd.</p><label for="e2">Email address</label>
+          <div class="row"><input id="e2" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-describedby="m2"><button class="btn" disabled>Join the waitlist</button></div>
+          <p class="msg" id="m2" role="status"></p>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <label>Leave this field empty<input type="text" name="borkd_check" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-bwignore="true" data-lpignore="true" data-form-type="other"></label>
+          </div>
+        </form>
+        <noscript><p>Join the waitlist. Write to <a href="mailto:info@borkd.app">info@borkd.app</a>.</p></noscript>
+        <p class="small">We use your email for Borkd waitlist updates. Want to leave the list? Write to <a href="mailto:info@borkd.app">info@borkd.app</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="/about">About</a> <a href="/features">Features</a> <a href="/for-venues">For venues</a> <a href="/contact">Contact</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></p>
+  <p>Footpaths, parks and water © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Some suburbs are not drawn. Photos, places and pawprints are samples.<br><a href="/walk/borkd-sydney-paths.geojson.gz" download>Map file (ODbL)</a> · <a href="/walk/LICENCE.txt">Licence</a></p>
+</footer>
+<noscript><style>#map,#actors,.note,#finish,.cue,.chips,.prints,.sheet,#pins article{display:none}
+#hazard,.stop,.stop.hero,.stop.end,.stop .pane{position:static;height:auto;min-height:0;margin-bottom:0}
+.stop .sign{position:static;opacity:1;pointer-events:auto}
+.stop .pane{display:block;padding-block:48px}
+.hero:not(.in) h1{opacity:1;white-space:normal;margin:48px 0 24px;font-size:min(10vw,96px)}
+.stop .sign h2{font-size:min(9vw,72px)}
+#join{position:relative;scroll-margin-top:64px}</style></noscript>
+<script src="/walk/waitlist.js"></script>
+<script src="/walk/assets/sydney.js"></script>
+<script src="/walk/app.js"></script>
+</body>
+</html>
