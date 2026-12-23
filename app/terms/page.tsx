@@ -66,7 +66,7 @@ export default function TermsPage() {
               <SectionHeading>What Borkd is</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 Borkd is a community-driven map for dog owners. The website
-                lets you learn about Borkd and join the waitlist. In the app,
+                lets you learn about Borkd. In the app,
                 you can find dog-friendly venues, create profiles
                 for yourself and your dogs, keep private Dog Care records and
                 reminders (with weekly recaps), and contribute information to
@@ -311,7 +311,7 @@ export default function TermsPage() {
               <p className="text-base leading-relaxed sm:text-lg">
                 We may update these Terms from time to time. If we make
                 material changes, we will notify you through Borkd (or via email
-                if you joined the waitlist). Continued use after a change
+                if you joined our earlier website waitlist). Continued use after a change
                 constitutes acceptance of the updated Terms.
               </p>
             </section>

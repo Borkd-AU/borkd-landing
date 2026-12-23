@@ -40,7 +40,7 @@ export default function PrivacyPage() {
               </header>
 
               <p className="text-base leading-relaxed sm:text-lg">
-                This policy applies to the Borkd website at borkd.app, including the waitlist, and
+                This policy applies to the Borkd website at borkd.app, including our earlier website waitlist, and
                 the Borkd mobile app on iOS and Android, including pre-release testing where applicable.
                 It replaces the notice dated 13 December 2026.
               </p>
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
                   request-limit record; expired limit entries are removed on later requests or
                   during periodic manual clean-up. Deleting your account removes your email-updates
                   address, subscription record, links and request-limit records. This is separate
-                  from the website waitlist.
+                  from our earlier website waitlist.
                 </p>
               </section>
 
@@ -256,9 +256,10 @@ export default function PrivacyPage() {
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website.</li>
-                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends app
-                    email-update confirmation emails, website waitlist emails and internal
-                    place-submission alert emails sent to our team.</li>
+                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
+                    emails to people who request app email updates. It also sends our team alerts
+                    about place submissions. Resend also holds a copy of our earlier website
+                    waitlist.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When Borkd has no photo you can see for a place, the app can use the Google Places ID to
@@ -321,10 +322,13 @@ export default function PrivacyPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading id="website-and-waitlist">7. Website and waitlist</SectionHeading>
+                <SectionHeading id="website-and-waitlist">7. Website and earlier waitlist</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  When you join the waitlist at borkd.app, we collect your email address to send you waitlist
-                  updates. We keep it until you ask us to delete it. When you visit the website, we also
+                  The website waitlist at borkd.app is closed. If you joined, we collected your email
+                  address to send you waitlist updates. If we still have it, we keep it until you ask
+                  us to delete it. Email{" "}
+                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
+                  {" "}and we will delete it. When you visit the website, we also
                   collect basic technical information such as your IP address, browser and device type, pages
                   visited, and the date and time of your visit.
                 </p>
@@ -343,7 +347,7 @@ export default function PrivacyPage() {
                   </a>
                   {" "}
                   to ask for access to, correction of, or deletion of your personal information, including
-                  removal of your waitlist email address. To delete your Borkd account, use the app or{" "}
+                  removal of an earlier waitlist email address. To delete your Borkd account, use the app or{" "}
                   <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
                   You can also lodge a
                   complaint with the{" "}

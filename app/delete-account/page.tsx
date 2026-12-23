@@ -127,7 +127,7 @@ export default async function DeleteAccountPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
-                  {" "}to remove your waitlist email address or request access to or correction of
+                  {" "}to remove an earlier waitlist email address or request access to or correction of
                   your personal information under the Australian Privacy Principles (Privacy Act
                   1988 (Cth)). You can make these requests without deleting your account.
                 </p>
