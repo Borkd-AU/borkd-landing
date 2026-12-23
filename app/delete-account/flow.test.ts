@@ -45,13 +45,13 @@ function setup(t: TestContext) {
 
 test("S1 blank, invalid and canonical numbers, pending and duplicate send", async t => {
   const { flow, replies, calls, view } = setup(t);
-  for (const value of ["", "  ", "61400000000", "04(00)000000", "04", "04\t00000000", "+614000000000"]) {
+  for (const value of ["", "  ", "6140000000", "04(00)000000", "04", "04\t00000000", "+614000000000"]) {
     flow.edit(value);
     await flow.send();
     if (value.trim()) assert.equal(view().notice, "format");
   }
   assert.equal(calls.length, 0);
-  for (const value of ["+61 400-000-000", "0400000000"]) {
+  for (const value of ["+61 400-000-000", "0400000000", "61400000000"]) {
     flow.edit(value);
     replies.push(sent());
     const pending = flow.send();
@@ -63,7 +63,7 @@ test("S1 blank, invalid and canonical numbers, pending and duplicate send", asyn
     flow.reset(true);
     assert.equal(view().focus, "phone");
   }
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
 });
 
 test("S1 and S2 send errors, cooldown, resend and cancel discard late answers", async t => {

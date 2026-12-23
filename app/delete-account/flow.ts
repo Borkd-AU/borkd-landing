@@ -91,7 +91,7 @@ export class DeletionFlow {
     const resend = step === "code";
     if (pending || (!resend && step !== "number") || !phone.trim() ||
         (resend && Date.now() < this.resendAt)) return;
-    const number = phone.replace(/[ -]/g, "").replace(/^04/, "+614");
+    const number = phone.replace(/[ -]/g, "").replace(/^(?:04|614)/, "+614");
     if (!/^\+614[0-9]{8}$/.test(number)) {
       this.show({ notice: "format", focus: "phone" });
       return;
