@@ -46,7 +46,7 @@ input::placeholder{color:#5d5b8a}
 .row .btn{height:54px}
 .msg{font-weight:600;min-height:0}.msg:empty{display:none}
 form.done label,form.done .row{display:none}form.done .msg{font-size:21px;line-height:1.3;background:var(--ink);color:#fff;padding:18px}
-form.bad input{box-shadow:inset 0 0 0 3px #b3102b}
+form.bad input[aria-invalid=true]{box-shadow:inset 0 0 0 3px #b3102b}
 
 .msg:focus-visible{outline:0;box-shadow:none}
 .care{width:min(560px,100%)}

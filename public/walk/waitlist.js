@@ -21,7 +21,7 @@ for (const form of document.querySelectorAll("form.wait")) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || value.length > 254) {
       email.setAttribute("aria-invalid", "true");
       update("That email doesn’t look right. Check it and try again.");
-      email.focus();
+      email.focus({ preventScroll: true });
       return;
     }
 
@@ -49,6 +49,12 @@ for (const form of document.querySelectorAll("form.wait")) {
     } finally {
       email.disabled = button.disabled = false;
       button.textContent = label;
+      if (form.classList.contains("done")) {
+        message.tabIndex = -1;
+        message.focus({ preventScroll: true });
+      } else {
+        email.focus({ preventScroll: true });
+      }
     }
   });
   button.disabled = false;

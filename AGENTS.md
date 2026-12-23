@@ -79,8 +79,9 @@ Notes:
 - The integration targets Resend's modern Contacts API (`POST /contacts`),
   not the deprecated `/audiences/{id}/contacts` path. Don't switch back.
 - The honeypot field name is `borkd_check` and must match between
-  `components/landing/WaitlistSection.tsx` and `app/api/waitlist/route.ts`.
-  Don't rename without updating both — and read the file headers before
+  `public/walk/index.html`, `public/walk/features.html`, `public/walk/waitlist.js`
+  and `app/api/waitlist/route.ts`.
+  Don't rename without updating all four files — and read the file headers before
   changing it; the name is deliberately non-semantic to defend against
   password-manager autofill false-positives.
 - The in-memory IP/email rate limiter is per-Function-instance under
