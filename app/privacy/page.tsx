@@ -209,9 +209,10 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Error monitoring.</strong> When error reporting is enabled, we send
-                    Sentry filtered reports of JavaScript errors, including fatal errors, and of
-                    place photos that fail to load. A report includes the time, a random ID for
-                    that error, the app and operating system versions and an error code. It can
+                    Sentry filtered reports of JavaScript errors, including fatal errors, of place
+                    photos or a map that fail to load, and of failures to read or save app data on
+                    your phone. A report includes an error code and may include the time, a random
+                    ID for that error and the app and operating system versions. It can
                     also include code locations and up to ten earlier error codes or, for a photo,
                     the platform, failure code, reason and number of tries. Sentry sees your IP
                     address when it receives a report. We remove account IDs, original messages, URLs and
