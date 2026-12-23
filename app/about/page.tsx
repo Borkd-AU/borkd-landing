@@ -26,11 +26,11 @@ export default function AboutPage() {
                 </RevealHeading>
                 <div data-reveal className="flex justify-center">
                   <Image
-                    src="/images/golden-retriever.svg"
-                    alt=""
-                    width={227}
-                    height={191}
-                    className="h-auto w-48 sm:w-64"
+                    src="/images/hero-illustration.png"
+                    alt="A man with a backpack walking a running dog"
+                    width={526}
+                    height={355}
+                    className="h-auto w-full max-w-72 sm:max-w-96"
                   />
                 </div>
               </header>
@@ -104,9 +104,6 @@ export default function AboutPage() {
                     The people who know best are the people already there with
                     their dogs.
                   </li>
-                  <li>
-                    Every dog is different — recommendations should know that.
-                  </li>
                 </ul>
               </section>
 
@@ -118,11 +115,11 @@ export default function AboutPage() {
                   What we&rsquo;re building
                 </h2>
                 <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  A vetted map of dog-friendly Sydney, made by the people who
-                  actually go there. Walking trails, cafes, beaches, parks,
-                  stays — all filtered by what matters for your dog. Alerts
-                  from the community when something changes on the ground. A
-                  profile for your dog so the recommendations actually fit.
+                  A map of dog-friendly Sydney, shaped by the people who
+                  actually go there. Walking trails, cafes, beaches, parks —
+                  each with what we know about dog access. Hazards from the
+                  community, marked on the map when something changes on the
+                  ground.
                 </p>
                 <p data-reveal className="text-base leading-relaxed sm:text-lg">
                   We&rsquo;re starting in Sydney because that&rsquo;s where we

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { RevealScope } from "@/components/landing/RevealScope";
 import { RevealHeading } from "@/components/landing/RevealHeading";
@@ -16,16 +15,7 @@ export default function ContactPage() {
       <main className="bg-background-brand text-content-primary">
         <div className="mx-auto w-full max-w-[820px] px-6 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
           <RevealScope>
-            {/* Hero — split column on lg+: small eyebrow + huge headline on
-                the left, character illustration on the right. Single column
-                on mobile. Breaks the "centered article" pattern the other
-                subpages use, on purpose. */}
-            {/* Hero — 1:1 split on lg+ so the illustration carries equal
-                weight to the headline. Below lg, single column with the
-                illustration above the text for a mobile-friendly stack.
-                items-center keeps the (now taller) illustration aligned to
-                the headline's vertical midpoint. */}
-            <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            <section className="grid items-end gap-6 sm:grid-cols-2 sm:gap-12">
               <div className="space-y-6">
                 <p
                   data-reveal
@@ -51,38 +41,21 @@ export default function ContactPage() {
                   <br />
                   <span className="borkd-emoji-word" data-emoji="✉️">a line.</span>
                 </RevealHeading>
-                <p
-                  data-reveal
-                  className="max-w-md text-lg leading-relaxed text-content-primary/85 sm:text-xl"
-                >
-                  We&rsquo;re a small Sydney team. We read everything that
-                  lands in our inbox and aim to come back within a couple of
-                  working days &mdash; usually faster.
-                </p>
               </div>
-              {/* Illustration. width/height MUST mirror the SVG's natural
-                  viewBox (247 x 424 = ~0.583 aspect, tall figure). The SVG
-                  ships with preserveAspectRatio="none", which means it
-                  will stretch to whatever box next/image gives it — passing
-                  a wrong aspect ratio here is what was squashing the figure
-                  horizontally. Constrain only width via Tailwind + h-auto so
-                  next/image preserves the aspect at every breakpoint. */}
-              <div data-reveal className="flex justify-center lg:justify-end">
-                <Image
-                  src="/images/girl-2.svg"
-                  alt=""
-                  width={247}
-                  height={424}
-                  className="h-auto w-32 sm:w-40 lg:w-44"
-                  preload
-                />
-              </div>
+              <p
+                data-reveal
+                className="max-w-md text-lg leading-relaxed text-content-primary/85 sm:text-xl"
+              >
+                We&rsquo;re a small Sydney team. We read everything that
+                lands in our inbox and aim to come back within a couple of
+                working days &mdash; usually faster.
+              </p>
             </section>
 
             {/* Big-link list — replaces the card grid pattern. Each row is a
                 full-width inbox link; hovering the row reveals an arrow and
                 shifts the headline right. */}
-            <section data-reveal className="mt-20 sm:mt-28 lg:mt-32">
+            <section data-reveal className="mt-12 sm:mt-20">
               <div className="mb-8 flex items-baseline justify-between sm:mb-10">
                 <h2
                   className="tracking-tight text-content-brand text-[clamp(20px,2.5vw,28px)]"
@@ -113,7 +86,7 @@ export default function ContactPage() {
                   href="mailto:info@borkd.app?subject=Borkd%20%E2%80%94%20venue%20interest"
                   description={
                     <>
-                      Cafes, parks, beaches, stays that genuinely welcome
+                      Cafes, parks and beaches that genuinely welcome
                       dogs. Same inbox &mdash; flag the subject.
                     </>
                   }

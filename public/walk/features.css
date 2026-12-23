@@ -12,6 +12,7 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight
 h2{font-size:clamp(39px,4vw,56px);line-height:.98;text-wrap:balance}
 a{color:inherit}
 footer{position:relative;z-index:4;background:var(--deep);color:#fff;padding:26px var(--m) 30px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:15px}
+footer span{display:block;font-weight:600;text-wrap:balance;margin-bottom:4px}
 footer a{display:inline-block;padding:6px 0;margin-right:16px}footer p+p{max-width:560px;font-size:14px}footer p+p a{margin:0;padding:0}
 header nav{display:flex;align-items:center;gap:22px;font-size:16px;font-weight:700}
 

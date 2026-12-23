@@ -8,7 +8,7 @@ import { TiltSpotlightCard } from "@/components/landing/TiltSpotlightCard";
 export const metadata: Metadata = {
   title: "For venues — Borkd",
   description:
-    "Get found by Sydney's dog owners. Be one of the first venues featured on Borkd.",
+    "Get found by Sydney's dog owners. Be one of the first venues on Borkd.",
 };
 
 export default function ForVenuesPage() {
@@ -37,7 +37,7 @@ export default function ForVenuesPage() {
               </header>
 
               <p data-reveal className="text-lg leading-relaxed sm:text-xl">
-                Borkd is a vetted map of dog-friendly places, made by the
+                Borkd is a map of dog-friendly places, shaped by the
                 people who actually go there. Cafes that go above and beyond.
                 Parks with proper amenities. Beaches that genuinely welcome
                 dogs. If you run a venue that fits, we&rsquo;d love you on the
@@ -52,10 +52,6 @@ export default function ForVenuesPage() {
                   What being on Borkd looks like
                 </h2>
 
-                {/* Top 3 value props as tilt+spotlight cards. Card-only is a
-                    deliberate choice — bento grid felt template-y for our brand.
-                    The 4th bullet (future venue messaging) lives below as a
-                    one-line afterthought, intentionally lower commitment. */}
                 <div data-reveal className="grid gap-4 sm:gap-5">
                   <TiltSpotlightCard
                     number="01"
@@ -66,12 +62,11 @@ export default function ForVenuesPage() {
                   </TiltSpotlightCard>
                   <TiltSpotlightCard
                     number="02"
-                    title="A profile built for what actually matters"
+                    title="A place page built for what actually matters"
                   >
-                    Outdoor seating,{" "}
-                    <span className="borkd-emoji-word" data-emoji="🥣">water bowls</span>,
-                    fenced areas, off-leash access — surface the details dog
-                    owners care about.
+                    <span className="borkd-emoji-word" data-emoji="🐾">Dog access</span>,
+                    opening hours and a short summary of what is known — the
+                    details dog owners care about.
                   </TiltSpotlightCard>
                   <TiltSpotlightCard
                     number="03"
@@ -79,18 +74,9 @@ export default function ForVenuesPage() {
                   >
                     Reviews from{" "}
                     <span className="borkd-emoji-word" data-emoji="🐾">real dog owners</span>,
-                    recency indicators, verified-venue badges as the platform
-                    grows.
+                    and the date the sources were checked.
                   </TiltSpotlightCard>
                 </div>
-
-                <p
-                  data-reveal
-                  className="text-sm leading-relaxed text-content-primary/70 sm:text-base"
-                >
-                  And, down the road, a direct line to your customers when we
-                  open up venue messaging.
-                </p>
               </section>
 
               <section className="space-y-4">
