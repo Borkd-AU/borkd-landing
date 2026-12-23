@@ -43,7 +43,7 @@ export default async function DeleteAccountPage() {
                   <li>Tap <strong>Delete</strong> to confirm.</li>
                 </ol>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  You can’t do this while suspended or while a map place is assigned to you.
+                  You can’t do this while your account is suspended or while a retained map place is assigned to your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
@@ -122,7 +122,7 @@ export default async function DeleteAccountPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   To remove your optional app email-updates address without closing your account,
                   turn off email updates in the app under Settings or use the unsubscribe link in
-                  any update email.
+                  the confirmation email or any update email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}

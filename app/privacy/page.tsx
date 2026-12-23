@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               <p className="text-base leading-relaxed sm:text-lg">
                 This policy applies to the Borkd website at borkd.app, including our earlier website waitlist, and
                 the Borkd mobile app on iOS and Android, including pre-release testing where applicable.
-                It replaces the notice dated 13 December 2026.
+                It replaces the notice dated 23 December 2026.
               </p>
 
               <p className="text-base leading-relaxed sm:text-lg">
@@ -121,6 +121,9 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use follow and block relationships to decide which posts you can see. Your
                   selected dogs’ likes, dislikes and needs can affect the order of place results.
+                  We choose Discover posts with your selected dog’s likes and needs, your saved
+                  places, your reactions and nearby places. We store the coordinates of places you
+                  suggest with your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Anyone with a photo’s public link can open it without a Borkd account. Making your account
@@ -138,6 +141,8 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Dog Care is private to your Borkd account and does not appear on your public profile.
+                  The app does not show it to other members. People who run or host Borkd can read
+                  Dog Care information when needed to support or protect the service.
                   If you use Dog Care, we store the records you enter for your dogs (vaccines, treatments,
                   vet visits, weight and documents), details (microchip and registration numbers,
                   registration and desexing dates, vet and after-hours vet names and phone numbers,
@@ -240,11 +245,13 @@ export default function PrivacyPage() {
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
                     account, community, dog care, file, location and request data, including logs
-                    that can contain search text.</li>
+                    that can contain search text. Supabase says it stores platform logs in the
+                    European Union.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
                     Twilio Verify.</li>
                   <li><strong>Mapbox (United States)</strong> receives requests for map tiles for
-                    the area you view. We disable Mapbox location telemetry in the app.</li>
+                    the area you view. Each request includes your IP address. We disable Mapbox
+                    location telemetry in the app.</li>
                   <li><strong>Google (United States)</strong> provides place photos through Google Places,
                     directions through Google Maps, app distribution through Google Play and push delivery
                     through Firebase Cloud Messaging. When we request a place photo, Google Places
@@ -255,7 +262,8 @@ export default function PrivacyPage() {
                     directions through Apple Maps and push delivery through APNs.</li>
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
                   <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
-                  <li><strong>Vercel (United States)</strong> hosts the website.</li>
+                  <li><strong>Vercel (United States)</strong> hosts the website, the web deletion form and
+                    our team’s admin site.</li>
                   <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
                     emails to people who request app email updates. It may also send our team
                     alerts about place submissions. Resend may also hold a copy of our earlier website
@@ -350,20 +358,52 @@ export default function PrivacyPage() {
                   to ask for access to, correction of, or deletion of your personal information, including
                   removal of an earlier waitlist email address. To delete your Borkd account, use the app or{" "}
                   <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
-                  You can also lodge a
-                  complaint with the{" "}
-                  <a
-                    href="https://www.oaic.gov.au/privacy/your-privacy-rights"
-                    className={linkClass}
-                  >
-                    Office of the Australian Information Commissioner (OAIC)
-                  </a>
-                  .
+                  Section 9 explains how to complain.
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading id="contact-us">8. Contact us</SectionHeading>
+                <SectionHeading id="how-we-use-protect-and-keep-your-information">8. How we use, protect and keep your information</SectionHeading>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We use your information to: create your account and sign you in; run the map and
+                  community and show your public contributions to other members; show places near
+                  you and order results; run Dog Care, reminders and weekly recaps; send the
+                  notifications and email updates that you turn on; review reports, enforce our
+                  Terms and keep people safe; fix faults, measure feature use and improve Borkd;
+                  answer your messages; and meet our legal duties.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We may use the content you submit to build, test and train the systems behind
+                  Borkd’s own features. We do this only after you accept, in the app, Terms that say
+                  so. We do not use your Dog Care records or files to train these systems. We need
+                  your separate permission before we feature your content on our website, in app
+                  store listings or in advertising. We also need your separate permission before we
+                  give or license your content to another company for its own use, including to
+                  train an artificial intelligence or machine-learning model.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We keep your account information while your account is open. Section 6 says what
+                  we remove and what can stay. You can turn off location and notifications in your
+                  device settings, and email updates in the app under Settings.
+                </p>
+              </section>
+
+              <section className="space-y-3">
+                <SectionHeading id="complaints">9. Complaints</SectionHeading>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  If you think that we mishandled your personal information, email{" "}
+                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a> with the
+                  subject “Privacy”. Tell us what happened and how to contact you. We investigate
+                  and aim to send a written answer within 30 days. If you are unhappy with our
+                  answer, or have no answer after 30 days, you can ask the Office of the Australian
+                  Information Commissioner (OAIC) at{" "}
+                  <a href="https://www.oaic.gov.au" className={linkClass}>oaic.gov.au</a> whether it
+                  can consider your complaint.
+                </p>
+              </section>
+
+              <section className="space-y-3">
+                <SectionHeading id="contact-us">10. Contact us</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   For support or privacy requests, email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>.
