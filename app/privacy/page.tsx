@@ -169,10 +169,13 @@ export default function PrivacyPage() {
               <section className="space-y-3">
                 <SectionHeading id="location-and-hazards">3. Location and hazards</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We require your postcode at sign-up and use it as an approximate location. With
-                  your permission, we can use your current location while you use the app and send
-                  coordinates to our servers for nearby results. We do not collect your location in
-                  the background. A place you select for a post or pawprint can appear with it.
+                  We require your postcode at sign-up for your account details only. While you use
+                  the app, your phone can send us your precise or approximate location with your
+                  permission for nearby results, Discover and place searches. Approximate location
+                  makes nearby results less exact. Without location access, Discover uses central
+                  Sydney. We receive the map area you view. Weather uses an approximate area. We do
+                  not collect your location in the background. A place you select for a post or
+                  pawprint can appear with it.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store the exact spot you mark, the hazard category and any hazard type you
@@ -253,9 +256,9 @@ export default function PrivacyPage() {
                 </p>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
-                    account, community, dog care, file, location and request data, including logs
-                    that can contain search text. Supabase says it stores platform logs in the
-                    European Union.</li>
+                    account, community, dog care, file, location and request data, including request
+                    logs that can contain search text. We keep request logs for 7 days. Supabase
+                    says it stores platform logs in the European Union.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
                     Twilio Verify. Twilio may also use your mobile number and SMS records to operate
                     and bill for its services, protect its systems, train tools to detect abuse,
