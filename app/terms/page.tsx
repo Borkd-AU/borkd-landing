@@ -262,6 +262,24 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
+              <SectionHeading>Events</SectionHeading>
+              <p className="text-base leading-relaxed sm:text-lg">
+                Events listed in Borkd are created only by Borkd
+                and linked to an existing place on the map. Borkd
+                does not offer in-app RSVPs, attendee lists or
+                ticket sales. Each listing names the host running
+                the event, supported by Borkd.
+              </p>
+              <p className="text-base leading-relaxed sm:text-lg">
+                You are responsible for your dog at all times.
+                Follow the venue and dog rules for the event. On
+                hot days, the host checks for shade and may start
+                earlier or cancel. Check the host&rsquo;s update
+                channel before you leave in case plans change.
+              </p>
+            </section>
+
+            <section className="space-y-3">
               <SectionHeading>Intellectual property</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 The Borkd brand, name, logo, illustrations, design, and
