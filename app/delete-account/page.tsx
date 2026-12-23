@@ -73,7 +73,7 @@ export default async function DeleteAccountPage() {
                   <li>
                     Your dog profiles, Dog Care records, details, supplies, reminders and settings,
                     posts, comments, lists, follows, blocks, place suggestions, hazard reports,
-                    reports you submitted and consent records.
+                    answers on hazard warnings, reports you submitted and consent records.
                   </li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
