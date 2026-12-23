@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { FloatingTopBar } from "@/components/landing/SiteHeader";
+import { SiteBar } from "@/components/landing/SiteBar";
+import "../public/walk/navigation.css";
 import CursorDogMount from "@/components/landing/CursorDog/CursorDogMount";
 import "./globals.css";
 
@@ -58,11 +59,11 @@ export default function RootLayout({
       className={`${dmSans.variable} ${instrumentSerif.variable} antialiased`}
     >
       <body className="bg-background-brand text-content-primary font-sans">
+        <SiteBar />
         <SmoothScroll />
         <CursorDogMount />
         <div id="smooth-wrapper">
           <div id="smooth-content">
-            <FloatingTopBar />
             {children}
           </div>
         </div>

@@ -18,6 +18,7 @@
 <meta property="og:image" content="https://www.borkd.app/opengraph-image">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/walk/style.css">
+<link rel="stylesheet" href="/walk/navigation.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to main content</a>
@@ -29,10 +30,33 @@
   <div id="dog"><i></i><img class="sit" src="/walk/assets/banjo-sit.webp" alt=""><img class="run" src="/walk/assets/banjo-run.webp" alt=""><img class="bow" src="/walk/assets/banjo-bow.webp" alt=""></div>
 </div>
 
-<header>
-  <a href="#top" class="mark" aria-label="Borkd, back to the start"><img src="/walk/assets/logo-mark-white.svg" alt=""><span>borkd</span></a>
+<header class="site-bar">
+  <a href="#top" class="mark" aria-current="page" aria-label="Borkd, back to the start"><img src="/walk/assets/logo-mark-white.svg" alt=""><span>borkd</span></a>
   <p id="walked"><b>0.0 km</b> walked with Banjo</p>
-  <nav aria-label="Main"><a href="/features">Features</a></nav>
+  <nav class="bar-links" aria-label="Main">
+    <a href="/about">About</a>
+    <a href="/features">Features</a>
+    <a href="/for-venues">For venues</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/delete-account">Delete account</a>
+  </nav>
+  <button type="button" popovertarget="site-menu">Menu</button>
+  <nav id="site-menu" popover aria-label="Main">
+    <a href="/about">About</a>
+    <a href="/features">Features</a>
+    <a href="/for-venues">For venues</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/delete-account">Delete account</a>
+    <span class="social-links">
+      <a href="https://www.instagram.com/borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on Instagram" class="instagram"></a>
+      <a href="https://www.tiktok.com/@borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on TikTok" class="tiktok"></a>
+      <a href="https://www.facebook.com/borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on Facebook" class="facebook"></a>
+    </span>
+  </nav>
 </header>
 
 <main id="top" tabindex="-1">
@@ -41,7 +65,14 @@
       <h1>There’s allowed. <br>Then there’s <br class="ph">welcomed.</h1>
       <div class="sign yellow">
         <p class="lead">The dog’s coming too. Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome. Check it before you say the W-word.</p>
-        <p class="availability">Coming soon to the App Store and Google Play. Sydney first.</p>
+        <!-- Launch badges go here. The final stop copies this block. -->
+        <div class="stores">
+          <div class="store-pair">
+            <p><img src="/images/store/apple-icon.svg" alt=""><span>Coming soon on the <strong>App Store</strong></span></p>
+            <p><img src="/images/store/playstore-icon.svg" alt=""><span>Coming soon on <strong>Google Play</strong></span></p>
+          </div>
+          <p class="availability">Sydney first.</p>
+        </div>
         <p class="small cue">These are Sydney’s real footpaths. Scroll to take Banjo for a walk.</p>
       </div>
     </div>
@@ -137,7 +168,13 @@
       <div class="sign yellow">
         <h2>Good places, found. <span>Good dog, obviously.</span></h2>
         <p class="body">Next time, let’s get those paws sandy.</p>
-        <p class="availability">Coming soon to the App Store and Google Play. Sydney first.</p>
+        <noscript><div class="stores">
+          <div class="store-pair">
+            <p><img src="/images/store/apple-icon.svg" alt=""><span>Coming soon on the <strong>App Store</strong></span></p>
+            <p><img src="/images/store/playstore-icon.svg" alt=""><span>Coming soon on <strong>Google Play</strong></span></p>
+          </div>
+          <p class="availability">Sydney first.</p>
+        </div></noscript>
       </div>
     </div>
   </section>
@@ -146,17 +183,25 @@
 <footer>
   <p><span>Made in Sydney by a small team of dog people.</span>
     <a href="/about">About</a> <a href="/features">Features</a> <a href="/for-venues">For venues</a> <a href="/contact">Contact</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/delete-account">Delete account</a><br>
-    <a href="https://www.instagram.com/borkdapp" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.tiktok.com/@borkdapp" target="_blank" rel="noopener noreferrer">TikTok</a> <a href="https://www.facebook.com/borkdapp" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+    <span class="social-links">
+      <a href="https://www.instagram.com/borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on Instagram" class="instagram"></a>
+      <a href="https://www.tiktok.com/@borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on TikTok" class="tiktok"></a>
+      <a href="https://www.facebook.com/borkdapp" target="_blank" rel="noopener noreferrer" aria-label="Borkd on Facebook" class="facebook"></a>
+    </span></p>
   <p>Footpaths, parks and water © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Some suburbs are not drawn. Photos, places and pawprints are samples.<br><a href="/walk/borkd-sydney-paths.geojson.gz" download>Map file (ODbL)</a> · <a href="/walk/LICENCE.txt">Licence</a></p>
 </footer>
-<noscript><style>#map,#actors,.note,#finish,.cue,.chips,.prints,.sheet,#pins article{display:none}
+<noscript id="static-walk"><style>#map,#actors,.note,#finish,.cue,.chips,.prints,.sheet,#pins article{display:none}
 #hazard,.stop,.stop.hero,.stop.end,.stop .pane{position:static;height:auto;min-height:0;margin-bottom:0}
 .stop .sign{position:static;opacity:1;pointer-events:auto}
+.stop:not(.in) .stores{visibility:visible}
 .stop .pane{display:block;padding-block:48px}
 .hero h1{opacity:1;white-space:normal;margin:48px 0 24px;font-size:min(10vw,96px)}
 .stop .sign h2{font-size:min(9vw,72px)}
 #join{position:relative;scroll-margin-top:64px}</style></noscript>
-<script src="/walk/assets/sydney.js" onerror="document.body.insertAdjacentHTML('beforeend',document.querySelector('noscript').textContent)"></script>
+<script>
+  document.querySelector('.end .sign').append(document.querySelector('.hero .stores').cloneNode(true));
+</script>
+<script src="/walk/assets/sydney.js" onerror="document.body.insertAdjacentHTML('beforeend',document.querySelector('#static-walk').textContent)"></script>
 <script src="/walk/app.js"></script>
 </body>
 </html>
