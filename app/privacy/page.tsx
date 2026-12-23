@@ -219,9 +219,12 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Optional usage data.</strong> From Build 47, sharing with Statsig is
-                    off by default. We ask after you sign in and save your choice for this account
-                    on this phone. Only if you choose “Yes, share” do we send usage data to Statsig,
-                    provided by Amplitude, Inc. in the United States. We use it to see how well
+                    off by default. If you see the agreement screen after signing in, you can
+                    choose whether to share usage data there. You can also choose in Settings →
+                    Privacy. We save your choice for this account on this phone. We send usage data
+                    to Statsig, provided by Amplitude, Inc. in the United States, only if you tick
+                    “Share usage data (optional)” and select “Continue” on the agreement screen or
+                    choose “Yes, share” under Share usage data in Settings → Privacy. We use it to see how well
                     features work. We send your account ID, an ID for this installation, your phone
                     model, language and region, app and operating system versions, release channel
                     and app start-up times. Statsig sees your IP address and can estimate your
@@ -280,7 +283,12 @@ export default function PrivacyPage() {
                   <li><strong>Google (United States)</strong> provides place photos through Google Places,
                     directions through Google Maps, app distribution through Google Play and push delivery
                     through Firebase Cloud Messaging. When we request a place photo, Google Places
-                    receives the place ID. On Android its SDK can also collect your IP address, an
+                    receives the place ID. When your iPhone requests a Google place photo directly,
+                    Google receives the place ID and sees your IP address. Borkd sends its app key
+                    without your name, mobile number or Borkd account ID. Google’s iPhone software
+                    declares an unlinked device ID for analytics and app functions. Google and its
+                    affiliates may use and retain request data to provide and improve Google
+                    products and services under Google’s Privacy Policy. On Android its SDK can also collect your IP address, an
                     app-specific identifier, usage and request details, device information and crash
                     diagnostics to operate and improve Google services.</li>
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
