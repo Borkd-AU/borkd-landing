@@ -162,8 +162,9 @@ export default function PrivacyPage() {
                   and weekly recaps run on your local date. Care and recap notifications are sent
                   only if you turn them on, and the notification text does not include reminder details.
                   Your weekly recap uses your posts, pawprints, saved places and
-                  care dates. Our combined Dog care counts omit account IDs. The feature events
-                  described in section 4 can be linked to your account.
+                  care dates. Our combined Dog care counts omit account IDs. Builds before Build 47
+                  can send feature events linked to your account. From Build 47, we send usage
+                  events to Statsig only with your permission and without your account ID.
                 </p>
               </section>
 
@@ -225,15 +226,21 @@ export default function PrivacyPage() {
                     to Statsig, provided by Amplitude, Inc. in the United States, only if you tick
                     “Share usage data (optional)” and select “Continue” on the agreement screen or
                     choose “Yes, share” under Share usage data in Settings → Privacy. We use it to see how well
-                    features work. We send your account ID, an ID for this installation, your phone
-                    model, language and region, app and operating system versions, release channel
-                    and app start-up times. Statsig sees your IP address and can estimate your
-                    country from it. We also send selected actions, such as how you opened Dog Care,
-                    your care notification choices, opening a recap, saving a record or viewing a
-                    file. We do not send your care notes or file contents to Statsig. You can use
-                    the same features, including Dog Care, with sharing off. To stop future sharing
-                    for this account on this phone, turn off Share usage data in Settings → Privacy.
-                    This does not erase information Statsig already received. Builds before Build 47
+                    features work. After you agree, your phone creates a random ID. We send that ID,
+                    a random session ID and the name and version of the Statsig software. We do not
+                    send Statsig your Borkd account ID, name or mobile number. Statsig sees your IP
+                    address and can estimate your country from it. We also send the name and time of
+                    selected actions, such as saving a Dog Care record, and a few preset details
+                    about each action. We do not send your care notes or file contents to Statsig.
+                    You can use the same features, including Dog Care, with sharing off. To stop
+                    future sharing for this account on this phone, turn off Share usage data in
+                    Settings → Privacy. Turning sharing off does not erase information Statsig
+                    already received. The app deletes the random ID from your phone when you turn
+                    sharing off, sign out or delete your account in the app. If you turn sharing
+                    back on, the app creates a new ID. Events with the same ID can be linked to each
+                    other. We do not store that ID on our servers, so we cannot look up those events
+                    using your Borkd account ID alone. Statsig’s terms allow it to keep the data for
+                    as long as needed to provide, support and improve its services. Builds before Build 47
                     do not have this choice. They can send installation and app details before
                     sign-in, link them to your account after sign-in and send usage data, including
                     feature checks. We use data from those builds to roll out features and measure
@@ -288,7 +295,7 @@ export default function PrivacyPage() {
                     without your name, mobile number or Borkd account ID. Google’s iPhone software
                     declares an unlinked device ID for analytics and app functions. Google and its
                     affiliates may use and retain request data to provide and improve Google
-                    products and services under Google’s Privacy Policy. On Android its SDK can also collect your IP address, an
+                    products and services under Google’s Privacy Policy. On Android, the Google Places SDK can also collect your IP address, an
                     app-specific identifier, usage and request details, device information and crash
                     diagnostics to operate and improve Google services.</li>
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
@@ -368,7 +375,9 @@ export default function PrivacyPage() {
                   or Sentry to delete data. Each keeps what it received for its own retention period.
                   This can include your mobile number at Twilio, your email address at Resend if you
                   requested email updates, usage events at Statsig and filtered error reports at Sentry.
-                  Usage events from builds before Build 47 can remain at Statsig until Statsig erases them.
+                  Deleting your account does not automatically erase usage events at Statsig. Events
+                  from builds before Build 47 may include your account ID. From Build 47, we send
+                  random IDs instead (section 4).
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
