@@ -24,12 +24,12 @@
 .walk-hero p + p, .partners p + p, .story p + p { margin-top: 16px }
 .walker { width: 100%; height: auto; filter: drop-shadow(0 2px 0 white) drop-shadow(2px -1px 0 white) drop-shadow(-2px -1px 0 white) }
 .walk-page .story { grid-template-columns: 37% 1fr; align-items: start }
-.story + .story, .partners { border-top: 1px solid #cac9e4 }
+.story + .story, .partners { border-top: 1px solid #D3D3FF }
 .belief, .walk-close { background: var(--yellow) }
 .belief { text-align: center; padding: var(--pad) 5% }
 .belief p { font-size: min(8vw, 116px); margin-bottom: 24px; color: var(--ink) }
 .belief span { display: block; color: var(--blue) }
-.beliefs { border-bottom: 1px solid #cac9e4 }
+.beliefs { border-bottom: 1px solid #D3D3FF }
 .beliefs .spread { width: 100%; padding: 32px 0 0; align-items: start }
 .beliefs p { font-size: clamp(25px, 2.7vw, 38px); font-weight: 600; line-height: 1.16; letter-spacing: -.035em; text-wrap: pretty }
 .walk-close h2 { font-size: clamp(62px, 7vw, 100px) }
@@ -53,7 +53,7 @@
 .cafe strong { display: block; font-size: clamp(23px, 2.3vw, 32px); letter-spacing: -.03em }
 .cafe span, .summary-card span { display: block; color: var(--blue); font-weight: 700; margin-top: 6px }
 .examples > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; margin-block: 44px 28px }
-.examples figure { display: grid; place-items: center; padding: 20px; background: #eeefff; border-radius: 22px; min-height: 390px }
+.examples figure { display: grid; place-items: center; padding: 20px; background: #F0F4FF; border-radius: 22px; min-height: 390px }
 .examples :is(figure > img,.summary-card,.cafe-map) { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 4px 18px #07054e1c }
 /* Keep the app preview's map, surrounding pins, save and close controls. */
 .cafe-map {

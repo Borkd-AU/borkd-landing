@@ -171,8 +171,8 @@ function paintStill(){
     if(a.w>.12&&b.w>.12&&c.w>.12){flat.moveTo(a.x,a.y);flat.lineTo(b.x,b.y);flat.lineTo(c.x,c.y);flat.closePath()}
    }
   }
-  if(k===2){flat.strokeStyle='#B9B8FFaa';flat.lineWidth=Math.max(.8,cam.s*3);flat.stroke()}
-  else{flat.fillStyle=k?'#BBCF63':'#0D0A66';flat.fill()}
+  if(k===2){flat.strokeStyle='#ADADFFaa';flat.lineWidth=Math.max(.8,cam.s*3);flat.stroke()}
+  else{flat.fillStyle=k?'#BBCF63':'#07054E';flat.fill()}
  });
  flat.strokeStyle='white';flat.lineWidth=5;flat.beginPath();
  let pen=false;
@@ -184,8 +184,8 @@ function paintStill(){
 }
 function draw(){if(!G)return paintStill();const h=+cv.dataset.h;gl.viewport(0,(h-H)*dpr,W*dpr,H*dpr);gl.disable(gl.SCISSOR_TEST);gl.clearColor(...BLUE,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const bindProgram=o=>{gl.useProgram(o.p);gl.uniform4f(o.u.uC,cam.x,cam.y,cam.s*dpr,cam.p);gl.uniform4f(o.u.uO,cam.b,cam.ox,cam.oy,0);gl.uniform2f(o.u.uR,W*dpr,H*dpr);gl.uniform1f(o.u.uD,D()*dpr);if(o.u.uQ)gl.uniform4f(o.u.uQ,o.lead?0:title,H*dpr,0,0);return o.u};
- let u=bindProgram(G.poly);gl.uniform3f(u.uF,...BLUE);for(const[o,c]of[[G.water,'#0D0A66'],[G.parks,'#BBCF63']]){gl.uniform4f(u.uK,...hex(c),1);gl.bindVertexArray(o.v);gl.drawArrays(gl.TRIANGLES,0,o.n)}
- u=bindProgram(G.line);gl.uniform1f(u.uS,.25);gl.uniform1f(u.uMin,(cam.s<.2?.8:1.1)*dpr);gl.uniform1f(u.uWid,3.2);gl.uniform1f(u.uLead,-1);gl.uniform4f(u.uG,...dogM,glow,reveal);gl.uniform4f(u.uK,...hex('#B9B8FF'),cam.s<.2?.62:.75);gl.uniform3f(u.uHi,1,1,1);gl.bindVertexArray(G.lv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.ln);
+ let u=bindProgram(G.poly);gl.uniform3f(u.uF,...BLUE);for(const[o,c]of[[G.water,'#07054E'],[G.parks,'#BBCF63']]){gl.uniform4f(u.uK,...hex(c),1);gl.bindVertexArray(o.v);gl.drawArrays(gl.TRIANGLES,0,o.n)}
+ u=bindProgram(G.line);gl.uniform1f(u.uS,.25);gl.uniform1f(u.uMin,(cam.s<.2?.8:1.1)*dpr);gl.uniform1f(u.uWid,3.2);gl.uniform1f(u.uLead,-1);gl.uniform4f(u.uG,...dogM,glow,reveal);gl.uniform4f(u.uK,...hex('#ADADFF'),cam.s<.2?.62:.75);gl.uniform3f(u.uHi,1,1,1);gl.bindVertexArray(G.lv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.ln);
  u=bindProgram(G.tex);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.uA,inkA);if(cam.s>.3&&inkA>0.)for(const d of G.decals){if(d.from>leg)continue;if(d.phoneOnly!==undefined&&d.phoneOnly!==phone)continue;gl.bindTexture(gl.TEXTURE_2D,d.t);gl.bindVertexArray(d.v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);u=bindProgram(G.line);gl.uniform1f(u.uS,1);gl.uniform1f(u.uMin,5*dpr);gl.uniform1f(u.uLead,leadTo);gl.uniform4f(u.uG,0,0,1,1e9);gl.uniform4f(u.uK,1,1,1,1);gl.bindVertexArray(G.dv);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.dn)}
 
