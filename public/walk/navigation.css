@@ -83,3 +83,16 @@ span.social-links{display:inline-flex;vertical-align:middle;gap:4px;margin:0}
   .site-bar #walked{padding-left:8px}
   .site-bar button{padding-inline:12px}
 }
+/* Older browsers can scroll the full link list in place, even without JS. */
+@supports not selector(:popover-open){
+  .site-bar button,.site-bar .bar-links{display:none}
+  .site-bar .mark{flex:none}
+  .site-bar #site-menu{
+    position:static;display:flex;align-items:center;gap:20px;width:auto;
+    max-height:none;margin-left:auto;padding:4px 12px;overflow-x:auto;
+    border-radius:0;box-shadow:none;
+  }
+  #site-menu>a:nth-child(-n+4){display:flex}
+  #site-menu>a:nth-child(5),#site-menu .social-links{margin:0;padding:0;border:0}
+  @media(max-width:859px){.site-bar #walked{display:none}}
+}
