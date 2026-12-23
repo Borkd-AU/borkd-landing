@@ -12,13 +12,12 @@ import { preload } from "react-dom";
  *   SiteHeaderAlt     — Figma node 157:271  (autumn forest, girl + retriever)
  *
  * The top bar (logo + nav) is rendered separately as
- * `FloatingTopBar` so it stays pinned to the top of the viewport on
- * scroll instead of disappearing with the hero.
+ * `FloatingTopBar` inside the scrolling content so it clears the copy.
  */
 
 export function FloatingTopBar() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-12 sm:pt-10">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 px-4 pt-4 sm:px-12 sm:pt-10">
       <div className="pointer-events-auto mx-auto flex max-w-[1440px] items-center justify-between gap-3 sm:gap-4">
         <Logo />
         <NavPill />
@@ -29,6 +28,7 @@ export function FloatingTopBar() {
 
 const navItems: Array<{ label: string; href: string; external?: boolean }> = [
   { label: "home", href: "/" },
+  { label: "features", href: "/features" },
   { label: "about", href: "/about" },
   { label: "for venues", href: "/for-venues" },
   { label: "contact", href: "/contact" },
@@ -235,7 +235,7 @@ function NavPill({ className = "" }: { className?: string }) {
       aria-label="Primary"
       className={`flex min-w-0 shrink items-center rounded-full bg-black/30 px-3 py-2 backdrop-blur-sm sm:px-6 sm:py-3 ${className}`}
     >
-      <ul className="flex items-center gap-3 overflow-x-auto whitespace-nowrap text-[12px] tracking-tight text-white [scrollbar-width:none] sm:gap-5 sm:overflow-visible sm:text-[16px] md:gap-6 md:text-[18px] [&::-webkit-scrollbar]:hidden">
+      <ul className="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[12px] tracking-tight text-white [scrollbar-width:none] sm:gap-5 sm:overflow-visible sm:text-[16px] md:gap-6 md:text-[18px] [&::-webkit-scrollbar]:hidden">
         {navItems.map(({ label, href, external }) =>
           external ? (
             <li key={label}>
@@ -247,7 +247,7 @@ function NavPill({ className = "" }: { className?: string }) {
               </a>
             </li>
           ) : (
-            <li key={label}>
+            <li key={label} className={href === "/" ? "max-[380px]:hidden" : undefined}>
               <Link
                 href={href}
                 className="transition-opacity hover:opacity-80"

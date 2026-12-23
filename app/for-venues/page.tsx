@@ -115,13 +115,6 @@ export default function ForVenuesPage() {
                   with how to get started.
                 </p>
               </section>
-
-              <p
-                data-reveal
-                className="pt-4 text-center text-2xl text-content-brand sm:text-3xl"
-              >
-                <em className="borkd-emoji-word font-display italic" data-emoji="📍">Good places, found.</em>
-              </p>
             </article>
           </RevealScope>
         </div>

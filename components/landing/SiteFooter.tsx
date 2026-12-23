@@ -23,6 +23,11 @@ export function SiteFooter() {
         >
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-6">
             <li>
+              <Link href="/features" className="hover:text-content-primary">
+                Features
+              </Link>
+            </li>
+            <li>
               <Link href="/about" className="hover:text-content-primary">
                 About
               </Link>

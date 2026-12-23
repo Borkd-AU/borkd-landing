@@ -61,10 +61,10 @@ export default function ContactPage() {
                   className="tracking-tight text-content-brand text-[clamp(20px,2.5vw,28px)]"
                   style={{ fontVariationSettings: "'opsz' 14" }}
                 >
-                  Pick the right inbox
+                  One inbox
                 </h2>
                 <span className="font-display text-xs uppercase tracking-widest text-content-primary/50 sm:text-sm">
-                  Three&nbsp;ways
+                  Three&nbsp;subjects
                 </span>
               </div>
 
@@ -125,8 +125,8 @@ export default function ContactPage() {
                 <em className="borkd-emoji-word font-display italic" data-emoji="🦘">Sydney</em>, AU
               </p>
               <p className="max-w-md text-sm leading-relaxed text-content-primary/70 sm:text-base">
-                No office to drop in to yet &mdash; mail us at the addresses
-                above and we&rsquo;ll come back as fast as we can.
+                No office to drop in to yet &mdash; email info@borkd.app
+                and we&rsquo;ll come back as fast as we can.
               </p>
             </section>
           </RevealScope>
