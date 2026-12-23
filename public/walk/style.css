@@ -68,8 +68,7 @@ header nav{display:flex;align-items:center;gap:22px;font-size:16px;font-weight:7
 nav a:first-child,.mark{position:relative;text-decoration:none}
 nav a:first-child:hover{text-decoration:underline}
 
-#finish{position:fixed;z-index:1;left:0;top:0;width:125px;height:121px;overflow:visible;transform-origin:0 0;pointer-events:none;display:none}
-#finish path{stroke-dasharray:1 1;stroke-dashoffset:1}
+#finish{position:fixed;z-index:1;left:0;top:0;overflow:visible;transform-origin:0 0;pointer-events:none;display:none}
 #dog img{filter:drop-shadow(0 0 1px white) drop-shadow(0 1px 2px #fff) drop-shadow(0 4px 6px #07054e66)}
 .features main{min-height:80vh;padding:120px var(--m)}
 .ask{gap:18px}
@@ -305,7 +304,7 @@ h2{font-size:min(7.4vw,12vh);line-height:.97}
  .care .docs img{height:9svh}
 }
 header{background:var(--blue);padding-bottom:6px}
-#actors,#finish,.end.in .pane{translate:0 var(--footer,0px)}
+.end.in .pane{translate:0 var(--footer,0px)}
 #place-photo[hidden]{display:none}
 #card:has([hidden]#place-photo) .sample{top:10px;right:12px;left:auto}
 #card:has([hidden]#place-photo) #c-name{display:block;max-width:calc(100% - 64px)}
@@ -313,7 +312,6 @@ header{background:var(--blue);padding-bottom:6px}
 .count{white-space:nowrap}
 .count:before{content:"· "}
 @media(max-width:760px),(max-width:1000px) and (orientation:portrait){
- #actors,#finish{translate:none}
  #walked{display:none}
  .count{display:block}
  .count:before{content:none}

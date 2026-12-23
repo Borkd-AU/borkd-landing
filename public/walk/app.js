@@ -8,9 +8,10 @@ const i16=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;
 const route=S.route,cum=[0];for(let i=1;i<route.length;i++)cum.push(cum[i-1]+Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]));
 const total=cum.at(-1),K=total/S.marks.at(-1),marks=S.marks.map(m=>m*K);
 const at=(P,C,d)=>{d=clamp(d,0,C.at(-1));let a=0,b=C.length-1;while(b-a>1){const m=(a+b)>>1;if(C[m]<=d)a=m;else b=m}const t=(d-C[a])/((C[b]-C[a])||1);return[mix(P[a][0],P[b][0],t),mix(P[a][1],P[b][1],t)]};
-// Use the logo's native coordinates, with the route endpoint as the start of the lead.
-const E=route.at(-1),U=27/1.982,logoC=[E[0]+(62.434-62)*U,E[1]+(120-52.1685)*U];
-const finish=$('#finish'),stroke=$('path',finish);
+// The walk ends at Banjo’s paws. The logo draws independently above him.
+const E=route.at(-1),U=27/1.982;
+const finish=$('#finish'),stroke=$('path',finish),logo=finish.viewBox.baseVal;
+const logoGap=16,strokeLength=stroke.getTotalLength();
 const leadPts=route,leadD=cum;
 /* ---------- camera ---------- */
 let W=1,H=1,dpr=1,phone=false;
@@ -23,14 +24,14 @@ const views=()=>phone?[
  {s:.8,p:.95,b:-.3,ox:.1,oy:.38,h:H*.14},
  {s:.8,p:.85,b:.3,ox:-.48,oy:.3,h:Math.min(H*.15,W*.27)},
  {s:.7,p:.9,b:-.2,ox:0,oy:.45,h:H*.17},
- {s:Math.min(W/2100,H*.4/1650),p:0,b:0,ox:0,oy:.36,h:H*.11,look:logoC}]:[
+ {p:0,b:0,ox:0,look:E}]:[
  {s:H/8200,p:.3,b:0,ox:.18,oy:-.12,h:H*.26,look:[-500,500]},
  {s:1.05,p:1,b:.3,ox:.42,oy:-.3,h:H*.34},
  {s:Math.min(.68,H/1500,(W-620)/1050),p:.5,b:0,ox:Math.max(.38,540/W),oy:-.12,h:W<1200?74:100,look:'hub'},
  {s:1.1,p:1,b:-.35,ox:-.57,oy:-.80,h:H*.16},
  {s:1,p:.85,b:.35,ox:.28,oy:-.25,h:Math.min(H*.27,W*.16)},
  {s:.95,p:1,b:-.2,ox:-.44,oy:-.32,h:H*.33},
- {s:Math.min(Math.min(W*.42,W-590)/1750,H*.62/1500),p:0,b:0,ox:Math.max(.4,540/W),oy:.04,h:H*.17,look:logoC}];
+ {p:0,b:0,ox:Math.max(.4,540/W),look:E}];
 let V=[];
 const stops=$$('.stop'),dogEl=$('#dog'),cv=$('#map');let tops=[];
 // on a phone the map gets the band between the header and the panel, whatever the panel's height
@@ -38,14 +39,18 @@ function fit(){const topOf=(i,q)=>{let y=0;for(let n=$(q,stops[i]);n&&!n.classLi
  V.forEach((v,i)=>{const B=topOf(i,i===3?'.prints':'.sign'),y=t=>1-2*t/H;
   if(i===0){const f=B-24;v.oy=y(f+(route[0][1]-v.look[1])*v.s*Math.cos(v.p));v.h=Math.min(v.h,f-$('h1').offsetTop-$('h1').offsetHeight-14)}
   else if(i===2){v.s=Math.max(.08,Math.min(W/1300,(B-132)/960));v.oy=y((B+110)/2);v.h=Math.min(W<360?36:40,315*v.s);v.bottom=B}
-  else if(i===6){v.bottom=B;fitEnd(v,0)}
+  else if(i===6){v.bottom=B}
   else{v.oy=y(B-(i===3?16:i===4?62:i===5?22:44));v.h=Math.min(v.h,B-(i===3?90:i===5?102:150))}if(v.h<30)v.h=0})}
-// Fit the mark above the closing text as the footer comes into view.
+// Reserve separate space for the mark and Banjo as the footer rises.
 function fitEnd(v,footer){
- const room=v.bottom-footer;
- v.s=Math.max(.02,Math.min(W/2100,(room-95)/1700));
- v.oy=1-(room+62)/H;
- v.h=Math.max(32,1650*v.s*.22)
+ const top=84,bottom=(phone?v.bottom:H)-footer-16;
+ const room=bottom-top-logoGap;
+ v.h=Math.max(32,Math.min(H*(phone?.11:.15),room*.22));
+ const width=phone?W*.8:Math.min(W*.42,W-590);
+ const unit=Math.max(.1,Math.min(width/logo.width,(room-v.h)/logo.height));
+ v.s=unit/U;
+ const paws=(top+bottom+unit*logo.height+logoGap+v.h)/2;
+ v.oy=1-2*paws/H
 }
 // Budget the title by its rendered lines. A longer title can trade size for space.
 function fitTitles(){
@@ -258,13 +263,11 @@ function step(now){
  if(still.matches||!G)f=f>.5?1:0;
  const near=f<.045?i:f>.955?i+1:-1;if(near!==cur){cur=near;stops.forEach((s,k)=>s.classList.toggle('in',k===cur));if(cur!==2){here=0;trip=null;dogAt=S.pins[0].slice()}else {chips.forEach((c,j)=>c.setAttribute('aria-pressed',j===0));pinEls.forEach(el=>el.hidden=false);show(1)}}
  title=i===0?clamp(1-f*4):0;inkA=i===2||i===5?clamp((f-.1)*5):i===1||i===4?clamp((.95-f)*6):1;root.classList.toggle('at2',cur>=2&&cur<=5);root.classList.toggle('walking',i>0||f>.05);
- // Hold the camera until the foreground has cleared, then restore map detail.
- // Keep both the closing copy and Banjo's paws clear of the footer.
- const end=V[6],sign=$('.end .sign');
- const paws=H/2*(1-end.oy)+(logoC[1]-E[1])*end.s;
- const clearance=phone?0:Math.max(0,H-Math.max(paws,sign.offsetTop+sign.offsetHeight)-16);
- const footer=Math.max(0,scrollY-tops[6][1]-clearance);
- if(phone)fitEnd(V[6],footer);
+ const visibleFooter=Math.max(0,scrollY-tops[6][1]);
+ fitEnd(V[6],visibleFooter);
+ const sign=$('.end .sign');
+ const clearance=phone?0:Math.max(0,H-sign.offsetTop-sign.offsetHeight-16);
+ const footer=Math.max(0,visibleFooter-clearance);
  root.style.setProperty('--footer',-footer+'px');
  frameMap(f<.5?i:i+1,ease(clamp((Math.min(f,1-f)-.045)/.21)),footer);
  f=clamp((f-.045)/.91);
@@ -285,21 +288,21 @@ function step(now){
  const dive=Math.sin(Math.PI*f),low=phone?.75:1.25;cam.s=Math.exp(mix(mix(Math.log(a.s),Math.log(b.s),e),Math.log(low),i===0||i===5?dive*.35:dive*.55));cam.p=mix(mix(a.p,b.p,e),1.02,dive*.6);cam.b=mix(a.b,b.b,e);cam.ox=mix(mix(a.ox,b.ox,e),0,dive*.7);cam.oy=mix(mix(a.oy,b.oy,e),-.25,dive*.6);
  if(dive>0&&(a.look||b.look)){const k=dive*.8;cam.x=mix(cam.x,pos[0],k);cam.y=mix(cam.y,pos[1],k)}
  glow=mix(380,900,clamp(.2/cam.s-.4));
- leadTo=i===2&&f===0?marks[1]:d;
+ leadTo=i===6?0:i===2&&f===0?marks[1]:d;
  dogEl.classList.toggle('ending',i===6);
  finish.style.display=i===6?'block':'none';
  if(i===6){
   const t=still.matches?1:clamp((now-(endT||(endT=now)))/1900);
-  const origin=project(...E),unit=U*cam.s;
-  $("line",finish).setAttribute("stroke-width",5/unit);
-  finish.style.transform=`translate(${origin.x-62*unit}px,${origin.y-120*unit}px) scale(${unit})`;
-  stroke.style.strokeDashoffset=1-ease(t);
-  if(t<1)lastMove=now
+  const paws=project(...E),unit=U*cam.s;
+  finish.style.transform=`translate(${paws.x-logo.width*unit/2}px,${paws.y-a.h-logoGap-logo.height*unit}px) scale(${unit})`;
+  if(t<1){
+   stroke.style.strokeDasharray=strokeLength;
+   stroke.style.strokeDashoffset=strokeLength*(1-ease(t));
+   dirty=true
+  }else stroke.removeAttribute('style')
  }else endT=0;
  // Banjo
  const p=project(...pos);
- // On the shortest phones Banjo would cover the small mark at full scroll.
- if(phone&&i===6)p.x+=clamp((.06-cam.s)/.03)*51;
  if(cur===2&&(here||trip)){
   // Ease from the projected path to the label offset, including on small screens.
   const offset=k=>{
