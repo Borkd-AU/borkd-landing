@@ -84,7 +84,7 @@ export default async function DeleteAccountPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Operational records we may retain</SectionHeading>
+                <SectionHeading>Records that may remain after deletion</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
                     A technical record of the deletion. We keep it after clean-up completes.
@@ -92,8 +92,12 @@ export default async function DeleteAccountPage() {
                   </li>
                   <li>
                     Your device can check the result of an in-app deletion for up to 30 days after
-                    the request. We unlink the server’s receipt hash from your account when deletion
-                    completes. It expires 31 calendar days after it was created, using UTC dates.
+                    the request. If deletion is still pending, the app checks automatically for the
+                    first 30 minutes while open. After that, it checks when you reopen it on the same
+                    phone, even if your session has expired. These checks stop if you uninstall the
+                    app, sign out yourself or sign in to another account. We unlink the server’s
+                    receipt hash from your account when deletion completes. It expires 31 calendar
+                    days after it was created, using UTC dates.
                   </li>
                   <li>
                     For web SMS requests, we use hashed network addresses and phone numbers to limit
@@ -108,6 +112,17 @@ export default async function DeleteAccountPage() {
                     The history of accepted public place edits, operator moderation and review
                     histories, reports filed by other members, and combined Dog Care usage counts
                     with no account ID.
+                  </li>
+                  <li>
+                    Copies of database records can stay in backups for about a week after deletion.
+                    These backups do not include photos or videos.
+                  </li>
+                  <li>
+                    When you delete your account, our deletion system does not ask Twilio, Resend,
+                    Statsig or Sentry to delete data. Each keeps what it received for its own
+                    retention period. This can include your mobile number at Twilio, your email
+                    address at Resend if you requested email updates, usage events at Statsig and
+                    filtered error reports at Sentry.
                   </li>
                 </ul>
               </section>

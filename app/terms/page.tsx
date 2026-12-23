@@ -400,9 +400,14 @@ export default function TermsPage() {
               <SectionHeading>Changes to these Terms</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 We may update these Terms from time to time. If we make
-                material changes, we will notify you through Borkd (or via email
-                if you joined our earlier website waitlist). Continued use after a change
-                constitutes acceptance of the updated Terms.
+                material changes, we post the updated Terms on this page
+                with a new date. When we switch on the updated version in
+                the app, the app asks you to accept it. In the app, updated
+                Terms apply to you when you accept them in the app. Until
+                then, the Terms that you accepted before continue to apply.
+                For the website, the version on this page applies when you
+                visit. If you do not agree, you can stop using Borkd and
+                delete your account.
               </p>
             </section>
 

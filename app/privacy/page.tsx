@@ -274,6 +274,19 @@ export default function PrivacyPage() {
                   request a photo. When you open directions, the app may send the place name, address or
                   coordinates to Google Maps on Android or Apple Maps on iOS.
                 </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  People on our team open member data from Australia and South Korea to run, support and
+                  protect the service.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We give information to authorities when the law requires it, or when it is necessary to
+                  protect a person’s safety. This includes a report of suspected child abuse material.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We use Supabase, Twilio, Sentry, Statsig, Resend, Mapbox and Vercel under terms that
+                  cover how they process your information for us. Google is independently responsible for
+                  how it handles data under the Google Maps Platform terms.
+                </p>
               </section>
 
               <section className="space-y-3">
@@ -311,14 +324,28 @@ export default function PrivacyPage() {
                   clean-up removes them. We cannot confirm removal of older files that our records do not
                   link to an account.
                 </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Copies of database records can stay in backups for about a week after deletion. These
+                  backups do not include photos or videos.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  When you delete your account, our deletion system does not ask Twilio, Resend, Statsig
+                  or Sentry to delete data. Each keeps what it received for its own retention period.
+                  This can include your mobile number at Twilio, your email address at Resend if you
+                  requested email updates, usage events at Statsig and filtered error reports at Sentry.
+                </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit, including for
                   under-16 sign-up removals. It contains no mobile number or date of birth. Your device
-                  can check the result of an in-app deletion for up to 30 days after the request. We
-                  unlink the server’s receipt hash from your account when deletion completes. It expires
+                  can check the result of an in-app deletion for up to 30 days after the request. If
+                  deletion is still pending, the app checks automatically for the first 30 minutes while
+                  open. After that, it checks when you reopen it on the same phone, even if your session
+                  has expired. These checks stop if you uninstall the app, sign out yourself or sign in to
+                  another account. We unlink the server’s receipt hash from your account when deletion
+                  completes. It expires
                   31 calendar days after it was created, using UTC dates. For web SMS requests, we use
                   hashed network addresses and phone numbers to limit requests over a one-hour window.
                   Scheduled clean-up removes expired entries. We may also keep records tied to your account ID: a record that
@@ -382,7 +409,8 @@ export default function PrivacyPage() {
                   train an artificial intelligence or machine-learning model.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We keep your account information while your account is open. Section 6 says what
+                  The app sends your information to our servers over encrypted connections (HTTPS). We
+                  keep your account information while your account is open. Section 6 says what
                   we remove and what can stay. You can turn off location and notifications in your
                   device settings, and email updates in the app under Settings.
                 </p>
