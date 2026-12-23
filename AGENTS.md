@@ -54,3 +54,16 @@ silently proceeding.
 There is no signup form or waitlist API route. No waitlist Supabase or
 Resend settings are required. Keep `@supabase/supabase-js` for the
 email updates flow in `app/email-updates/flow.ts`.
+
+## Email DNS
+
+- **Verified Resend domain:** `team.borkd.app` (Tokyo region, sending only).
+- **Squarespace DNS records added under the `borkd.app` zone:**
+  - DKIM: TXT `resend._domainkey.team` → `p=MIGfMA…QIDAQAB`
+  - SPF MX: `send.team` priority 10 → `feedback-smtp.ap-northeast-1.amazonses.com`
+  - SPF TXT: `send.team` → `v=spf1 include:amazonses.com ~all`
+  - DMARC: TXT `_dmarc` (**ROOT** — not `_dmarc.team`) → `v=DMARC1; p=none;`
+- **DMARC at root:** Resend's recommended default. Applies to all of
+  borkd.app including Google Workspace mail. Currently `p=none` so no
+  enforcement; tightening to `quarantine`/`reject` would affect both
+  Resend and Google paths — touch with care.

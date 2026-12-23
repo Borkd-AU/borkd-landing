@@ -5,8 +5,7 @@
 html{background:var(--blue);-webkit-text-size-adjust:100%}
 html,body{overflow-x:clip}
 body{font:400 17px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink)}
-#map{position:fixed;inset:0;width:100%;height:100%;height:100lvh;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--blue) url(assets/map-still.webp) center/cover}
-#map.live{background-image:none}
+#map{position:fixed;inset:0;width:100%;height:100%;height:100lvh;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--blue)}
 #actors{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 #dog{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 #dog img{position:absolute;bottom:0;left:0;height:var(--h,170px);width:auto;max-width:none;transform:translateX(-50%) scaleX(var(--f,1)) translateY(var(--b,0));opacity:0}
