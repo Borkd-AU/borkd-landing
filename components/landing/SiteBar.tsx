@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "./SocialLinks";
 
@@ -25,12 +24,11 @@ export function SiteBar() {
   return (
     <header className="site-bar">
       <a href="/" className="mark" aria-label="Borkd, back to the start">
-        <Image src="/walk/assets/logo-mark-white.svg" alt="" width={36} height={32} />
         <span>borkd</span>
       </a>
-      <nav className="bar-links" aria-label="Main">{links}</nav>
+      <nav className="bar-links" aria-label="Main">{links.slice(0, 4)}</nav>
       <button type="button" popoverTarget="site-menu">Menu</button>
-      <nav id="site-menu" popover="auto" aria-label="Main">
+      <nav id="site-menu" popover="auto" aria-label="Menu">
         {links}
         <SocialLinks />
       </nav>
