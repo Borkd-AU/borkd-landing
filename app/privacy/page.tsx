@@ -257,8 +257,8 @@ export default function PrivacyPage() {
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
                     account, community, dog care, file, location and request data, including request
-                    logs that can contain search text. We keep request logs for 7 days. Supabase
-                    says it stores platform logs in the European Union.</li>
+                    and error logs that can contain search text and your location. We keep these
+                    logs for 7 days. Supabase says it stores platform logs in the European Union.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
                     Twilio Verify. Twilio may also use your mobile number and SMS records to operate
                     and bill for its services, protect its systems, train tools to detect abuse,
