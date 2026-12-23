@@ -61,7 +61,7 @@ export function EmailUpdatesAction({ mode, url, publicKey }: Props) {
   }, [current.step]);
 
   return (
-    <main className="min-h-[80vh] bg-background-primary text-content-primary">
+    <main className="min-h-svh bg-background-primary text-content-primary">
       <div className="mx-auto w-full max-w-[820px] px-6 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
         <article className="space-y-8">
           <header className="space-y-3">
