@@ -221,11 +221,11 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Earlier test builds.</strong> Build 47 does not use Statsig. Earlier
-                    test builds, including Builds 45 and 46, can send Statsig installation and app
-                    details before sign-in and link them to your account after sign-in. They can
+                    test builds, including Builds 45 and 46, could send Statsig installation and app
+                    details before sign-in and link them to your account after sign-in. They could
                     also send usage data, including feature checks, without a sharing choice. We
                     used this data to roll out features and measure how they worked. Statsig
-                    estimates your country, state and city from your IP address and stores them with
+                    estimated your country, state and city from your IP address and stored them with
                     each action. Its terms allow it to keep the data as long as needed to
                     provide, support and improve its services.
                   </li>
