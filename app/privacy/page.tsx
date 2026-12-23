@@ -101,7 +101,7 @@ export default function PrivacyPage() {
                   We store your first and last names, display name, username and dog profiles. You
                   need to enter a name for at least one dog. We also store your posts, pawprints,
                   photos, videos and any sound in them, comments, lists, saved places,
-                  reactions, place suggestions, hazard reports, other reports, follows
+                  reactions, place suggestions, hazard reports, answers on hazard warnings, other reports, follows
                   and blocks.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -185,7 +185,12 @@ export default function PrivacyPage() {
                   them. Other members are not shown who submitted the report, and the map does not
                   show your account name. Members can report a problem with an active hazard warning.
                   Warnings can appear for up to 14 days, or less if an operator expires the warning
-                  early or suspends the reporter’s account. Expiry removes the warning from the map
+                  early or suspends the reporter’s account. In Build 47 and later, you can remove
+                  your own warning from the map at any time, and other members can answer “Still
+                  there” or “No longer there” on some warnings. Two consecutive “No longer there”
+                  answers from different members can remove a warning early, and we show only the
+                  count while keeping answers linked to accounts for up to 30 days or until account
+                  deletion, whichever comes first. Removal or expiry takes the warning off the map
                   and leaves the report on file until account deletion.
                 </p>
               </section>
@@ -213,13 +218,23 @@ export default function PrivacyPage() {
                     SDKs can collect their own diagnostics as described below.
                   </li>
                   <li>
-                    <strong>Product analytics and feature flags.</strong> Statsig receives an
-                    installation ID, your account ID when signed in, the app environment, app and
-                    operating system versions, device model and locale. It can infer a country from
-                    your IP address. It receives feature exposures, start-up timings and selected
-                    actions such as opening a recap, saving a record or viewing a file. Those events
-                    do not include your care notes or file contents. We use them to roll out
-                    features and measure how they work.
+                    <strong>Optional usage data.</strong> From Build 47, sharing with Statsig is
+                    off by default. We ask after you sign in and save your choice for this account
+                    on this phone. Only if you choose “Yes, share” do we send usage data to Statsig,
+                    provided by Amplitude, Inc. in the United States. We use it to see how well
+                    features work. We send your account ID, an ID for this installation, your phone
+                    model, language and region, app and operating system versions, release channel
+                    and app start-up times. Statsig sees your IP address and can estimate your
+                    country from it. We also send selected actions, such as how you opened Dog Care,
+                    your care notification choices, opening a recap, saving a record or viewing a
+                    file. We do not send your care notes or file contents to Statsig. You can use
+                    the same features, including Dog Care, with sharing off. To stop future sharing
+                    for this account on this phone, turn off Share usage data in Settings → Privacy.
+                    This does not erase information Statsig already received. Builds before Build 47
+                    do not have this choice. They can send installation and app details before
+                    sign-in, link them to your account after sign-in and send usage data, including
+                    feature checks. We use data from those builds to roll out features and measure
+                    how they work.
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
@@ -271,7 +286,9 @@ export default function PrivacyPage() {
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
                     directions through Apple Maps and push delivery through APNs.</li>
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
-                  <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
+                  <li><strong>Amplitude, Inc. (United States)</strong> provides Statsig for optional
+                    product analytics. Builds before Build 47 also use Statsig for feature flags,
+                    without this choice.</li>
                   <li><strong>Vercel (United States)</strong> hosts the website, the web deletion form and
                     our team’s admin site.</li>
                   <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
@@ -329,7 +346,7 @@ export default function PrivacyPage() {
                   number stored there, your optional email-updates address and subscription record, and
                   your dog profiles, Dog Care records, details, supplies, reminders
                   and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
-                  reports you submitted and consent records. We remove photos, videos and files (including
+                  answers on hazard warnings, reports you submitted and consent records. We remove photos, videos and files (including
                   Dog Care files) separately. Some can stay in storage after your account is gone, until
                   clean-up removes them. We cannot confirm removal of older files that our records do not
                   link to an account.
@@ -343,6 +360,7 @@ export default function PrivacyPage() {
                   or Sentry to delete data. Each keeps what it received for its own retention period.
                   This can include your mobile number at Twilio, your email address at Resend if you
                   requested email updates, usage events at Statsig and filtered error reports at Sentry.
+                  Usage events from builds before Build 47 can remain at Statsig until Statsig erases them.
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
@@ -362,7 +380,7 @@ export default function PrivacyPage() {
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, reports filed by
-                  other members, and combined Dog Care usage counts with no account ID may remain.
+                  other members, and combined Dog Care usage counts and hazard answer totals with no account ID may remain.
                 </p>
               </section>
 
@@ -422,7 +440,7 @@ export default function PrivacyPage() {
                   The app sends your information to our servers over encrypted connections (HTTPS). We
                   keep your account information while your account is open. Section 6 says what
                   we remove and what can stay. You can turn off location and notifications in your
-                  device settings, and email updates in the app under Settings.
+                  device settings, and email updates and usage data sharing in the app under Settings.
                 </p>
               </section>
 
