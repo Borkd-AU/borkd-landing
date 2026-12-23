@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "@/components/landing/SiteFooter";
-import { RevealScope } from "@/components/landing/RevealScope";
-import { RevealHeading } from "@/components/landing/RevealHeading";
+import "../walk-pages.css";
 
 export const metadata: Metadata = {
   title: "About — Borkd",
@@ -13,161 +12,63 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <main className="bg-background-brand text-content-primary">
-        <div className="mx-auto w-full max-w-[820px] px-6 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
-          <RevealScope>
-            <article className="space-y-12">
-              <header className="space-y-8">
-                <RevealHeading
-                  as="h1"
-                  className="leading-tight tracking-tight text-content-brand text-[clamp(32px,6vw,56px)]"
-                >
-                  Why Borkd exists
-                </RevealHeading>
-                <div data-reveal className="flex justify-center">
-                  <Image
-                    src="/images/hero-illustration.png"
-                    alt="A man with a backpack walking a running dog"
-                    width={526}
-                    height={355}
-                    className="h-auto w-full max-w-72 sm:max-w-96"
-                  />
-                </div>
-              </header>
-
-              <p data-reveal className="text-lg leading-relaxed sm:text-xl">
-                If you&rsquo;ve ever stood outside a cafe wondering whether{" "}
-                <em className="font-display italic">&ldquo;dog-friendly&rdquo;</em>{" "}
-                actually means your dog is welcome, or driven half an hour to a{" "}
-                <span className="borkd-emoji-word" data-emoji="🏖️">beach</span>{" "}
-                only to find a no-dogs sign at the gate, this is for you.
-              </p>
-              <p data-reveal className="text-lg leading-relaxed sm:text-xl">
-                Borkd is the map we wish existed — built by pup parents, for pup
-                parents.
-              </p>
-
-              <section className="space-y-4">
-                <h2
-                  data-reveal
-                  className="text-2xl tracking-tight text-content-brand sm:text-3xl"
-                >
-                  The problem we kept hitting
-                </h2>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  Sydney has plenty of places that are technically dog-friendly.
-                  Finding the ones that{" "}
-                  <em className="borkd-emoji-word font-display italic" data-emoji="✨">genuinely</em>{" "}are means
-                  bouncing between Google Maps, TikTok, Facebook groups, and a
-                  couple of friends who happen to own the same breed as you.
-                  Photos are old. Reviews don&rsquo;t mention dogs. Half the
-                  time &ldquo;dog-friendly&rdquo; just means &ldquo;tolerated.&rdquo;
-                </p>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  That&rsquo;s a lot of homework before what&rsquo;s meant to be
-                  a relaxing outing.
-                </p>
-              </section>
-
-              {/* Pull-quote — lifted from the "What we believe" list so it
-                  gets the room it deserves. The thin violet rules above and
-                  below separate it from the body without a heavy card. */}
-              <figure data-reveal className="py-6 sm:py-10">
-                <div className="border-t border-content-accent/40" />
-                <blockquote className="px-2 py-8 text-center sm:py-12">
-                  <p
-                    className="font-display italic leading-tight text-content-brand text-[clamp(28px,4.5vw,44px)]"
-                    style={{ fontVariationSettings: "'opsz' 14" }}
-                  >
-                    &ldquo;Dog-friendly&rdquo; should mean actually friendly.
-                  </p>
-                  <p className="mt-4 text-sm text-content-primary/70 sm:text-base">
-                    Not just tolerant.
-                  </p>
-                </blockquote>
-                <div className="border-b border-content-accent/40" />
-              </figure>
-
-              <section className="space-y-4">
-                <h2
-                  data-reveal
-                  className="text-2xl tracking-tight text-content-brand sm:text-3xl"
-                >
-                  What we believe
-                </h2>
-                <ul
-                  data-reveal
-                  className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg"
-                >
-                  <li>Information is only useful if it&rsquo;s recent and trusted.</li>
-                  <li>
-                    The people who know best are the people already there with
-                    their dogs.
-                  </li>
-                </ul>
-              </section>
-
-              <section className="space-y-4">
-                <h2
-                  data-reveal
-                  className="text-2xl tracking-tight text-content-brand sm:text-3xl"
-                >
-                  What we&rsquo;re building
-                </h2>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  A map of dog-friendly Sydney, shaped by the people who
-                  actually go there. Walking trails, cafes, beaches, parks —
-                  each with what we know about dog access. Hazards from the
-                  community, marked on the map when something changes on the
-                  ground.
-                </p>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  We&rsquo;re starting in Sydney because that&rsquo;s where we
-                  live, where our dogs live, and where we know the suburbs by
-                  heart. Once it works here, we&rsquo;ll grow.
-                </p>
-              </section>
-
-              <section className="space-y-4">
-                <h2
-                  data-reveal
-                  className="text-2xl tracking-tight text-content-brand sm:text-3xl"
-                >
-                  Who&rsquo;s building it
-                </h2>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  A small Sydney team — designers, engineers, founders. Dog
-                  people first, builders second. We started Borkd because the
-                  version we wanted to use didn&rsquo;t exist, and the dogs in
-                  our lives weren&rsquo;t getting any younger.
-                </p>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  Every habit, every quirk, every walk where the spot
-                  didn&rsquo;t quite work out — they shaped every decision we
-                  made along the way.
-                </p>
-              </section>
-
-              <section className="space-y-4">
-                <h2
-                  data-reveal
-                  className="text-2xl tracking-tight text-content-brand sm:text-3xl"
-                >
-                  Want in?
-                </h2>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  We&rsquo;re early. The first wave of pup parents on Borkd
-                  will help shape what it becomes — every spot they add, every
-                  review they leave, makes the map sharper for everyone after
-                  them.
-                </p>
-                <p data-reveal className="text-base leading-relaxed sm:text-lg">
-                  Coming soon to the App Store and Google Play. Sydney first.
-                </p>
-              </section>
-            </article>
-          </RevealScope>
-        </div>
+      <main className="walk-page">
+        <header className="walk-hero">
+          <div className="spread">
+            <div>
+              <h1>Why Borkd exists</h1>
+              <p>If you’ve ever stood outside a cafe wondering whether “dog-friendly” actually means your dog is welcome, or driven half an hour to a beach only to find a no-dogs sign at the gate, this is for you.</p>
+              <p><strong>Borkd is the map we wish existed — built by pup parents, for pup parents.</strong></p>
+            </div>
+            <Image className="walker" src="/images/hero-illustration.png"
+              alt="A man with a backpack walking a running dog" width={526} height={355} preload />
+          </div>
+        </header>
+        <section className="spread story">
+          <h2>The problem we kept hitting</h2>
+          <div>
+            <p>Sydney has plenty of places that are technically dog-friendly. Finding the ones that genuinely are means bouncing between Google Maps, TikTok, Facebook groups, and a couple of friends who happen to own the same breed as you. Photos are old. Reviews don’t mention dogs. Half the time “dog-friendly” just means “tolerated.”</p>
+            <p>That’s a lot of homework before what’s meant to be a relaxing outing.</p>
+          </div>
+        </section>
+        <blockquote className="belief">
+          <p>“Dog-friendly” should mean <span>actually friendly.</span></p>
+          <strong>Not just tolerant.</strong>
+        </blockquote>
+        <section className="beliefs">
+          <h2>What we believe</h2>
+          <div className="spread">
+            <p>Information is only useful if it’s recent and trusted.</p>
+            <p>The people who know best are the people already there with their dogs.</p>
+          </div>
+        </section>
+        <section className="spread story">
+          <h2>What we’re building</h2>
+          <div>
+            <p>A map of dog-friendly Sydney, shaped by the people who actually go there. Walking trails, cafes, beaches, parks — each with what we know about dog access. Hazards from the community, marked on the map when something changes on the ground.</p>
+            <p>We’re starting in Sydney because that’s where we live, where our dogs live, and where we know the suburbs by heart. Once it works here, we’ll grow.</p>
+          </div>
+        </section>
+        <section className="spread story">
+          <h2>Who’s building it</h2>
+          <div>
+            <p>A small Sydney team — designers, engineers, founders. Dog people first, builders second. We started Borkd because the version we wanted to use didn’t exist, and the dogs in our lives weren’t getting any younger.</p>
+            <p>Every habit, every quirk, every walk where the spot didn’t quite work out — they shaped every decision we made along the way.</p>
+          </div>
+        </section>
+        <section className="walk-close">
+          <div className="spread story">
+            <h2>Want in?</h2>
+            <div>
+              <p>We’re early. The first wave of pup parents on Borkd will help shape what it becomes — every spot they add, every review they leave, makes the map sharper for everyone after them.</p>
+              <p>Coming soon to the App Store and Google Play. Sydney first.</p>
+              <div className="store-pair">
+                <p><Image src="/images/store/apple-icon.svg" width={24} height={28} alt="" /><span>Coming soon on the <strong>App Store</strong></span></p>
+                <p><Image src="/images/store/playstore-icon.svg" width={24} height={28} alt="" /><span>Coming soon on <strong>Google Play</strong></span></p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

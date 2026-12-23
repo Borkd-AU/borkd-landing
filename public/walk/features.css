@@ -64,3 +64,17 @@ li::marker{color:var(--blue)}
  #contents a{font-size:15px}
 }
 .intro img{filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white) drop-shadow(0 -1px white) drop-shadow(0 4px 5px #07054e55)}
+.return{position:sticky;top:var(--bar-height);z-index:1;display:flex;justify-content:flex-end;background:white}
+.jump{display:flex;align-items:center;min-height:44px;color:var(--blue);font-size:15px;font-weight:700;text-underline-offset:3px}
+.directory section{scroll-margin-top:44px}
+.save img{aspect-ratio:2.25;object-fit:cover;object-position:bottom}
+#good-to-know,#limits{padding-block:30px;font-size:16px}
+#good-to-know h2,#limits h2{font-size:clamp(32px,3vw,42px)}
+#good-to-know h3{font-size:20px;margin-bottom:4px}
+#good-to-know article+article{margin-top:12px;padding-top:12px}
+#good-to-know .where{margin-top:4px}
+#limits li+li{margin-top:8px}
+.post{box-shadow:0 3px 22px #07054e1c;border-radius:16px;overflow:hidden}
+.post>img{border-radius:0;box-shadow:none}
+.post figcaption{display:flex;align-items:center;gap:10px;padding:12px;margin:0}
+.post figcaption img{width:42px;height:42px;object-fit:cover;border-radius:50%;box-shadow:none}

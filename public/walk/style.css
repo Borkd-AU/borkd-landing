@@ -436,3 +436,6 @@ h1{font-size:min(19vw,33vh)}
  .store-pair strong{font-size:16px}
  .stores .availability{font-size:13px}
 }
+.end .follow{font-size:16px;text-wrap:balance}
+.follow a{color:var(--yellow);font-weight:700;text-underline-offset:3px}
+@media(max-width:760px){.end .follow{font-size:14px}}
