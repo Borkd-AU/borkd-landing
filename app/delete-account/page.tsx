@@ -121,8 +121,8 @@ export default async function DeleteAccountPage() {
                     When you delete your account, our deletion system does not ask Twilio, Resend,
                     Statsig or Sentry to delete data. Each keeps what it received for its own
                     retention period. This can include your mobile number at Twilio, your email
-                    address at Resend if you requested email updates, usage events at Statsig and
-                    filtered error reports at Sentry.
+                    address at Resend if you requested email updates, usage events at Statsig from
+                    test builds before Build 47 and filtered error reports at Sentry.
                   </li>
                 </ul>
               </section>

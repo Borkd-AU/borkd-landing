@@ -121,9 +121,9 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use follow and block relationships to decide which posts you can see. Your
                   selected dogs’ likes, dislikes and needs can affect the order of place results.
-                  We choose Discover posts with your selected dog’s likes and needs, your saved
-                  places, your reactions and nearby places. We store the coordinates of places you
-                  suggest with your account.
+                  We choose Discover posts with your lead dog’s likes, dislikes and needs, your
+                  saved places, your reactions and nearby places. We store the coordinates of places
+                  you suggest with your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Anyone with a photo’s public link can open it without a Borkd account. Making your account
@@ -162,9 +162,7 @@ export default function PrivacyPage() {
                   and weekly recaps run on your local date. Care and recap notifications are sent
                   only if you turn them on, and the notification text does not include reminder details.
                   Your weekly recap uses your posts, pawprints, saved places and
-                  care dates. Our combined Dog care counts omit account IDs. Builds before Build 47
-                  can send feature events linked to your account. From Build 47, we send usage
-                  events to Statsig only with your permission and without your account ID.
+                  care dates. Our combined Dog care counts omit account IDs.
                 </p>
               </section>
 
@@ -219,32 +217,14 @@ export default function PrivacyPage() {
                     SDKs can collect their own diagnostics as described below.
                   </li>
                   <li>
-                    <strong>Optional usage data.</strong> From Build 47, sharing with Statsig is
-                    off by default. If you see the agreement screen after signing in, you can
-                    choose whether to share usage data there. You can also choose in Settings →
-                    Privacy. We save your choice for this account on this phone. We send usage data
-                    to Statsig, provided by Amplitude, Inc. in the United States, only if you tick
-                    “Share usage data (optional)” and select “Continue” on the agreement screen or
-                    choose “Yes, share” under Share usage data in Settings → Privacy. We use it to see how well
-                    features work. After you agree, your phone creates a random ID. We send that ID,
-                    a random session ID and the name and version of the Statsig software. We do not
-                    send Statsig your Borkd account ID, name or mobile number. Statsig sees your IP
-                    address and can estimate your country from it. We also send the name and time of
-                    selected actions, such as saving a Dog Care record, and a few preset details
-                    about each action. We do not send your care notes or file contents to Statsig.
-                    You can use the same features, including Dog Care, with sharing off. To stop
-                    future sharing for this account on this phone, turn off Share usage data in
-                    Settings → Privacy. Turning sharing off does not erase information Statsig
-                    already received. The app deletes the random ID from your phone when you turn
-                    sharing off, sign out or delete your account in the app. If you turn sharing
-                    back on, the app creates a new ID. Events with the same ID can be linked to each
-                    other. We do not store that ID on our servers, so we cannot look up those events
-                    using your Borkd account ID alone. Statsig’s terms allow it to keep the data for
-                    as long as needed to provide, support and improve its services. Builds before Build 47
-                    do not have this choice. They can send installation and app details before
-                    sign-in, link them to your account after sign-in and send usage data, including
-                    feature checks. We use data from those builds to roll out features and measure
-                    how they work.
+                    <strong>Earlier test builds.</strong> Build 47 does not use Statsig. Earlier
+                    test builds, including Builds 45 and 46, can send Statsig installation and app
+                    details before sign-in and link them to your account after sign-in. They can
+                    also send usage data, including feature checks, without a sharing choice. We
+                    used this data to roll out features and measure how they worked. Statsig
+                    estimates your country, state and city from your IP address and stores them with
+                    each action. Its terms allow it to keep the data as long as needed to
+                    provide, support and improve its services.
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
@@ -301,9 +281,8 @@ export default function PrivacyPage() {
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
                     directions through Apple Maps and push delivery through APNs.</li>
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
-                  <li><strong>Amplitude, Inc. (United States)</strong> provides Statsig for optional
-                    product analytics. Builds before Build 47 also use Statsig for feature flags,
-                    without this choice.</li>
+                  <li><strong>Amplitude, Inc. (United States)</strong> provides Statsig, which holds
+                    usage data from test builds before Build 47 (section 4).</li>
                   <li><strong>Vercel (United States)</strong> hosts the website, the web deletion form and
                     our team’s admin site.</li>
                   <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
@@ -375,9 +354,9 @@ export default function PrivacyPage() {
                   or Sentry to delete data. Each keeps what it received for its own retention period.
                   This can include your mobile number at Twilio, your email address at Resend if you
                   requested email updates, usage events at Statsig and filtered error reports at Sentry.
-                  Deleting your account does not automatically erase usage events at Statsig. Events
-                  from builds before Build 47 may include your account ID. From Build 47, we send
-                  random IDs instead (section 4).
+                  Deleting your account does not automatically erase usage events at Statsig. Those
+                  events come from test builds before Build 47 and may include your account ID
+                  (section 4).
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
@@ -457,7 +436,7 @@ export default function PrivacyPage() {
                   The app sends your information to our servers over encrypted connections (HTTPS). We
                   keep your account information while your account is open. Section 6 says what
                   we remove and what can stay. You can turn off location and notifications in your
-                  device settings, and email updates and usage data sharing in the app under Settings.
+                  device settings, and email updates in the app under Settings.
                 </p>
               </section>
 
