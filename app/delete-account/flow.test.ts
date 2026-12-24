@@ -165,12 +165,18 @@ test("S3 only exact confirmation is S4, valid 202 is S5, only first venue refusa
   for (const [url, init] of calls) {
     assert.equal(init.credentials, "omit");
     assert.equal(init.redirect, "error");
+    assert.equal(init.referrerPolicy, "no-referrer");
     assert(!url.includes("mock-token") && !url.includes(number));
     assert(!JSON.stringify(init).includes("unused"));
     if (url.includes("functions")) assert.equal(init.body, undefined);
     if (url.includes("functions") || url.includes("logout"))
       assert.equal(new Headers(init.headers).get("Authorization"), "Bearer mock-token");
     if (url.includes("logout")) assert(url.endsWith("?scope=local"));
+  }
+  for (const suffix of ["/api/delete-account/send-code", "/auth/v1/verify", "/functions/v1/delete-account"]) {
+    const matched = calls.filter(([url]) => url.endsWith(suffix));
+    assert.ok(matched.length > 0, `expected call to ${suffix}`);
+    for (const [, init] of matched) assert.equal(init.referrerPolicy, "no-referrer");
   }
 });
 

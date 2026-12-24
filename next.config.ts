@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      // W1 예외: redirect 첫 응답(내용이 없는 307·308)과 Next.js가 자기 CSP를 다시 넣는
+      // /_next/image 응답에는 아래 공통 규칙을 억지로 적용하지 않습니다.
       {
         source: "/:path*",
         headers: [
