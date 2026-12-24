@@ -40,9 +40,9 @@ export default function PrivacyPage() {
               </header>
 
               <p className="text-base leading-relaxed sm:text-lg">
-                This policy applies to the Borkd website at borkd.app, including our earlier website waitlist, and
+                This policy applies to the Borkd website at borkd.app, including the waitlist, and
                 the Borkd mobile app on iOS and Android, including pre-release testing where applicable.
-                It replaces the notice dated 23 December 2026.
+                It replaces the notice dated 13 December 2026.
               </p>
 
               <p className="text-base leading-relaxed sm:text-lg">
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
                   request-limit record; expired limit entries are removed on later requests or
                   during periodic manual clean-up. Deleting your account removes your email-updates
                   address, subscription record, links and request-limit records. This is separate
-                  from our earlier website waitlist.
+                  from the website waitlist.
                 </p>
               </section>
 
@@ -100,8 +100,8 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store your first and last names, display name, username and dog profiles. You
                   need to enter a name for at least one dog. We also store your posts, pawprints,
-                  photos, videos and any sound in them, comments, lists, saved places,
-                  reactions, place suggestions, hazard reports, answers on hazard warnings, other reports, follows
+                  photos, videos and any sound in them, comments, lists, saved places, event
+                  responses, reactions, place suggestions, hazard reports, other reports, follows
                   and blocks.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -114,16 +114,13 @@ export default function PrivacyPage() {
                   switch to a private account, existing followers can still see your posts, pawprints and
                   public lists in the app. New followers need your approval. With a private account, other
                   members can still see your name, username and profile photo, your dogs’ names and photos,
-                  and your comments on other people’s posts.
+                  your comments on other people’s posts, and your dogs among those going to events you join.
                   Your profile also shows how many members follow you, how many you follow, and your post and
                   pawprint counts.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We use follow and block relationships to decide which posts you can see. Your
                   selected dogs’ likes, dislikes and needs can affect the order of place results.
-                  We choose Discover posts with your lead dog’s likes, dislikes and needs, your
-                  saved places, your reactions and nearby places. We store the coordinates of places
-                  you suggest with your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Anyone with a photo’s public link can open it without a Borkd account. Making your account
@@ -141,8 +138,6 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Dog Care is private to your Borkd account and does not appear on your public profile.
-                  The app does not show it to other members. People who run or host Borkd can read
-                  Dog Care information when needed to support or protect the service.
                   If you use Dog Care, we store the records you enter for your dogs (vaccines, treatments,
                   vet visits, weight and documents), details (microchip and registration numbers,
                   registration and desexing dates, vet and after-hours vet names and phone numbers,
@@ -161,21 +156,19 @@ export default function PrivacyPage() {
                   We also store your device timezone and separate notification preferences so reminders
                   and weekly recaps run on your local date. Care and recap notifications are sent
                   only if you turn them on, and the notification text does not include reminder details.
-                  Your weekly recap uses your posts, pawprints, saved places and
-                  care dates. Our combined Dog care counts omit account IDs.
+                  Your weekly recap uses your posts, pawprints, saved places, event attendance and
+                  care dates. Our combined Dog care counts omit account IDs. The feature events
+                  described in section 4 can be linked to your account.
                 </p>
               </section>
 
               <section className="space-y-3">
                 <SectionHeading id="location-and-hazards">3. Location and hazards</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  We require your postcode at sign-up for your account details only. While you use
-                  the app, your phone can send us your precise or approximate location with your
-                  permission for nearby results, Discover and place searches. Approximate location
-                  makes nearby results less exact. Without location access, Discover uses central
-                  Sydney. We receive the map area you view. Weather uses an approximate area. We do
-                  not collect your location in the background. A place you select for a post or
-                  pawprint can appear with it.
+                  We require your postcode at sign-up and use it as an approximate location. With
+                  your permission, we can use your current location while you use the app and send
+                  coordinates to our servers for nearby results. We do not collect your location in
+                  the background. A place you select for a post or pawprint can appear with it.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store the exact spot you mark, the hazard category and any hazard type you
@@ -187,12 +180,7 @@ export default function PrivacyPage() {
                   them. Other members are not shown who submitted the report, and the map does not
                   show your account name. Members can report a problem with an active hazard warning.
                   Warnings can appear for up to 14 days, or less if an operator expires the warning
-                  early or suspends the reporter’s account. In Build 47 and later, you can remove
-                  your own warning from the map at any time, and other members can answer “Still
-                  there” or “No longer there” on some warnings. Two consecutive “No longer there”
-                  answers from different members can remove a warning early, and we show only the
-                  count while keeping answers linked to accounts for up to 30 days or until account
-                  deletion, whichever comes first. Removal or expiry takes the warning off the map
+                  early or suspends the reporter’s account. Expiry removes the warning from the map
                   and leaves the report on file until account deletion.
                 </p>
               </section>
@@ -209,26 +197,20 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Error monitoring.</strong> When error reporting is enabled, we send
-                    Sentry filtered reports of JavaScript errors, including fatal errors, of place
-                    photos or a map that fail to load, and of failures to read or save app data on
-                    your phone. A report includes an error code and may include the time, a random
-                    ID for that error and the app and operating system versions. It can
-                    also include code locations and up to ten earlier error codes or, for a photo,
-                    the platform, failure code, reason and number of tries. Sentry sees your IP
-                    address when it receives a report. We remove account IDs, original messages, URLs and
+                    Sentry filtered JavaScript errors, including fatal errors, code locations and
+                    selected error codes. We remove account IDs, original messages, URLs and
                     attachments and instruct the SDK to disable IP inference. We disable native
                     crash reporting, performance tracing, profiling and replays in Sentry. Other
                     SDKs can collect their own diagnostics as described below.
                   </li>
                   <li>
-                    <strong>Earlier test builds.</strong> Build 47 does not use Statsig. Earlier
-                    test builds, including Builds 45 and 46, could send Statsig installation and app
-                    details before sign-in and link them to your account after sign-in. They could
-                    also send usage data, including feature checks, without a sharing choice. We
-                    used this data to roll out features and measure how they worked. Statsig
-                    estimated your country, state and city from your IP address and stored them with
-                    each action. Its terms allow it to keep the data as long as needed to
-                    provide, support and improve its services.
+                    <strong>Product analytics and feature flags.</strong> Statsig receives an
+                    installation ID, your account ID when signed in, the app environment, app and
+                    operating system versions, device model and locale. It can infer a country from
+                    your IP address. It receives feature exposures, start-up timings and selected
+                    actions such as opening a recap, saving a record or viewing a file. Those events
+                    do not include your care notes or file contents. We use them to roll out
+                    features and measure how they work.
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
@@ -252,78 +234,36 @@ export default function PrivacyPage() {
                 <SectionHeading id="companies-that-receive-information">5. Companies that receive information</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   The following companies receive information to provide the services described
-                  here. Some companies may also use information for their own purposes. We do not
-                  sell personal information or share it for advertising or data brokerage.
+                  here. Some also use technical data to improve their own services. We do not sell
+                  personal information or share it for advertising or data brokerage.
                 </p>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
-                    account, community, dog care, file, location and request data, including request
-                    and error logs that can contain search text and your location. We keep these
-                    logs for 7 days. Supabase says it stores platform logs in the European Union.</li>
+                    account, community, dog care, file, location and request data, including logs
+                    that can contain search text.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
-                    Twilio Verify. Twilio may also use your mobile number and SMS records to operate
-                    and bill for its services, protect its systems, train tools to detect abuse,
-                    help carriers and authorities fight fraud, meet legal obligations, analyse and
-                    forecast its business, and develop and improve its products. It may also turn
-                    these records into anonymous statistics. Twilio independently decides how to
-                    use this information for those additional purposes under its Data Protection
-                    Addendum.</li>
+                    Twilio Verify.</li>
                   <li><strong>Mapbox (United States)</strong> receives requests for map tiles for
-                    the area you view. Each request includes your IP address. Borkd turns off
-                    Mapbox Telemetry each time the app starts. Turning it on lets Mapbox record
-                    events in the app. To turn it on, tap the information button on the map and
-                    select Mapbox Telemetry. It stays on until you turn it off there or the app
-                    starts again. Mapbox’s iPhone software lists seven types of data for app
-                    functions and analytics. These are approximate location, precise location,
-                    user ID, product interaction, other usage data, performance data and other
-                    diagnostic data. Mapbox lists all seven as unlinked to your identity. We
-                    cannot confirm that turning telemetry off prevents collection of all seven
-                    types.</li>
+                    the area you view. We disable Mapbox location telemetry in the app.</li>
                   <li><strong>Google (United States)</strong> provides place photos through Google Places,
                     directions through Google Maps, app distribution through Google Play and push delivery
                     through Firebase Cloud Messaging. When we request a place photo, Google Places
-                    receives the place ID. When your iPhone requests a Google place photo directly,
-                    Google receives the place ID and sees your IP address. Borkd sends its app key
-                    without your name, mobile number or Borkd account ID. For Google Places on
-                    iPhone, Google lists a device ID and other data as linked to your identity. It
-                    lists approximate location, performance data, product interaction and search
-                    history as unlinked. Google lists all six for analytics, and the device ID and
-                    approximate location also for app functions. It also lists precise location as
-                    unlinked for app functions. These declarations alone do not tell us what Google
-                    collects in Borkd. Google and its
-                    affiliates may use and retain request data to provide and improve Google
-                    products and services under Google’s Privacy Policy. On Android, the Google Places SDK can also collect your IP address, an
+                    receives the place ID. On Android its SDK can also collect your IP address, an
                     app-specific identifier, usage and request details, device information and crash
                     diagnostics to operate and improve Google services.</li>
                   <li><strong>Apple (United States)</strong> provides app distribution through the App Store,
                     directions through Apple Maps and push delivery through APNs.</li>
                   <li><strong>Sentry (United States)</strong> handles error diagnostics.</li>
-                  <li><strong>Amplitude, Inc. (United States)</strong> provides Statsig, which holds
-                    usage data from test builds before Build 47 (section 4).</li>
-                  <li><strong>Vercel (United States)</strong> hosts the website, the web deletion form and
-                    our team’s admin site.</li>
-                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends confirmation
-                    emails to people who request app email updates. It may also send our team
-                    alerts about place submissions. Resend may also hold a copy of our earlier website
-                    waitlist.</li>
+                  <li><strong>Statsig (United States)</strong> provides feature flags and product analytics.</li>
+                  <li><strong>Vercel (United States)</strong> hosts the website.</li>
+                  <li><strong>Resend (Tokyo, Japan and United States)</strong> sends app
+                    email-update confirmation emails, website waitlist emails and internal
+                    place-submission alert emails sent to our team.</li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
                   When Borkd has no photo you can see for a place, the app can use the Google Places ID to
                   request a photo. When you open directions, the app may send the place name, address or
                   coordinates to Google Maps on Android or Apple Maps on iOS.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  People on our team open member data from Australia and South Korea to run, support and
-                  protect the service.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  We give information to authorities when the law requires it, or when it is necessary to
-                  protect a person’s safety. This includes a report of suspected child abuse material.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  We use Supabase, Twilio, Sentry, Statsig, Resend, Mapbox and Vercel under terms that
-                  cover how they process your information for us. Google is independently responsible for
-                  how it handles data under the Google Maps Platform terms.
                 </p>
               </section>
 
@@ -357,23 +297,10 @@ export default function PrivacyPage() {
                   number stored there, your optional email-updates address and subscription record, and
                   your dog profiles, Dog Care records, details, supplies, reminders
                   and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
-                  answers on hazard warnings, reports you submitted and consent records. We remove photos, videos and files (including
+                  reports you submitted and consent records. We remove photos, videos and files (including
                   Dog Care files) separately. Some can stay in storage after your account is gone, until
                   clean-up removes them. We cannot confirm removal of older files that our records do not
                   link to an account.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  Copies of database records can stay in backups for about a week after deletion. These
-                  backups do not include photos or videos.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  When you delete your account, our deletion system does not ask Twilio, Resend, Statsig
-                  or Sentry to delete data. Each keeps what it received for its own retention period.
-                  This can include your mobile number at Twilio, your email address at Resend if you
-                  requested email updates, usage events at Statsig and filtered error reports at Sentry.
-                  Deleting your account does not automatically erase usage events at Statsig. Those
-                  events come from test builds before Build 47 and may include your account ID
-                  (section 4).
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Deletion records
@@ -381,31 +308,23 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may retain a minimal deletion record for clean-up and operational audit, including for
                   under-16 sign-up removals. It contains no mobile number or date of birth. Your device
-                  can check the result of an in-app deletion for up to 30 days after the request. If
-                  deletion is still pending, the app checks automatically for the first 30 minutes while
-                  open. After that, it checks when you reopen it on the same phone, even if your session
-                  has expired. These checks stop if you uninstall the app, sign out yourself or sign in to
-                  another account. We unlink the server’s receipt hash from your account when deletion
-                  completes. It expires
+                  can check the result of an in-app deletion for up to 30 days after the request. We
+                  unlink the server’s receipt hash from your account when deletion completes. It expires
                   31 calendar days after it was created, using UTC dates. For web SMS requests, we use
                   hashed network addresses and phone numbers to limit requests over a one-hour window.
                   Scheduled clean-up removes expired entries. We may also keep records tied to your account ID: a record that
                   restricts some photo uploads and new video uploads, and file clean-up records with file
                   paths and links to deleted content. Some of these records stay after deletion finishes. The history of
                   accepted public place edits, operator moderation and review histories, reports filed by
-                  other members, and combined Dog Care usage counts and hazard answer totals with no account ID may remain.
+                  other members, and combined Dog Care usage counts with no account ID may remain.
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading id="website-and-waitlist">7. Website and earlier waitlist</SectionHeading>
+                <SectionHeading id="website-and-waitlist">7. Website and waitlist</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  The website waitlist at borkd.app is closed. If you joined, we collected your email
-                  address to send you waitlist updates. We also stored the time you joined and basic
-                  browser details. If we still have this information, we keep it until you ask us to
-                  delete it. Email{" "}
-                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
-                  {" "}and we will delete it. When you visit the website, we also
+                  When you join the waitlist at borkd.app, we collect your email address to send you waitlist
+                  updates. We keep it until you ask us to delete it. When you visit the website, we also
                   collect basic technical information such as your IP address, browser and device type, pages
                   visited, and the date and time of your visit.
                 </p>
@@ -424,55 +343,22 @@ export default function PrivacyPage() {
                   </a>
                   {" "}
                   to ask for access to, correction of, or deletion of your personal information, including
-                  removal of an earlier waitlist email address. To delete your Borkd account, use the app or{" "}
+                  removal of your waitlist email address. To delete your Borkd account, use the app or{" "}
                   <Link href="/delete-account" className={linkClass}>https://borkd.app/delete-account</Link>.
-                  Section 9 explains how to complain.
+                  You can also lodge a
+                  complaint with the{" "}
+                  <a
+                    href="https://www.oaic.gov.au/privacy/your-privacy-rights"
+                    className={linkClass}
+                  >
+                    Office of the Australian Information Commissioner (OAIC)
+                  </a>
+                  .
                 </p>
               </section>
 
               <section className="space-y-3">
-                <SectionHeading id="how-we-use-protect-and-keep-your-information">8. How we use, protect and keep your information</SectionHeading>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  We use your information to: create your account and sign you in; run the map and
-                  community and show your public contributions to other members; show places near
-                  you and order results; run Dog Care, reminders and weekly recaps; send the
-                  notifications and email updates that you turn on; review reports, enforce our
-                  Terms and keep people safe; fix faults, measure feature use and improve Borkd;
-                  answer your messages; and meet our legal duties.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  We may use the content you submit to build, test and train the systems behind
-                  Borkd’s own features. We do this only after you accept, in the app, Terms that say
-                  so. We do not use your Dog Care records or files to train these systems. We need
-                  your separate permission before we feature your content on our website, in app
-                  store listings or in advertising. We also need your separate permission before we
-                  give or license your content to another company for its own use, including to
-                  train an artificial intelligence or machine-learning model.
-                </p>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  The app sends your information to our servers over encrypted connections (HTTPS). We
-                  keep your account information while your account is open. Section 6 says what
-                  we remove and what can stay. You can turn off location and notifications in your
-                  device settings, and email updates in the app under Settings.
-                </p>
-              </section>
-
-              <section className="space-y-3">
-                <SectionHeading id="complaints">9. Complaints</SectionHeading>
-                <p className="text-base leading-relaxed sm:text-lg">
-                  If you think that we mishandled your personal information, email{" "}
-                  <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a> with the
-                  subject “Privacy”. Tell us what happened and how to contact you. We investigate
-                  and aim to send a written answer within 30 days. If you are unhappy with our
-                  answer, or have no answer after 30 days, you can ask the Office of the Australian
-                  Information Commissioner (OAIC) at{" "}
-                  <a href="https://www.oaic.gov.au" className={linkClass}>oaic.gov.au</a> whether it
-                  can consider your complaint.
-                </p>
-              </section>
-
-              <section className="space-y-3">
-                <SectionHeading id="contact-us">10. Contact us</SectionHeading>
+                <SectionHeading id="contact-us">8. Contact us</SectionHeading>
                 <p className="text-base leading-relaxed sm:text-lg">
                   For support or privacy requests, email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>.
