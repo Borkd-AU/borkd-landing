@@ -269,15 +269,28 @@ export default function PrivacyPage() {
                     use this information for those additional purposes under its Data Protection
                     Addendum.</li>
                   <li><strong>Mapbox (United States)</strong> receives requests for map tiles for
-                    the area you view. Each request includes your IP address. We disable Mapbox
-                    location telemetry in the app.</li>
+                    the area you view. Each request includes your IP address. Borkd turns off
+                    Mapbox Telemetry each time the app starts. Turning it on lets Mapbox record
+                    events in the app. To turn it on, tap the information button on the map and
+                    select Mapbox Telemetry. It stays on until you turn it off there or the app
+                    starts again. Mapbox’s iPhone software lists seven types of data for app
+                    functions and analytics. These are approximate location, precise location,
+                    user ID, product interaction, other usage data, performance data and other
+                    diagnostic data. Mapbox lists all seven as unlinked to your identity. We
+                    cannot confirm that turning telemetry off prevents collection of all seven
+                    types.</li>
                   <li><strong>Google (United States)</strong> provides place photos through Google Places,
                     directions through Google Maps, app distribution through Google Play and push delivery
                     through Firebase Cloud Messaging. When we request a place photo, Google Places
                     receives the place ID. When your iPhone requests a Google place photo directly,
                     Google receives the place ID and sees your IP address. Borkd sends its app key
-                    without your name, mobile number or Borkd account ID. Google’s iPhone software
-                    declares an unlinked device ID for analytics and app functions. Google and its
+                    without your name, mobile number or Borkd account ID. For Google Places on
+                    iPhone, Google lists a device ID and other data as linked to your identity. It
+                    lists approximate location, performance data, product interaction and search
+                    history as unlinked. Google lists all six for analytics, and the device ID and
+                    approximate location also for app functions. It also lists precise location as
+                    unlinked for app functions. These declarations alone do not tell us what Google
+                    collects in Borkd. Google and its
                     affiliates may use and retain request data to provide and improve Google
                     products and services under Google’s Privacy Policy. On Android, the Google Places SDK can also collect your IP address, an
                     app-specific identifier, usage and request details, device information and crash
