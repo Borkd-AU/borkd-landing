@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
+      {
         source: "/delete-account",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }],
       },
@@ -15,6 +23,10 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "no-store" },
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
         ],
+      },
+      {
+        source: "/api/delete-account/send-code",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
       },
     ];
   },
