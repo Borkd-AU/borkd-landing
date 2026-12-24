@@ -70,6 +70,16 @@ export function SmoothScroll() {
           // address-bar resize jump on iOS portrait — fixes the
           // intermittent jitter in StepsSection's pinned timeline.
           ignoreMobileResize: true,
+          // ScrollSmoother counts links behind the fixed bar as visible.
+          onFocusIn: (self, event) => {
+            const target = event.target;
+            const bar = document.querySelector(".site-bar");
+            if (!(target instanceof HTMLElement) || !bar || bar.contains(target)) return;
+            if (!target.matches(":focus-visible")) return;
+            if (target.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom + 4) return;
+            self.scrollTo(target, false, "center center");
+            return false;
+          },
         });
 
         // Child useGSAP hooks ran first (React effects fire bottom-up);
@@ -88,10 +98,18 @@ export function SmoothScroll() {
 
   // ScrollSmoother owns scroll position via transforms on #smooth-content,
   // so Next's default scroll-restoration-on-nav doesn't reach it. Snap to
-  // the top on every pathname change.
+  // the linked section, or the top when there is no fragment.
   useEffect(() => {
     const smoother = ScrollSmoother.get();
-    if (smoother) {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      // The deletion form expands during hydration, above later sections.
+      const frame = requestAnimationFrame(() => {
+        if (smoother) smoother.scrollTo(target, false, "top 100px");
+        else target.scrollIntoView();
+      });
+      return () => cancelAnimationFrame(frame);
+    } else if (smoother) {
       smoother.scrollTop(0);
     } else {
       window.scrollTo(0, 0);

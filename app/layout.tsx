@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { FloatingTopBar } from "@/components/landing/SiteHeader";
+import { SiteBar } from "@/components/landing/SiteBar";
+import "../public/walk/navigation.css";
 import CursorDogMount from "@/components/landing/CursorDog/CursorDogMount";
 import "./globals.css";
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Borkd — Good places, found.",
     description:
-      "A vetted map of dog-friendly Sydney, made by the pup parents who actually go there.",
+      "Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome.",
     url: "https://www.borkd.app",
     siteName: "Borkd",
     locale: "en_AU",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Borkd — Good places, found.",
     description:
-      "A vetted map of dog-friendly Sydney, made by the pup parents who actually go there.",
+      "Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome.",
   },
 };
 
@@ -58,14 +59,13 @@ export default function RootLayout({
       className={`${dmSans.variable} ${instrumentSerif.variable} antialiased`}
     >
       <body className="bg-background-brand text-content-primary font-sans">
+        <SiteBar />
         <SmoothScroll />
-        {/* Sits outside the ScrollSmoother wrapper so position:fixed
-            resolves against the viewport, not the transformed
-            smooth-content element. */}
-        <FloatingTopBar />
         <CursorDogMount />
         <div id="smooth-wrapper">
-          <div id="smooth-content">{children}</div>
+          <div id="smooth-content">
+            {children}
+          </div>
         </div>
       </body>
     </html>

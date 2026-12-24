@@ -41,7 +41,9 @@ export default function TermsPage() {
               Standard Licensed Application End User License Agreement applies
               to the app licence. Our service rules continue to apply when you
               use Borkd. The in-app EULA link (/legal/eula) opens these Terms.
-              By using Borkd, you agree to these Terms.
+              You agree to these Terms for the app when you accept them in the app.
+              If you only use the website, you agree to them for the website
+              only.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
               If you do not agree, please do not use Borkd.
@@ -58,7 +60,8 @@ export default function TermsPage() {
                 >
                   info@borkd.app
                 </a>
-                .
+                . In these Terms, &ldquo;Borkd&rdquo;, &ldquo;we&rdquo; and
+                &ldquo;us&rdquo; mean Park Bench Labs Pty Ltd.
               </p>
             </section>
 
@@ -66,12 +69,13 @@ export default function TermsPage() {
               <SectionHeading>What Borkd is</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 Borkd is a community-driven map for dog owners. The website
-                lets you learn about Borkd and join the waitlist. In the app,
+                lets you learn about Borkd. In the app,
                 you can find dog-friendly venues, create profiles
                 for yourself and your dogs, keep private Dog Care records and
                 reminders (with weekly recaps), and contribute information to
                 the community. Dog Care does not give veterinary advice; always
-                check every date with your vet or the product pack.
+                check every date with your vet or the product pack. A reminder
+                can be late or can fail. Do not rely on reminders alone.
               </p>
             </section>
 
@@ -125,8 +129,20 @@ export default function TermsPage() {
                   non-exclusive, royalty-free licence to host, display,
                   reproduce, modify (for formatting and moderation), and
                   distribute that content in connection with operating and
-                  promoting Borkd. Private Dog care records and files are
-                  excluded from promotional use.
+                  improving Borkd. Improving Borkd includes building, testing
+                  and training the systems behind Borkd&rsquo;s own features. We
+                  do not use your Dog Care records or files to train these
+                  systems.
+                </li>
+                <li>
+                  We need your separate permission before we feature your User
+                  Content on our website, in app store listings or in
+                  advertising. We never use private Dog Care records or files
+                  for promotion. We also need your separate permission before we
+                  give or license your User Content to another company for its
+                  own use, including to train an artificial intelligence or
+                  machine-learning model. We do not sell your personal
+                  information.
                 </li>
                 <li>
                   Only submit material you have the right to share, including
@@ -142,21 +158,41 @@ export default function TermsPage() {
             <section className="space-y-3">
               <SectionHeading>Acceptable use</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
+                Borkd has zero tolerance for objectionable content and abusive
+                users.
+              </p>
+              <p className="text-base leading-relaxed sm:text-lg">
                 You agree not to:
               </p>
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>
                   Submit content that is illegal, abusive, harassing,
-                  defamatory, deceptive, or that infringes others&rsquo;
-                  rights.
+                  threatening, hateful, discriminatory, defamatory, deceptive,
+                  or that infringes others&rsquo; rights.
+                </li>
+                <li>Submit content that is sexually explicit.</li>
+                <li>
+                  Submit content that sexualises, exploits or endangers children
+                  in any way. This includes child sexual abuse material.
+                </li>
+                <li>
+                  Submit content that shows or promotes violence, terrorism,
+                  self-harm or cruelty to animals.
+                </li>
+                <li>
+                  Harass, stalk or threaten other users, venue staff or other
+                  people you meet through Borkd.
                 </li>
                 <li>
                   Submit pins or reviews that you know to be inaccurate, with
                   intent to mislead.
                 </li>
+                <li>Spam other users or collect their personal information.</li>
                 <li>
-                  Spam other users or scrape information from Borkd without
-                  permission.
+                  Scrape or copy Borkd content or data in bulk by any method
+                  without our written permission, including to build a database
+                  or to train an artificial intelligence or machine-learning
+                  model.
                 </li>
                 <li>
                   Attempt to interfere with, reverse-engineer, or compromise
@@ -174,7 +210,25 @@ export default function TermsPage() {
               <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                 <li>
                   You can report posts, pawprints, comments, users, and active
-                  hazard warnings in the app.
+                  hazard warnings in the app. You can also email{" "}
+                  <a
+                    href="mailto:info@borkd.app"
+                    className="text-content-accent underline underline-offset-4"
+                  >
+                    info@borkd.app
+                  </a>{" "}
+                  with the subject &ldquo;Safety report&rdquo;. Tell us where
+                  the content is. Do not copy or send the content itself, and
+                  never copy or send suspected child abuse material. We review
+                  every report, and we aim to act within 24 hours. In Australia,
+                  you can also complain to the eSafety Commissioner at{" "}
+                  <a
+                    href="https://www.esafety.gov.au"
+                    className="text-content-accent underline underline-offset-4"
+                  >
+                    esafety.gov.au
+                  </a>
+                  . If a person is in immediate danger, call 000 first.
                 </li>
                 <li>
                   You can block another user in the app. Blocking hides that
@@ -198,9 +252,30 @@ export default function TermsPage() {
                 guarantee that every pin, review, or detail is correct or up
                 to date. Borkd also writes &ldquo;About this spot&rdquo; place
                 summaries with AI from public listings. A person does not read
-                every summary, and summaries can be wrong or out of date. Always
+                every summary, and summaries can be wrong or out of date.
+                Members add hazard warnings, and we do not check them before
+                they show. A warning can be wrong, and a place with no warning
+                can still be unsafe. Always
                 verify directly with venues or councils for things that matter to
                 your dog&rsquo;s safety, and follow posted signs.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <SectionHeading>Events</SectionHeading>
+              <p className="text-base leading-relaxed sm:text-lg">
+                Events listed in Borkd are created only by Borkd
+                and linked to an existing place on the map. Borkd
+                does not offer in-app RSVPs, attendee lists or
+                ticket sales. Each listing names the host running
+                the event, supported by Borkd.
+              </p>
+              <p className="text-base leading-relaxed sm:text-lg">
+                You are responsible for your dog at all times.
+                Follow the venue and dog rules for the event. On
+                hot days, the host checks for shade and may start
+                earlier or cancel. Check the host&rsquo;s update
+                channel before you leave in case plans change.
               </p>
             </section>
 
@@ -234,19 +309,26 @@ export default function TermsPage() {
               <SectionHeading>Third-party services</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 Borkd uses third-party services to operate (for example,
-                mapping providers, hosting providers, and email tools). We
-                are not responsible for the practices of those third parties.
+                mapping providers, hosting providers, and email tools). These
+                services have their own terms and privacy policies. Our{" "}
+                <Link
+                  href="/privacy"
+                  className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                names them.
               </p>
             </section>
 
             <section className="space-y-3">
               <SectionHeading>Disclaimers</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
-                Borkd is provided &ldquo;as is&rdquo; without warranties of
-                any kind. To the fullest extent permitted by law, we disclaim
-                all warranties, express or implied, including warranties of
-                merchantability, fitness for a particular purpose, and
-                non-infringement.
+                You have rights under the Australian Consumer Law that we cannot
+                exclude, and these Terms do not exclude them. Apart from those
+                rights, and to the fullest extent permitted by law, we provide
+                Borkd &ldquo;as is&rdquo; and do not promise that it is always
+                available, complete or free of errors.
               </p>
             </section>
 
@@ -301,8 +383,16 @@ export default function TermsPage() {
               </p>
               <p className="text-base leading-relaxed sm:text-lg">
                 You can stop using Borkd at any time. We may suspend or
-                terminate access if you breach these Terms or if we need to
-                for legal or operational reasons.
+                terminate access if you breach these Terms, if the law or a
+                person&rsquo;s safety requires it, or if we close Borkd or a
+                part of it. You can email{" "}
+                <a
+                  href="mailto:info@borkd.app"
+                  className="text-content-accent underline underline-offset-4"
+                >
+                  info@borkd.app
+                </a>{" "}
+                to ask for the reason.
               </p>
             </section>
 
@@ -310,9 +400,14 @@ export default function TermsPage() {
               <SectionHeading>Changes to these Terms</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 We may update these Terms from time to time. If we make
-                material changes, we will notify you through Borkd (or via email
-                if you joined the waitlist). Continued use after a change
-                constitutes acceptance of the updated Terms.
+                material changes, we post the updated Terms on this page
+                with a new date. When we switch on the updated version in
+                the app, the app asks you to accept it. In the app, updated
+                Terms apply to you when you accept them in the app. Until
+                then, the Terms that you accepted before continue to apply.
+                For the website, the version on this page applies when you
+                visit. If you do not agree, you can stop using Borkd and
+                delete your account.
               </p>
             </section>
 
@@ -320,8 +415,9 @@ export default function TermsPage() {
               <SectionHeading>Governing law and disputes</SectionHeading>
               <p className="text-base leading-relaxed sm:text-lg">
                 These Terms are governed by the laws of New South Wales,
-                Australia. Any disputes will be resolved in the courts of New
-                South Wales.
+                Australia. You or we can bring a claim in the courts of New South Wales.
+                You can also use a court or tribunal where you live, if the law
+                gives you that right.
               </p>
             </section>
 

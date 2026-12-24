@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/", destination: "/walk/index.html" },
+      { source: "/features", destination: "/walk/features.html" },
+    ];
+  },
   async headers() {
     return [
       // W1 예외: redirect 첫 응답(내용이 없는 307·308)과 Next.js가 자기 CSP를 다시 넣는

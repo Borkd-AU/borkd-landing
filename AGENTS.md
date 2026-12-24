@@ -49,9 +49,13 @@ These are not optional. Do not skip even for simple tasks. If the session
 loads without these skills available, surface that immediately instead of
 silently proceeding.
 
-## Resend / waitlist wiring (complete — 2026-05-20)
+## Waitlist
 
-Wired up end-to-end by Claude in the 2026-05-20 session:
+There is no signup form or waitlist API route. No waitlist Supabase or
+Resend settings are required. Keep `@supabase/supabase-js` for the
+email updates flow in `app/email-updates/flow.ts`.
+
+## Email DNS
 
 - **Verified Resend domain:** `team.borkd.app` (Tokyo region, sending only).
 - **Squarespace DNS records added under the `borkd.app` zone:**
@@ -63,27 +67,3 @@ Wired up end-to-end by Claude in the 2026-05-20 session:
   borkd.app including Google Workspace mail. Currently `p=none` so no
   enforcement; tightening to `quarantine`/`reject` would affect both
   Resend and Google paths — touch with care.
-- **Resend API key:** `borkd-landing-production` (Sending access). Old
-  `Borkd Landing noreply` key deleted.
-- **Vercel env vars:** `RESEND_API_KEY` set in Production + Preview.
-  Production redeployed from commit `80d7c57`.
-- **Local dev:** `.env.local` was NOT created this session. To run the
-  waitlist locally, create `.env.local` with `RESEND_API_KEY=re_...`
-  (and optionally `RESEND_WAITLIST_SEGMENT_ID=seg_...`).
-- **Optional:** `RESEND_WAITLIST_SEGMENT_ID` is still unset; contacts
-  land unsegmented in the Audience. Create a Segment in Resend's UI
-  and copy its ID if desired.
-
-Notes:
-
-- The integration targets Resend's modern Contacts API (`POST /contacts`),
-  not the deprecated `/audiences/{id}/contacts` path. Don't switch back.
-- The honeypot field name is `borkd_check` and must match between
-  `components/landing/WaitlistSection.tsx` and `app/api/waitlist/route.ts`.
-  Don't rename without updating both — and read the file headers before
-  changing it; the name is deliberately non-semantic to defend against
-  password-manager autofill false-positives.
-- The in-memory IP/email rate limiter is per-Function-instance under
-  serverless (cold starts reset, concurrent instances each have their own
-  map). Catches obvious bursts; production-grade upgrade is
-  `@upstash/ratelimit` + Vercel KV. Code header marks the spot.

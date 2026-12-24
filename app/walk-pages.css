@@ -1,0 +1,119 @@
+.walk-page {
+  --ink: #07054e;
+  --blue: var(--background-accent);
+  --yellow: #fee08a;
+  --pad: clamp(44px, 6vw, 88px);
+  --content-primary: var(--ink);
+  --content-brand: var(--blue);
+  color: var(--ink);
+  background: white;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+.walk-page :is(h1,h2), .belief p {
+  font: italic 400 clamp(44px, 5vw, 74px)/1 var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  color: var(--blue);
+}
+.walk-page h1 { font-size: min(9.2vw, 126px); line-height: .95; letter-spacing: -.035em }
+.walk-page :is(.spread,.examples,.beliefs) { width: min(90%, 1120px); margin: auto; padding-block: var(--pad) }
+.walk-page .spread { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center }
+.walk-hero { padding-top: var(--bar-height); background: var(--blue); color: white }
+.walk-hero h1 { color: var(--yellow); margin-bottom: 28px }
+.walk-hero p + p, .partners p + p, .story p + p { margin-top: 16px }
+.walker { width: 100%; height: auto; filter: drop-shadow(0 2px 0 white) drop-shadow(2px -1px 0 white) drop-shadow(-2px -1px 0 white) }
+.walk-page .story { grid-template-columns: 37% 1fr; align-items: start }
+.story + .story, .partners { border-top: 1px solid #D3D3FF }
+.belief, .walk-close { background: var(--yellow) }
+.belief { text-align: center; padding: var(--pad) 5% }
+.belief p { font-size: min(8vw, 116px); margin-bottom: 24px; color: var(--ink) }
+.belief span { display: block; color: var(--blue) }
+.beliefs { border-bottom: 1px solid #D3D3FF }
+.beliefs .spread { width: 100%; padding: 32px 0 0; align-items: start }
+.beliefs p { font-size: clamp(25px, 2.7vw, 38px); font-weight: 600; line-height: 1.16; letter-spacing: -.035em; text-wrap: pretty }
+.walk-close h2 { font-size: clamp(62px, 7vw, 100px) }
+.walk-close .store-pair { margin-top: 24px }
+.walk-close .store-pair p { margin: 0 }
+.venues h1 { font-size: min(7.2vw, 100px) }
+.venue-link {
+  display: inline-block; margin-top: 26px; border-radius: 40px; padding: 15px 24px;
+  font-size: 17px; font-weight: 700; background: var(--yellow); color: var(--ink);
+}
+.walk-close .venue-link { background: var(--blue); color: white }
+.venue-link:hover { background: var(--ink); color: white }
+.walk-close p a { text-decoration: underline; text-underline-offset: 3px }
+.cafe {
+  max-width: 465px; margin: auto; position: relative; transform: rotate(3deg);
+  border-radius: 26px; padding: 8px; background: white; color: var(--ink); box-shadow: 0 16px 42px #07054e42;
+}
+.cafe img { border-radius: 20px; aspect-ratio: 1.6; object-fit: cover; height: auto }
+.cafe figcaption { padding: 16px; font-size: 16px }
+.cafe b { position: absolute; top: 20px; left: 20px; background: var(--yellow); border-radius: 24px; padding: 4px 14px; font-size: 14px }
+.cafe strong { display: block; font-size: clamp(23px, 2.3vw, 32px); letter-spacing: -.03em }
+.cafe span, .summary-card span { display: block; color: var(--blue); font-weight: 700; margin-top: 6px }
+.examples > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; margin-block: 44px 28px }
+.examples figure { display: grid; place-items: center; padding: 20px; background: #F0F4FF; border-radius: 22px; min-height: 390px }
+.examples :is(figure > img,.summary-card,.cafe-map) { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 4px 18px #07054e1c }
+/* Keep the app preview's map, surrounding pins, save and close controls. */
+.cafe-map {
+  position: relative; container-type: inline-size; aspect-ratio: 551 / 600;
+  background: url(/walk/assets/feature-map.jpg) center/100% 100% no-repeat;
+  color: var(--content-primary); text-align: center;
+}
+.cafe-map span {
+  position: absolute; top: 7%; left: 49%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 3.6cqw; font-weight: 600; padding: 0 2%;
+  border-radius: 999px; background: white;
+}
+.cafe-map::before {
+  content: ""; position: absolute; left: 45%; top: 14.6%; width: 7.6%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--blue) url(/walk/assets/Cafe.svg) center/80% no-repeat;
+}
+.cafe-map img {
+  position: absolute; top: 29%; left: .5%; width: 99%; height: 50%;
+  object-fit: cover; border-radius: 4cqw 4cqw 0 0;
+}
+.cafe-map :is(strong,small) {
+  position: absolute; left: 2%; width: 67%; padding-left: 3%; text-align: left;
+  color: var(--black-500); background: white; line-height: 1.4;
+}
+.cafe-map strong { top: 81%; padding-bottom: 1%; font-size: 4.5cqw; letter-spacing: -.03em }
+.cafe-map small { top: 86.5%; padding-bottom: 1%; font-size: 3.5cqw; color: var(--bark-500) }
+.summary-card { background: white; padding: 16px; font-size: 14px; line-height: 1.35 }
+.summary-card strong { font-size: 18px }
+.summary-card p { margin-block: 12px }
+.summary-card small { display: block; margin-top: 6px; font-size: 13px }
+.examples h3 { margin-block: 24px 12px; font-size: 26px; letter-spacing: -.03em; font-weight: 700; line-height: 1.15; text-wrap: balance }
+.examples h3 span { display: block; margin-bottom: 12px; color: var(--blue); font-size: 15px; letter-spacing: .02em }
+.examples > p { font-size: 14px }
+.partners img {
+  margin: auto; width: min(100%, 350px); height: auto; padding: 20px; border-radius: 22px;
+  background: color-mix(in srgb, var(--zoomies-100) 80%, white);
+}
+.partners h2 { margin-bottom: 24px }
+.contact .walk-hero h1 { margin: 12px 0 0 }
+.contact h1 { font-size: clamp(76px, 10vw, 120px) }
+.contact .group span { color: var(--ink) }
+.contact .group:hover span { color: var(--blue) }
+@media (max-width: 1100px) {
+  .examples > div { grid-template-columns: 1fr; gap: 36px }
+  .examples article { display: grid; grid-template-columns: 46% 1fr; column-gap: 6%; grid-template-rows: 1fr 1fr }
+  .examples figure { grid-row: span 2; min-height: 300px }
+  .examples :is(figure > img,.summary-card,.cafe-map) { max-width: 310px }
+  .examples h3 { align-self: end; margin-top: 0 }
+}
+@media (max-width: 760px) {
+  .walk-page .spread, .walk-page .story { grid-template-columns: 1fr; gap: 24px }
+  .walk-page h1 { font-size: min(16vw, 95px) }
+  .venues h1 { font-size: min(13.5vw, 86px) }
+  .walker { max-width: 380px; margin: auto }
+  .belief p { font-size: 12vw }
+  .beliefs .spread { padding-top: 24px }
+  .cafe { width: 94%; margin-top: 12px }
+  .examples article { display: block }
+  .examples h3 { margin-top: 20px }
+  .examples figure { min-height: 0; padding: 14px }
+  .contact h1 { font-size: 80px }
+}
+.contact h2 { font-size: clamp(30px, 4vw, 54px) }

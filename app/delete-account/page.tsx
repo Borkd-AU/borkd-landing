@@ -43,7 +43,7 @@ export default async function DeleteAccountPage() {
                   <li>Tap <strong>Delete</strong> to confirm.</li>
                 </ol>
                 <p className="text-base leading-relaxed sm:text-lg">
-                  You can’t do this while suspended or while a map place is assigned to you.
+                  You can’t do this while your account is suspended or while a retained map place is assigned to your account.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   Uninstalling Borkd or leaving testing does not delete your account.
@@ -73,7 +73,7 @@ export default async function DeleteAccountPage() {
                   <li>
                     Your dog profiles, Dog Care records, details, supplies, reminders and settings,
                     posts, comments, lists, follows, blocks, place suggestions, hazard reports,
-                    reports you submitted and consent records.
+                    answers on hazard warnings, reports you submitted and consent records.
                   </li>
                 </ul>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -84,7 +84,7 @@ export default async function DeleteAccountPage() {
               </section>
 
               <section className="space-y-3">
-                <SectionHeading>Operational records we may retain</SectionHeading>
+                <SectionHeading>Records that may remain after deletion</SectionHeading>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
                   <li>
                     A technical record of the deletion. We keep it after clean-up completes.
@@ -92,8 +92,12 @@ export default async function DeleteAccountPage() {
                   </li>
                   <li>
                     Your device can check the result of an in-app deletion for up to 30 days after
-                    the request. We unlink the server’s receipt hash from your account when deletion
-                    completes. It expires 31 calendar days after it was created, using UTC dates.
+                    the request. If deletion is still pending, the app checks automatically for the
+                    first 30 minutes while open. After that, it checks when you reopen it on the same
+                    phone, even if your session has expired. These checks stop if you uninstall the
+                    app, sign out yourself or sign in to another account. We unlink the server’s
+                    receipt hash from your account when deletion completes. It expires 31 calendar
+                    days after it was created, using UTC dates.
                   </li>
                   <li>
                     For web SMS requests, we use hashed network addresses and phone numbers to limit
@@ -109,6 +113,17 @@ export default async function DeleteAccountPage() {
                     histories, reports filed by other members, and combined Dog Care usage counts
                     with no account ID.
                   </li>
+                  <li>
+                    Copies of database records can stay in backups for about a week after deletion.
+                    These backups do not include photos or videos.
+                  </li>
+                  <li>
+                    When you delete your account, our deletion system does not ask Twilio, Resend,
+                    Statsig or Sentry to delete data. Each keeps what it received for its own
+                    retention period. This can include your mobile number at Twilio, your email
+                    address at Resend if you requested email updates, usage events at Statsig from
+                    test builds before Build 47 and filtered error reports at Sentry.
+                  </li>
                 </ul>
               </section>
 
@@ -122,12 +137,12 @@ export default async function DeleteAccountPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   To remove your optional app email-updates address without closing your account,
                   turn off email updates in the app under Settings or use the unsubscribe link in
-                  any update email.
+                  the confirmation email or any update email.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   You can email{" "}
                   <a href="mailto:info@borkd.app" className={linkClass}>info@borkd.app</a>
-                  {" "}to remove your waitlist email address or request access to or correction of
+                  {" "}to remove an earlier waitlist email address or request access to or correction of
                   your personal information under the Australian Privacy Principles (Privacy Act
                   1988 (Cth)). You can make these requests without deleting your account.
                 </p>
