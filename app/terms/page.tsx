@@ -291,12 +291,12 @@ export default function TermsPage() {
                 self-delete while suspended or while a retained map place is
                 assigned to your account. If the connection drops, check the
                 result before trying again. See our{" "}
-                <Link
-                  href={{ pathname: "/privacy", hash: "account-deletion" }}
+                <a
+                  href="/privacy#account-deletion"
                   className="text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2"
                 >
                   Privacy Policy
-                </Link>{" "}
+                </a>{" "}
                 for what happens to your information.
               </p>
               <p className="text-base leading-relaxed sm:text-lg">

@@ -1,14 +1,14 @@
 /**
  * Internal token system showcase — 1:1 mirror of the Borkd Design System
- * Figma file. NOT linked from the public site; reachable only by typing
- * /design-system into the URL bar. Used as a living reference when
- * implementing components.
+ * Figma file. 개발 서버에서만 /design-system으로 볼 수 있습니다.
+ * Used as a living reference when implementing components.
  *
  * Edit any token in styles/tokens/colors.css or the @theme block in
  * app/globals.css and every swatch + every consuming component re-renders.
  */
 
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Borkd · Design System (internal)",
@@ -80,6 +80,8 @@ const sizeTokens = [
 ] as const;
 
 export default function Home() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
       {/* ─── Header ─────────────────────────────────────────────── */}

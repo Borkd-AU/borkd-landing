@@ -24,12 +24,12 @@ export const metadata: Metadata = {
   title: "Borkd — Dog-friendly, made certain.",
   description:
     "Think Google Maps, but made for your dog's unique needs. Borkd cuts through the guesswork — so every outing is one you can actually look forward to.",
-  metadataBase: new URL("https://www.borkd.app"),
+  metadataBase: new URL("https://borkd.app"),
   openGraph: {
     title: "Borkd — Good places, found.",
     description:
       "Borkd maps Sydney cafés, parks and beaches so you can check where dogs are welcome.",
-    url: "https://www.borkd.app",
+    url: "https://borkd.app",
     siteName: "Borkd",
     locale: "en_AU",
     type: "website",

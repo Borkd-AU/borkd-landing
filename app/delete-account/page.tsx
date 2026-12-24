@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 export const metadata: Metadata = {
   title: "Delete your account — Borkd",
   description: "How to delete your Borkd account and associated data.",
-  alternates: { canonical: new URL("/delete-account", process.env.DELETE_SITE_ORIGIN || "https://borkd.app") },
+  alternates: { canonical: "https://borkd.app/delete-account" },
 };
 
 const linkClass = "text-content-accent underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-border-accent focus-visible:ring-offset-2";
@@ -133,9 +133,9 @@ export default async function DeleteAccountPage() {
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   See{" "}
-                  <Link href={{ pathname: "/privacy", hash: "account-deletion" }} className={linkClass}>
+                  <a href="/privacy#account-deletion" className={linkClass}>
                     Account deletion in our Privacy Policy
-                  </Link>
+                  </a>
                   , our <Link href="/terms" className={linkClass}>Terms</Link> or our{" "}
                   <Link href="/contact" className={linkClass}>Contact page</Link>.
                 </p>

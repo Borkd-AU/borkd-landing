@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /email-updates/
+Disallow: /design-system
+
+Sitemap: https://borkd.app/sitemap.xml
