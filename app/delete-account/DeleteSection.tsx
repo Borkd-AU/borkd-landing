@@ -89,7 +89,7 @@ export function DeleteSection({ url, publicKey }: { url: string; publicKey: stri
     <section className="space-y-3 text-base leading-relaxed wrap-anywhere sm:text-lg" aria-busy={sending}>
       <SectionHeading>Delete without the app</SectionHeading>
       {!view ? (
-        <p>This page needs JavaScript. You can also delete your account in the app: Settings, Account details, Close account, Delete.</p>
+        <p>This page needs JavaScript. You can also follow the in-app steps above.</p>
       ) : step === "number" ? (
         <>
           <p>
@@ -148,7 +148,7 @@ export function DeleteSection({ url, publicKey }: { url: string; publicKey: stri
           <p id="result" className={sentence} tabIndex={-1}>
             {step === "deleted" && <>Your account is deleted. Some photos, videos and files may still be available. We may keep some records. See our {policy}.</>}
             {step === "started" && "Deletion started. We can't confirm completion yet."}
-            {step === "venue" && <>Deletion didn&apos;t start. A place is assigned to your account. You can&apos;t delete your account while it&apos;s assigned to you. For help, email {email}.</>}
+            {step === "venue" && <>Deletion didn&apos;t start. A retained map place is assigned to your account. You can&apos;t delete your account while it&apos;s assigned to you. For help, email {email}.</>}
             {step === "uncertain" && <>We couldn&apos;t confirm deletion. If your request reached us, your account may already be deleted. Try again if available or {contact}.</>}
           </p>
           {step === "started" && eligible && <p>This page checks again while it stays open.</p>}
