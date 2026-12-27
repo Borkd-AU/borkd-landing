@@ -29,11 +29,11 @@ export default function PrivacyPage() {
                 </RevealHeading>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 25 December 2026
+                  <strong className="font-medium">Effective date:</strong> 28 December 2026
                 </p>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-25
+                  <strong className="font-medium">Version:</strong> 2026-12-28
                 </p>
                 <p className="text-sm text-content-secondary">
                   <strong className="font-medium">Policy URL:</strong>{" "}
@@ -189,6 +189,9 @@ export default function PrivacyPage() {
                   Hiding is not deleting. A photo file marked for deletion stays in storage until it is
                   removed during clean-up, and its public link can still work. When you post a video,
                   the app may make and upload a smaller video preview even if you turn off autoplay.
+                  When you choose a video for a post, the app starts to upload it, with its sound, to
+                  private storage before you tap Post. If you never post it, clean-up can remove it from
+                  24 hours after the upload starts. The exact time varies.
                   Neither video file has a public link. Signed-in members who can see the post get
                   links that expire after five minutes. Scheduled clean-up deletes the preview first,
                   then the video. Both files can stay in storage after account deletion until clean-up

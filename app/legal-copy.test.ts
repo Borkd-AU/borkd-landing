@@ -35,7 +35,7 @@ const PRIVACY_NEW = [
   "To limit repeated requests, we also keep a coded form of the email address and the time of each data copy request. We remove them after about 24 hours, even if you delete your account sooner.",
   "We use the address you give for an age review or a data copy only for that request and, for data copies, to limit repeated requests.",
   "The cover picture made from your video works like a photo. Anyone with its link can open it.",
-  "When you post a video, the app may make and upload a smaller video preview even if you turn off autoplay. Neither video file has a public link.",
+  "When you post a video, the app may make and upload a smaller video preview even if you turn off autoplay. When you choose a video for a post, the app starts to upload it, with its sound, to private storage before you tap Post. If you never post it, clean-up can remove it from 24 hours after the upload starts. The exact time varies. Neither video file has a public link.",
   "When you pick a spot to suggest a place or report a hazard, the small map preview also sends that spot’s location to Mapbox.",
   "If you are still signing up, waiting for the age check or age-locked, tap “Delete account” on that screen instead.",
   "A confirmation link expires after 24 hours. An unconfirmed address stays on file until you confirm it, remove it as described below, delete your account or we remove expired unconfirmed addresses during periodic manual clean-up. We remove your saved address if you change it or turn off updates while accepting new Terms.",
