@@ -490,6 +490,12 @@ export default function TermsPage() {
                 sign-in codes and other people&rsquo;s personal information.
               </p>
             </section>
+
+            <p className="text-xs leading-relaxed text-balance text-content-secondary">
+              Some place names and locations{" "}
+              <a href="https://www.openstreetmap.org/copyright" className="text-content-accent underline underline-offset-4">© OpenStreetMap contributors</a>,{" "}
+              <a href="https://opendatacommons.org/licenses/odbl/1-0/" className="text-content-accent underline underline-offset-4">ODbL 1.0</a>.
+            </p>
             </article>
           </div>
         </main>

@@ -98,3 +98,11 @@ describe("legal copy updates (1-15)", () => {
     }
   });
 });
+
+it("credits OpenStreetMap once on each legal page", () => {
+  const credit = "Some place names and locations © OpenStreetMap contributors, ODbL 1.0.";
+  for (const page of ["terms", "privacy"]) {
+    const text = normalizePageText([`app/${page}/page.tsx`]).replace(/ ([,.])/g, "$1");
+    assert.equal(countOccurrences(text, credit), 1, page);
+  }
+});

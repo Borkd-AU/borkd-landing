@@ -587,6 +587,12 @@ export default function PrivacyPage() {
                   subject ‘Security’.
                 </p>
               </section>
+
+              <p className="text-xs leading-relaxed text-balance text-content-secondary">
+                Some place names and locations{" "}
+                <a href="https://www.openstreetmap.org/copyright" className={linkClass}>© OpenStreetMap contributors</a>,{" "}
+                <a href="https://opendatacommons.org/licenses/odbl/1-0/" className={linkClass}>ODbL 1.0</a>.
+              </p>
             </article>
           </div>
         </main>
