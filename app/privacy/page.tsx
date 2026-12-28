@@ -29,11 +29,12 @@ export default function PrivacyPage() {
                 </RevealHeading>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 28 December 2026
+                  <strong className="font-medium">Effective date:</strong> 29 December 2026
+
                 </p>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-28
+                  <strong className="font-medium">Version:</strong> 2026-12-29
                 </p>
                 <p className="text-sm text-content-secondary">
                   <strong className="font-medium">Policy URL:</strong>{" "}
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   You must be 16 or older to use Borkd. Your device checks the birth date you enter and
                   does not send it to us. We ask Apple or Google for an age range where available. You
-                  can decline. We do not store your birth date, age or age range. You cannot use member
+                  can decline. We do not store your birth date, age or age range from the device checks. If someone includes age information in a message or report, we may keep it as described in sections 2 and 6. You cannot use member
                   features until you pass the check and accept the Terms.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
@@ -157,9 +158,7 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store your first and last names, display name, username and dog profiles. You
                   need to enter a name for at least one dog. We also store your posts, pawprints,
-                  photos, videos and any sound in them, comments, lists, saved places, reactions,
-                  place suggestions, hazard reports, answers on hazard warnings, other reports,
-                  follows and blocks.
+                  photos, videos and any sound in them, comments, lists, saved places, reactions, post shares (who shared a post and when), place suggestions, hazard reports, answers on hazard warnings, other reports, follows and blocks.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We process place and member searches on our servers. Recent searches are kept on
@@ -209,6 +208,42 @@ export default function PrivacyPage() {
                   no member data. If you report an offer, we store your reasons and any text you add,
                   the cafe, the screen you used, the offer version, treat name and active status, a
                   request ID and the time.
+                </p>
+                <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
+                  Messages
+                </h3>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Where available, Messages lets two members chat by text. By default, only members who follow each other can write to each other. If you turn on requests in your settings, another member can send you one message, with no links or shared posts.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  To run chats, our server stores the text, sender, recipient, time, shared places and events, replies, reactions, event answers and requests. We also store your message settings. When you send a message, our server checks it against a word filter and refuses blocked words.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  We use message times to put recent and frequent chats first when you choose a friend to send to.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Some versions let you share a post as a link. We use the share record to count shares. Each time we show the post, we check whether the recipient can view it in Borkd. If they can’t, they see “This post isn’t available”. Text sent with the link stays. Older versions show only that text or “Shared a post”.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Where events are available, you can answer Going or Can’t go to an event shared in a chat. Friends who have that event in a chat with you can see your answer. Staff see only the total number of Going answers, without names. We delete answers 30 days after the event ends or is cancelled.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  For each chat, we save only the last time you read a new message from the other person. While you can message each other, some versions show the sender “Seen” and a time, “yesterday” or a date once you read their latest message. This works even if your version doesn’t show “Seen”. You can’t turn it off.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Messages are not end-to-end encrypted. You can both read the chat unless one of you blocks the other or an account is locked or suspended. We explain who keeps access below. Our admin site shows staff only reported chats and records each view. Anyone on our team or at our host, Supabase, with direct database access could read any chat. We don’t automatically record those reads.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  If you report a message, staff can see a copy of it and up to 10 messages on either side. A whole-chat report copies the latest 20 messages. For a shared post, the report includes the post ID, the dog’s name and any accompanying text. It leaves out the photo and caption. For a reported chat, staff can remove a message that the reported member sent. It is then empty for both of you.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Report copies survive Unsend and account deletion. We delete the copies and the reporter’s note 90 days after the report closes. For child safety reports, we keep them until staff release them. We keep the reasons and dates. Section 5 explains when we share information with authorities.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  Clean-up empties each message after 365 days. Unsend clears the message for both of you. The other person may already have seen it. Delete conversation hides the chat only from you. Neither action clears read times or post share records. Earlier backups can still contain unsent, removed or emptied messages for up to seven days.
+                </p>
+                <p className="text-base leading-relaxed sm:text-lg">
+                  If you block a member, you no longer see your chat with them. The member you blocked can still read the earlier messages. Neither of you can send new ones. If an account is locked or suspended, that member cannot open Messages. The other member can still read the earlier chat but cannot send.
                 </p>
                 <h3 className="text-xl tracking-tight text-content-brand sm:text-2xl">
                   Dog Care
@@ -317,12 +352,9 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Push notifications.</strong> If you enable notifications, we use your device’s
-                    push token to send community, app, and optional Dog Care or weekly recap
-                    notifications directly through Apple Push Notification service (APNs) on iOS and
-                    Firebase Cloud Messaging (FCM) on Android. On Android, Firebase can create an
+                    push token to send community, message, app, and optional Dog Care or weekly recap notifications directly through Apple Push Notification service (APNs) on iOS and Firebase Cloud Messaging (FCM) on Android. On Android, Firebase can create an
                     app installation identifier for messaging. If you turn on notifications, we
-                    associate the delivery token with your account. Care alerts use general wording
-                    and a notification reference. We store when you last read your notifications and
+                    associate the delivery token with your account. Care alerts use general wording and a notification reference. A message alert says only “You have a new message”. It gives no name and no message text. We store when you last read your notifications and
                     whether you’ve seen the guide.
                   </li>
                   <li>
@@ -330,6 +362,9 @@ export default function PrivacyPage() {
                     and TestFlight, and Google, through Google Play, may collect crash logs, installation
                     diagnostics and feedback under their own privacy policies. We use the platform
                     diagnostics we receive only to fix bugs and improve Borkd.
+                  </li>
+                  <li>
+                    <strong>App updates.</strong> Starting with Build 54, the app checks our server at Supabase each time it starts and automatically downloads any available update. You can’t turn this off. The check sends a random ID for your installation, your phone type and app version. It may also send IDs for the updates built into the app and currently running. After an update is installed, the app also sends that update’s ID with its other requests to our server and with error reports to Sentry. Our server sees your IP address and the time of the request. If an update fails to start, the app may send IDs for recent failed updates and the last error text, which could include personal information.
                   </li>
                 </ul>
               </section>
@@ -342,9 +377,7 @@ export default function PrivacyPage() {
                   sell personal information or share it for advertising or data brokerage.
                 </p>
                 <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed sm:text-lg">
-                  <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our
-                    account, community, dog care, file, location and request data, including request
-                    and error logs that can contain search text and your location. We keep these
+                  <li><strong>Supabase (Sydney, Australia database region)</strong> hosts our account, community, Messages, dog care, file, location and request data, including request and error logs that can contain search text, your location and photo file addresses. We keep these
                     logs for 7 days. Supabase says it stores platform logs in the European Union.</li>
                   <li><strong>Twilio (United States)</strong> sends and checks one-time SMS codes through
                     Twilio Verify. Twilio may also use your mobile number and SMS records to operate
@@ -452,7 +485,7 @@ export default function PrivacyPage() {
                   number stored there, your optional email-updates address and subscription record, and
                   your dog profiles, Dog Care records, details, supplies, reminders
                   and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
-                  answers on hazard warnings, reports you submitted and consent records. We remove photos,
+                  answers on hazard warnings, messages you sent, your reactions to messages, event answers, message settings and read times, records of posts you shared, reports you submitted outside Messages and consent records. We keep reports you filed in Messages without the link to your account. Section 2 explains what happens to report copies and notes. We remove photos,
                   video previews, videos and other files (including Dog Care files) separately. Some can
                   stay in storage after your account is gone until clean-up removes them. Scheduled
                   clean-up deletes the preview first, then the video. We cannot confirm removal of older
@@ -491,10 +524,7 @@ export default function PrivacyPage() {
                   public place edits, operator moderation and review histories, reports filed by other
                   members, and combined Dog Care usage counts and hazard answer totals with no account
                   ID may remain. Records of used partner offers also remain without your account ID. We
-                  keep no record that marks your mobile number as age-locked after deletion. After a
-                  report and any review of it are finished, a member of our team deletes the age
-                  evidence from the report text by hand; copies in daily backups stay until those
-                  backups expire. Our notes and histories record only the result, not the evidence.
+                  keep no record that marks your mobile number as age-locked after deletion. For reports outside Messages, a member of our team removes age evidence from the report text by hand once the report and any review are finished. Copies in daily backups stay until those backups expire. Our age review notes and histories record only the result. In Messages, staff cannot remove age evidence separately from a copied message. It stays until we delete the whole copy. Section 2 explains how long we keep copies and the reporter’s note, including for child safety reports.
                 </p>
               </section>
 
@@ -542,14 +572,13 @@ export default function PrivacyPage() {
                   you and order results; run Dog Care, reminders and weekly recaps; check that members
                   are 16 or older; run partner offers; send the notifications and email updates that you
                   turn on; review reports, enforce our Terms and keep people safe; fix faults, measure
-                  feature use and improve Borkd; answer your messages; and meet our legal duties.
-                  Section 1 alone governs use and retention of age information, which we exclude from
-                  training.
+                  feature use and improve Borkd; answer your enquiries; and meet our legal duties.
+                  Sections 1, 2 and 6 explain how we handle age checks and reports. We exclude age information from training.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We may use the content you submit to build, test and train the systems behind
                   Borkd’s own features. We do this only after you accept, in the app, Terms that say
-                  so. We do not use your Dog Care records or files to train these systems. We need
+                  so. We do not use your Dog Care records or files to train these systems. We don’t currently use message text for AI, statistics or advertising. We need
                   your separate permission before we feature your content on our website, in app
                   store listings or in advertising. We also need your separate permission before we
                   give or license your content to another company for its own use, including to

@@ -43,7 +43,11 @@ const PRIVACY_NEW = [
   "We record the week of the last recap shown to you and the week of the last one you opened.",
   "We record when you choose “Allow location” in the app. That record does not include your location.",
   "We store when you last read your notifications and whether you’ve seen the guide.",
-  "After a report and any review of it are finished, a member of our team deletes the age evidence from the report text by hand; copies in daily backups stay until those backups expire. Our notes and histories record only the result, not the evidence.",
+  "For reports outside Messages, a member of our team removes age evidence from the report text by hand once the report and any review are finished.",
+  "Messages are not end-to-end encrypted.",
+  "Clean-up empties each message after 365 days.",
+  "We delete the copies and the reporter’s note 90 days after the report closes.",
+  "Starting with Build 54, the app checks our server at Supabase each time it starts and automatically downloads any available update.",
 ];
 
 const PRIVACY_OLD = [
@@ -52,6 +56,7 @@ const PRIVACY_OLD = [
   "A confirmation link expires after 24 hours, but an unconfirmed address is not automatically deleted when the link expires; it remains until you confirm it, turn off email updates in Settings, use the unsubscribe link, delete your account, or we remove expired unconfirmed addresses during periodic manual clean-up.",
   "Your autoplay setting and its daily count stay on your phone.",
   "We remove age evidence from retained reports and histories after use.",
+  "After a report and any review of it are finished, a member of our team deletes the age evidence from the report text by hand; copies in daily backups stay until those backups expire. Our notes and histories record only the result, not the evidence.",
 ];
 
 const TERMS_NEW = [
