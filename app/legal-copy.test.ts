@@ -111,3 +111,21 @@ it("credits OpenStreetMap once on each legal page", () => {
     assert.equal(countOccurrences(text, credit), 1, page);
   }
 });
+
+it("keeps the Safety emergency line, email subjects and help links", () => {
+  const path = "app/safety/page.tsx";
+  const source = readFileSync(path, "utf8");
+  assert.ok(normalizePageText([path]).includes(
+    "In Australia, call 000 first if anyone is in immediate danger."
+  ));
+  for (const href of [
+    "tel:000",
+    "mailto:info@borkd.app?subject=Safety%20report",
+    "mailto:info@borkd.app?subject=Complaint",
+    "https://www.esafety.gov.au/report",
+    "https://kidshelpline.com.au/",
+    "tel:1800551800",
+    "https://www.lifeline.org.au/",
+    "tel:131114",
+  ]) assert.ok(source.includes(`href="${href}"`), href);
+});

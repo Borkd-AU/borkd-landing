@@ -11,6 +11,7 @@ export function SiteFooter() {
         <a href="/contact">Contact</a>{" "}
         <a href="/privacy">Privacy</a>{" "}
         <a href="/terms">Terms</a>{" "}
+        <a href="/safety">Safety</a>{" "}
         <a href="/delete-account">Delete account</a>
         <br />
         <SocialLinks />
