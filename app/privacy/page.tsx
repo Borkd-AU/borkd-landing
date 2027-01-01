@@ -29,12 +29,12 @@ export default function PrivacyPage() {
                 </RevealHeading>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Effective date:</strong> 29 December 2026
+                  <strong className="font-medium">Effective date:</strong> 1 January 2027
 
                 </p>
                 {/* set on the publication day */}
                 <p className="text-sm text-content-secondary">
-                  <strong className="font-medium">Version:</strong> 2026-12-29
+                  <strong className="font-medium">Version:</strong> 2027-01-01
                 </p>
                 <p className="text-sm text-content-secondary">
                   <strong className="font-medium">Policy URL:</strong>{" "}
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed sm:text-lg">
                   We store your first and last names, display name, username and dog profiles. You
                   need to enter a name for at least one dog. We also store your posts, pawprints,
-                  photos, videos and any sound in them, comments, lists, saved places, reactions, post shares (who shared a post and when), place suggestions, hazard reports, answers on hazard warnings, other reports, follows and blocks.
+                  photos, videos and any sound in them, comments, lists, saved places (including when you saved them), reactions, post shares (who shared a post and when), place suggestions, hazard reports, answers on hazard warnings, other reports, follows and blocks. When you save a place or remove it from a list, we record your account, the place, the lists involved, the result and the time. We keep this record until your account is deleted.
                 </p>
                 <p className="text-base leading-relaxed sm:text-lg">
                   We process place and member searches on our servers. Recent searches are kept on
@@ -484,7 +484,7 @@ export default function PrivacyPage() {
                   When deletion completes, we remove your sign-in record and profile, including the mobile
                   number stored there, your optional email-updates address and subscription record, and
                   your dog profiles, Dog Care records, details, supplies, reminders
-                  and settings, posts, comments, lists, follows, blocks, place suggestions, hazard reports,
+                  and settings, posts, comments, lists, saved places, records of place saves and removals, follows, blocks, place suggestions, hazard reports,
                   answers on hazard warnings, messages you sent, your reactions to messages, event answers, message settings and read times, records of posts you shared, reports you submitted outside Messages and consent records. We keep reports you filed in Messages without the link to your account. Section 2 explains what happens to report copies and notes. We remove photos,
                   video previews, videos and other files (including Dog Care files) separately. Some can
                   stay in storage after your account is gone until clean-up removes them. Scheduled

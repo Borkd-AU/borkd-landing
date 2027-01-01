@@ -46,6 +46,9 @@ export default function SafetyPage() {
                     Our filter can miss pornography, violence and self-harm content. Don’t reply to worrying messages. Don’t forward them, open posts shared in them or follow links.
                   </li>
                   <li>
+                    Avoid sharing where you’ll be or when you’ll be there with someone you don’t know. Wait until you’ve left before sharing a location.
+                  </li>
+                  <li>
                     Feeling pressured to meet or share photos or details? Tell someone you trust.
                   </li>
                 </ul>
